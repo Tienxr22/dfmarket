@@ -2467,7 +2467,11 @@ function renderCraft() {
     ${card("Lời nhiều nhất mỗi lần", bestProfit ? money(bestProfit.analysis.office.profit) : "—", bestProfit ? esc(bestProfit.output) : "", "buy")}
     ${card("Lời / giờ chế tốt nhất", bestHour ? money(bestHour.analysis.office.profit_per_hour) : "—", bestHour ? esc(bestHour.output) : "", "buy")}
     ${card("Lời mỗi ngày", perDay ? `~${short(perDay)}` : "—", "các xưởng chạy theo lịch tốt nhất", "buy")}
-    ${card("Khung giờ mua của bạn", `${hh(craftData.buy_from)}–${hh(craftData.buy_to)}`, "đổi ở trang Mua giờ hành chính")}`;
+    ${card("Khung giờ mua của bạn", `${hh(craftData.buy_from)}–${hh(craftData.buy_to)}`, "đổi ở trang Mua giờ hành chính")}
+    <button type="button" class="card" id="tgJump" style="text-align:left;cursor:pointer;font:inherit;color:inherit"
+      title="Đổi loại đạn đang bắn"><div class="k">Đạn đang bắn</div>
+      <div class="v" style="font-size:15px">${craftData.target ? esc(craftData.target.name) : "Chưa chọn"}</div>
+      <div class="s" style="color:var(--accent)">bấm để đổi ↓</div></button>`;
   const list = all.filter((r) => craftFilter === "all" || r.workshop === craftFilter)
     .sort((a, b) => (b.analysis.ok ? b.analysis.office.profit_per_hour : -1e12) - (a.analysis.ok ? a.analysis.office.profit_per_hour : -1e12));
   const listKey = `list-${craftFilter}`;
@@ -3286,6 +3290,11 @@ function craftDetail(r) {
       : `<p class="hint">Chưa đủ giá theo giờ của thành phẩm để thử lại — bấm “Lấy lịch sử từng giờ” ở trên hoặc chờ vài lần cập nhật.</p>`}`;
 }
 
+$("#craftKpis").addEventListener("click", (e) => {  // ô "Đạn đang bắn" → nhảy tới ô đổi đạn
+  if (!e.target.closest("#tgJump")) return;
+  $("#targetForm").scrollIntoView({ block: "center", behavior: "smooth" });
+  setTimeout(() => $("#tgItem").focus({ preventScroll: true }), 400);
+});
 $("#tab-craft").addEventListener("click", (e) => {
   const link = e.target.closest("a[data-open-item]");
   if (!link) return;
