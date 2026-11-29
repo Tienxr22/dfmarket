@@ -1393,7 +1393,7 @@ const levelSub = (all, recent, sign, final) => {
 const card = (k, v, s, cls = "") => `<div class="card ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 
 let detailBack = null;  // vào trang Chi tiết từ trang Chế tạo / Lệnh của tôi thì hiện nút quay lại
-const BACK_LABEL = { craft: "Chế tạo", trades: "Lệnh của tôi", weekday: "Thứ trong tuần" };
+const BACK_LABEL = { craft: "Chế tạo", trades: "Lệnh của tôi", weekday: "Thứ trong tuần", dash: "Tổng quan" };
 // tên vật phẩm bấm được -> trang Chi tiết (chỉ món đã có giá mới nằm trong danh sách chọn)
 // ảnh vật phẩm (dfloadout.gg lấy kèm trang danh sách); không có ảnh / tải lỗi thì thôi
 const ICON_BASE = "https://assets.dfloadout.gg/";
@@ -1402,6 +1402,9 @@ const icn = (name, size = 28) => {
   const p = ICONS[name] || (NAME_VI && ICONS[NAME_VI.get(name)]);
   return p ? `<img class="ic" src="${esc(p.startsWith("http") ? p : ICON_BASE + p)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy" decoding="async" onerror="this.remove()">` : "";
 };
+// tab Chế tạo: tên món là link sang trang Chi tiết vật phẩm (bấm chỗ khác trên dòng vẫn mở chi tiết công thức như cũ)
+const craftLink = (id, name) => id ? `<a href="#" class="item-link" data-open-item="${id}" title="Xem chi tiết giá của ${esc(name)}">${icn(name)}${esc(name)}</a>`
+  : `${icn(name)}${esc(name)}`;
 const itemLink = (id, name) => `<a href="#" class="item-link" data-open-item="${id}" title="Xem chi tiết giá của ${esc(name)}">${icn(name)}${esc(name)} <span class="hint" style="font-weight:400">↗</span></a>`;
 function openItemDetail(id, back) {
   const sel = $("#detailSelect");
@@ -2524,7 +2527,7 @@ function renderCompare() {
       <thead><tr><th>Món</th><th>Thời gian chế</th><th>Lời 1 lần · ROI</th><th>Lời / giờ chế</th>
         <th style="white-space:normal;min-width:150px">Chỉ chế món này: số lần · bắt đầu lúc</th><th>Lời / ngày</th><th>Số ngày có lời</th></tr></thead><tbody>
       ${topRows(`cc-${g.ws}`, rows, 5).map(({ r, o, p }) => `<tr class="click" data-cc-open="${r.id}">
-        <td class="name">${icn(r.output)}${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
+        <td class="name">${craftLink(r.output_item_id, r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
           <div style="margin-top:3px">${craftBadge(r.analysis.verdict)}${top && r.id === top.r.id && rows.length > 1 ? ` <span class="badge v-buy">lời/ngày cao nhất</span>` : ""}</div></td>
         <td class="num">${fmtDur(r.craft_minutes)}</td>
         <td class="num ${o.profit > 0 ? "pos" : "neg"}"><b>${money(o.profit)}</b><div style="font-size:12px">${pct(o.ret)}</div></td>
@@ -2592,7 +2595,7 @@ function craftNowCalc(r, now) {
     perHour: profit / (r.craft_minutes / 60), wait, stale, fc: a.forecast };
 }
 const nowRow = (c) => `<tr>
-  <td class="name">${icn(c.r.output)}${esc(c.r.output)} <span class="hint" style="font-weight:400">×${fmt(c.r.output_qty)} · ${fmtDur(c.r.craft_minutes)}</span>
+  <td class="name">${craftLink(c.r.output_item_id, c.r.output)} <span class="hint" style="font-weight:400">×${fmt(c.r.output_qty)} · ${fmtDur(c.r.craft_minutes)}</span>
     <div style="margin-top:3px">${craftBadge(c.r.analysis.verdict)}</div></td>
   <td class="num">${fmt(c.cost)}${c.stale.length ? `<div class="hint" style="margin:2px 0 0" title="${esc(c.stale.join(", "))}">⚠ ${c.stale.length} nguyên liệu giá cũ hơn 6 giờ</div>` : ""}</td>
   <td class="num">xong ${atLabel(c.done)}${c.sellAt - c.done > 60000 ? `<div class="hint" style="margin:2px 0 0">bán ${atLabel(c.sellAt)} (lúc bạn dậy)</div>` : ""}</td>
@@ -2668,7 +2671,7 @@ function renderRunning() {
   $("#craftingList").innerHTML = list.map((x) => {
     const done = x.end <= now;
     return `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
-      <div>${icn(x.name)}<b>${esc(x.name)}</b> ×${fmt(x.qty)} <span class="hint" style="margin:0">· ${esc(x.ws_name)}</span><br>
+      <div><b>${craftLink(x.item_id || craftData?.recipes.find((r) => r.id === x.id)?.output_item_id, x.name)}</b> ×${fmt(x.qty)} <span class="hint" style="margin:0">· ${esc(x.ws_name)}</span><br>
         ${done ? `<b class="pos">✅ Xong lúc ${atLabel(new Date(x.end))} — vào Black Site lấy đồ</b>`
           : `xong lúc <b>${atLabel(new Date(x.end))}</b> · còn ${timeLeft(x.end - now)}`}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${done ? "" : `<button class="btn ghost" type="button" data-run-ics="${esc(x.ws)}">📅 Thêm vào lịch</button>
@@ -2696,7 +2699,7 @@ function startCraft(r) {
   const now = Date.now(), list = runLoad(), busy = list.find((x) => x.ws === r.workshop && x.end > now);
   if (busy && !confirm(`${r.workshop_name} đang chế ${busy.name} (còn ${timeLeft(busy.end - now)}). Thay bằng ${r.output}?`)) return;
   const next = list.filter((x) => x.ws !== r.workshop);  // mỗi xưởng chỉ chế 1 món một lúc
-  next.push({ ws: r.workshop, ws_name: r.workshop_name, id: r.id, name: r.output, qty: r.output_qty, start: now, end: now + r.craft_minutes * 60000 });
+  next.push({ ws: r.workshop, ws_name: r.workshop_name, id: r.id, item_id: r.output_item_id, name: r.output, qty: r.output_qty, start: now, end: now + r.craft_minutes * 60000 });
   runSave(next); armRunning(); renderRunning(); renderNow();
   try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch { /* không hỏi được */ }
   $("#crafting").scrollIntoView({ block: "start", behavior: "smooth" });
@@ -3154,7 +3157,7 @@ function renderTarget() {
     <thead><tr><th>Chế loại</th><th>Bán đạn chế lúc (giá cao nhất) · lời mỗi lần</th><th style="white-space:normal;min-width:110px">Tiền lời đổi được (viên ${esc(t.name)})</th>
       <th style="white-space:normal">${own ? `So với 1 lần chế ${esc(t.name)}` : `Bán rồi mua ${esc(t.name)}`} (gồm tiền chế)</th></tr></thead><tbody>
     ${topRows("target", rows, 5).map((x) => `<tr class="click" data-target-open="${x.r.id}">
-      <td class="name">${icn(x.r.output)}${esc(x.r.output)} <span class="hint" style="font-weight:400">×${fmt(x.r.output_qty)} · ${fmtDur(x.r.craft_minutes)}</span>
+      <td class="name">${craftLink(x.r.output_item_id, x.r.output)} <span class="hint" style="font-weight:400">×${fmt(x.r.output_qty)} · ${fmtDur(x.r.craft_minutes)}</span>
         <div style="margin-top:3px">${craftBadge(x.r.analysis.verdict)}${x.c.self ? ` <span class="badge v-consider">chính là đạn bạn bắn</span>` : ""}</div>
         ${swapShort(x.c, t)}</td>
       <td class="num" style="white-space:normal;min-width:170px">${timePill(x.o.sell_hour, "sell")} <b>${money(x.o.profit)}</b>
@@ -3181,7 +3184,7 @@ $("#targetResult").addEventListener("click", (e) => {
 
 function craftRow(r) {
   const a = r.analysis, open = craftOpen.has(r.id);
-  const head = `<td class="name">${open ? "▾" : "▸"} ${icn(r.output)}${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
+  const head = `<td class="name">${open ? "▾" : "▸"} ${craftLink(r.output_item_id, r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
     <div class="hint" style="margin:0;font-weight:400">${esc(r.workshop_name)} · ${fmtDur(r.craft_minutes)}</div>
     ${a.ok ? `<div style="margin-top:4px">${craftBadge(a.verdict)}</div>` : ""}</td>`;
   if (!a.ok) return `<tr class="click" data-craft="${r.id}">${head}<td colspan="5" style="text-align:left;white-space:normal">
@@ -3283,6 +3286,12 @@ function craftDetail(r) {
       : `<p class="hint">Chưa đủ giá theo giờ của thành phẩm để thử lại — bấm “Lấy lịch sử từng giờ” ở trên hoặc chờ vài lần cập nhật.</p>`}`;
 }
 
+$("#tab-craft").addEventListener("click", (e) => {
+  const link = e.target.closest("a[data-open-item]");
+  if (!link) return;
+  e.preventDefault(); e.stopPropagation();
+  openItemDetail(link.dataset.openItem, "craft");
+}, true);
 $("#craftBody").addEventListener("click", async (e) => {
   const edit = e.target.closest("[data-craft-edit]"), del = e.target.closest("[data-craft-del]");
   if (edit) { e.stopPropagation(); openCraftForm(craftData.recipes.find((r) => r.id === +edit.dataset.craftEdit)); return; }
