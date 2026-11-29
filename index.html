@@ -589,7 +589,8 @@ details.explain p { margin: 10px 0 0; }
     <div class="panel-head"><div><h3>⚡ Chế ngay bây giờ — mua nguyên liệu giá lúc này, chế xong bán được bao nhiêu</h3>
       <p class="hint" id="nowHint"></p></div>
       <div class="filters"><button class="chip nsort active" type="button" data-nsort="hour">Lời / giờ chế</button>
-        <button class="chip nsort" type="button" data-nsort="craft">Lời mỗi lần</button></div></div>
+        <button class="chip nsort" type="button" data-nsort="craft">Lời mỗi lần</button>
+        <button class="chip nsort" type="button" data-nsort="list">Lời treo 24h</button></div></div>
     <div class="panel-body" id="craftNow"></div>
   </div>
 
@@ -2602,8 +2603,26 @@ function craftNowCalc(r, now) {
   }
   if (wait && wait.value - value < 0.02 * Math.abs(value)) wait = null;
   const stale = a.materials.filter((m) => !m.manual && m.last_at && now - new Date(m.last_at) > 6 * 3600e3).map((m) => m.name);
+  // chế xong treo bán luôn, để 24 giờ: giá treo cho lời kỳ vọng cao nhất (theo lịch sử) và mức "chắc bay" (≥ 80% bán được)
+  const l = r.list24, one = (b) => ({ ...b, profit: Math.round(r.output_qty * netPerUnit(b.price) - cost) });
+  let list = null;
+  if (l && l.best) {
+    const best = one(l.best), bay = l.safe ? one(l.safe) : l.best.fill_pct >= 80 ? best : null;
+    list = { bay, risky: bay && bay.price !== best.price ? best : null, best, market: marketAbove(r, (bay || best).price) };
+  }
   return { r, cost, done, sellAt, price, value, profit, ret: cost ? (profit / cost) * 100 : null,
-    perHour: profit / (r.craft_minutes / 60), wait, stale, fc: a.forecast };
+    perHour: profit / (r.craft_minutes / 60), wait, stale, fc: a.forecast, list };
+}
+function list24Cell(c) {
+  const L = c.list, u = c.r.workshop === "ammo" ? "viên" : "cái";
+  if (!L) return `<span class="hint" style="margin:0">chưa đủ lịch sử</span>`;
+  const fillCls = (f) => (f >= 80 ? "pos" : f >= 50 ? "" : "neg");
+  const main = L.bay || L.best;
+  return `treo <b>${fmt(main.price)}</b>/${u} · <span class="${fillCls(main.fill_pct)}">bán được ${main.fill_pct}%</span>
+    <div>→ lời <b class="${main.profit > 0 ? "pos" : "neg"}">${money(main.profit)}</b></div>`
+    + (!L.bay ? `<div class="hint" style="margin:2px 0 0">không có giá nào bán được ≥ 80% số lần — giá trên là lời kỳ vọng cao nhất</div>` : "")
+    + (L.risky ? `<div class="hint" style="margin:2px 0 0">liều hơn: treo ${fmt(L.risky.price)} chỉ bán được ${L.risky.fill_pct}% → ${money(L.risky.profit)} nếu bán được</div>` : "")
+    + (L.market ? `<div class="hint" style="margin:2px 0 0">giá chợ đang ${fmt(L.market.price)}, cao hơn mức gợi ý — treo theo giá chợ</div>` : "");
 }
 const nowRow = (c) => `<tr>
   <td class="name">${craftLink(c.r.output_item_id, c.r.output)} <span class="hint" style="font-weight:400">×${fmt(c.r.output_qty)} · ${fmtDur(c.r.craft_minutes)}</span>
@@ -2615,6 +2634,7 @@ const nowRow = (c) => `<tr>
   <td class="num ${c.profit > 0 ? "pos" : "neg"}"><b>${money(c.profit)}</b><div style="font-size:12px">${pct(c.ret)}</div>
     ${c.wait ? `<div class="hint" style="margin:2px 0 0">để tới ${atLabel(c.wait.at)} mới bán: ${money(c.wait.value - c.cost)}</div>` : ""}</td>
   <td class="num">${money(c.perHour)}<span class="hint">/giờ</span></td>
+  <td class="num" style="white-space:normal;min-width:170px">${list24Cell(c)}</td>
   <td><button class="btn ghost" type="button" data-craft-start="${c.r.id}" style="padding:4px 10px;white-space:nowrap">▶ Bắt đầu chế</button></td></tr>`;
 function renderNow() {
   const box = $("#craftNow");
@@ -2628,8 +2648,12 @@ function renderNow() {
     hơn thường lệ (phần lệch nhỏ dần theo thời gian, tốc độ học từ lịch sử từng món)${fcs.length
       ? ` — thử lại trên lịch sử, đoán sai trung bình <b>±${avgOf("err").toFixed(1)}%</b> (nếu chỉ dùng giá thường gặp theo giờ: ±${avgOf("err_prof").toFixed(1)}%)` : ""}.
     Chế xong lúc bạn ngủ (ngoài ${hh(craftData.buy_from)}–${craftData.sell_until >= 24 ? "24:00" : hh(craftData.sell_until)}) thì tính bán lúc
-    ${hh(craftData.buy_from)} hôm sau. Đã trừ phí + cọc.`;
-  const key = nowSort === "hour" ? (c) => c.perHour : (c) => c.profit, running = runLoad();
+    ${hh(craftData.buy_from)} hôm sau. Đã trừ phí + cọc.
+    <b>Chế xong treo 24h</b>: giá <b>cao nhất mà vẫn bay</b> — thử mọi lúc trong lịch sử, treo giá đó thì trong 24 giờ sau giá chợ có lúc
+    lên tới không; chọn giá cao nhất bán được ≥ 80% số lần. "Liều hơn" = giá cho lời kỳ vọng cao nhất nhưng hay không bán được
+    (không bán được thì mất cọc). Sắp xếp "Lời treo 24h" theo lời ở giá bay.`;
+  const key = nowSort === "hour" ? (c) => c.perHour : nowSort === "list" ? (c) => (c.list ? (c.list.bay || c.list.best).profit : -1e12) : (c) => c.profit;
+  const running = runLoad();
   box.innerHTML = Object.entries(craftData.workshops).map(([ws, name]) => {
     const rows = calc.filter((c) => c.r.workshop === ws).sort((x, y) => key(y) - key(x));
     if (!rows.length) return "";
@@ -2638,7 +2662,7 @@ function renderNow() {
         ${busy ? ` <span class="badge v-consider">đang chế ${esc(busy.name)} · xong ${atLabel(new Date(busy.end))}</span>` : ""}</h4>
       <div class="table-wrap" style="border:1px solid var(--line);border-radius:10px"><table>
       <thead><tr><th>Món</th><th>Mua nguyên liệu bây giờ</th><th>Chế xong · bán lúc</th><th>Bán được (dự đoán)</th><th>Lời</th>
-        <th>Lời / giờ chế</th><th></th></tr></thead><tbody>${topRows(`now-${ws}`, rows, 5).map(nowRow).join("")}</tbody></table></div>
+        <th>Lời / giờ chế</th><th style="white-space:normal">Chế xong treo 24h</th><th></th></tr></thead><tbody>${topRows(`now-${ws}`, rows, 5).map(nowRow).join("")}</tbody></table></div>
       ${moreBtn(`now-${ws}`, rows.length, 5)}</div>`;
   }).join("") || `<p class="hint">Chưa có công thức tính được (thiếu giá).</p>`;
 }
