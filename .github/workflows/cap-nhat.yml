@@ -5,7 +5,7 @@ name: Cap nhat gia
 
 on:
   schedule:
-    - cron: "37 * * * *"   # phút 37 mỗi giờ (đầu giờ GitHub hay quá tải, chạy trễ)
+    - cron: "13 * * * *"   # phút 13 mỗi giờ (đúng đầu giờ GitHub hay quá tải, chạy trễ)
   workflow_dispatch:       # bấm "Run workflow" để chạy ngay
     inputs:
       nhap_cong_thuc:

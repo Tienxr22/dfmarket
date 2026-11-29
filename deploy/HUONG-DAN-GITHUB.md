@@ -1,6 +1,6 @@
 # Trang chỉ xem trên GitHub (miễn phí, không cần bật máy ở nhà)
 
-Mỗi giờ (khoảng phút 37), máy của GitHub tự lấy giá mới từ dfloadout.gg, tính toán y như app ở nhà rồi đăng lại trang web
+Mỗi giờ (khoảng phút 13), máy của GitHub tự lấy giá mới từ dfloadout.gg, tính toán y như app ở nhà rồi đăng lại trang web
 `https://<tên-bạn>.github.io/<tên-kho>/`. Mở trên điện thoại ở đâu cũng được, cần mật khẩu.
 
 - **Xem được hết**: Tổng quan, Lệnh của tôi, Mua giờ hành chính, Thứ trong tuần, Chế tạo, Cơ hội kiếm lời, Chi tiết vật phẩm.
