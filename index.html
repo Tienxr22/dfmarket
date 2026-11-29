@@ -637,6 +637,7 @@ details.explain p { margin: 10px 0 0; }
         <th>Lời mỗi lần chế</th><th>Lời / giờ chế</th><th>Số ngày lời</th></tr></thead>
       <tbody id="craftBody"></tbody>
     </table></div>
+    <div id="craftMore"></div>
   </div>
   <div id="craftDetails"></div>
   <div class="panel" id="webRecipePanel" hidden>
@@ -2286,6 +2287,22 @@ let craftData = null, craftFilter = "all";
 const CRAFT = { craft: ["Nên chế", "v-buy"], consider: ["Cân nhắc", "v-consider"], skip: ["Không nên chế", "v-avoid"] };
 const craftBadge = (v) => (CRAFT[v] ? `<span class="badge ${CRAFT[v][1]}">${CRAFT[v][0]}</span>` : "");
 const craftOpen = new Set();
+// mỗi bảng chỉ hiện vài món đầu; bấm "Xem hết" của bảng đó để mở cả bảng (nhớ tới khi tải lại trang)
+const moreOpen = new Set();
+const topRows = (key, rows, n) => (moreOpen.has(key) ? rows : rows.slice(0, n));
+const moreBtn = (key, total, n, what = "món") => total <= n ? "" : `<div style="text-align:center;margin:8px 0 4px">
+  <button class="btn ghost" type="button" data-more="${esc(key)}">${moreOpen.has(key)
+    ? "▴ Thu gọn" : `▾ Xem hết ${fmt(total)} ${what} <span class="hint" style="margin:0">(đang hiện ${n})</span>`}</button></div>`;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-more]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const key = b.dataset.more, top = b.getBoundingClientRect().top;
+  moreOpen.has(key) ? moreOpen.delete(key) : moreOpen.add(key);
+  if (currentTab === "craft") renderCraft();
+  const nb = document.querySelector(`[data-more="${CSS.escape(key)}"]`);  // giữ nút ở chỗ cũ trên màn hình sau khi bảng co / giãn
+  if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - top);
+});
 const fmtDur = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h ? `${h} giờ` : "", m ? `${m} phút` : ""].filter(Boolean).join(" ") || "0 phút"; };
 
 async function loadCraft() {
@@ -2359,7 +2376,9 @@ function renderCraft() {
     ${card("Khung giờ mua của bạn", `${hh(craftData.buy_from)}–${hh(craftData.buy_to)}`, "đổi ở trang Mua giờ hành chính")}`;
   const list = all.filter((r) => craftFilter === "all" || r.workshop === craftFilter)
     .sort((a, b) => (b.analysis.ok ? b.analysis.office.profit_per_hour : -1e12) - (a.analysis.ok ? a.analysis.office.profit_per_hour : -1e12));
-  $("#craftBody").innerHTML = list.length ? list.map(craftRow).join("")
+  const listKey = `list-${craftFilter}`;
+  $("#craftMore").innerHTML = moreBtn(listKey, list.length, 10, "công thức");
+  $("#craftBody").innerHTML = list.length ? topRows(listKey, list, 10).map(craftRow).join("")
     : `<tr><td colspan="6" class="empty">${all.length ? "Không có công thức ở xưởng này." : "Chưa có công thức. Bấm “+ Thêm công thức” để nhập công thức đầu tiên."}</td></tr>`;
   const shown = list.filter((r) => craftOpen.has(r.id) && r.analysis.ok);
   $("#craftDetails").innerHTML = shown.map((r) => `<div class="panel" id="craftDetail-${r.id}">
@@ -2412,7 +2431,7 @@ function renderCompare() {
     const table = rows.length ? `<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;margin-top:6px"><table>
       <thead><tr><th>Món</th><th>Thời gian chế</th><th>Lời 1 lần · ROI</th><th>Lời / giờ chế</th>
         <th style="white-space:normal;min-width:150px">Chỉ chế món này: số lần · bắt đầu lúc</th><th>Lời / ngày</th><th>Số ngày có lời</th></tr></thead><tbody>
-      ${rows.map(({ r, o, p }) => `<tr class="click" data-cc-open="${r.id}">
+      ${topRows(`cc-${g.ws}`, rows, 5).map(({ r, o, p }) => `<tr class="click" data-cc-open="${r.id}">
         <td class="name">${icn(r.output)}${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
           <div style="margin-top:3px">${craftBadge(r.analysis.verdict)}${top && r.id === top.r.id && rows.length > 1 ? ` <span class="badge v-buy">lời/ngày cao nhất</span>` : ""}</div></td>
         <td class="num">${fmtDur(r.craft_minutes)}</td>
@@ -2421,12 +2440,13 @@ function renderCompare() {
         <td class="num" style="white-space:normal">${p ? startsLabel(p) : `<span class="neg">lỗ — không nên chế</span>`}</td>
         <td class="num">${p ? `<b class="pos">${fmt(p.profit_per_day)}</b>` : "—"}</td>
         <td class="num">${o.win_rate != null ? `${o.win_rate}% <span style="color:var(--muted)">(${o.days} ngày)</span>` : "—"}</td></tr>`).join("")}
-      </tbody></table></div>` : "";
+      </tbody></table></div>${moreBtn(`cc-${g.ws}`, rows.length, 5)}` : "";
     return `<div style="margin-bottom:20px"><h4 style="margin:0 0 4px;font-size:15px">${esc(g.name)}
         <span class="hint" style="font-weight:400">· ${g.recipes.length} công thức</span></h4>
       <div style="line-height:2">${head}</div>${table}
       ${ok.length === 1 ? `<p class="hint">Nhập thêm công thức xưởng ${esc(g.name)} để app so sánh và xếp lịch xen kẽ.</p>` : ""}
-      ${bad.length ? `<p class="hint">Chưa tính được (thiếu giá): ${bad.map((r) => esc(r.output)).join(", ")}.</p>` : ""}</div>`;
+      ${bad.length ? `<p class="hint">Chưa tính được (thiếu giá): ${topRows(`bad-${g.ws}`, bad, 5).map((r) => esc(r.output)).join(", ")}${
+        bad.length > 5 ? ` <a href="#" data-more="bad-${g.ws}">${moreOpen.has(`bad-${g.ws}`) ? "thu gọn" : `… và ${bad.length - 5} món khác`}</a>` : ""}.</p>` : ""}</div>`;
   });
   box.innerHTML = (groups.length > 1 && total ? `<div class="note" style="border:1px solid var(--line);border-radius:10px;margin-bottom:14px">
     Các xưởng chạy song song, mỗi xưởng theo lịch tốt nhất: lời <b class="pos">~${fmt(total)}/ngày</b>
@@ -2827,14 +2847,15 @@ function renderTarget() {
   const res = (v) => `<span class="${v > 0 ? "pos" : "neg"}">${v > 0 ? "lãi" : "lỗ"} ${fmt(Math.abs(v))}</span>`;
 
   const summary = [];
+  const andMore = (a) => (a.length > 3 ? ` và ${a.length - 3} loại khác (xem bảng dưới)` : "");
   if (ownC) summary.push(`Chế ${esc(t.name)} → bán ${fmt(ownC.n)} viên lúc ${hh(ownC.o.sell_hour)} (+${fmt(ownC.o.value)})
     → mua lại ${fmt(ownC.nBuy)} viên lúc ${hh(t.buy_hour)} (−${fmt(ownC.buy)}), tiền chế −${fmt(ownC.o.cost)}:
     ${res(ownC.result)} → <b class="${ownC.result > 0 ? "pos" : "neg"}">${esc(swapVerdict(ownC, t).short)}</b>`);
   if (own && others.length) summary.push(better.length
-    ? `So với 1 lần chế ${esc(t.name)}: <b class="pos">lãi hơn</b> với ${better.map((c) => `<b>${esc(c.r.output)}</b> (+${fmt(c.vsOwn)})`).join(", ")}`
+    ? `So với 1 lần chế ${esc(t.name)}: <b class="pos">lãi hơn</b> với ${better.slice(0, 3).map((c) => `<b>${esc(c.r.output)}</b> (+${fmt(c.vsOwn)})`).join(", ")}${andMore(better)}`
     : `So với 1 lần chế ${esc(t.name)}: <b class="neg">không loại nào lãi hơn</b> (gần nhất ${esc(others[0].r.output)}, thiệt ${fmt(-others[0].vsOwn)})`);
   if (!own && others.length) summary.push(better.length
-    ? `Bán rồi mua ${esc(t.name)} có lãi (gồm tiền chế): ${better.map((c) => `<b>${esc(c.r.output)}</b> (+${fmt(c.result)})`).join(", ")}`
+    ? `Bán rồi mua ${esc(t.name)} có lãi (gồm tiền chế): ${better.slice(0, 3).map((c) => `<b>${esc(c.r.output)}</b> (+${fmt(c.result)})`).join(", ")}${andMore(better)}`
     : `<span class="neg">Không loại nào bán rồi mua ${esc(t.name)} có lãi (gồm tiền chế)</span>`);
 
   let plan = "";
@@ -2863,7 +2884,7 @@ function renderTarget() {
   html += `<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px"><table>
     <thead><tr><th>Chế loại</th><th>Bán đạn chế lúc (giá cao nhất) · lời mỗi lần</th><th style="white-space:normal;min-width:110px">Tiền lời đổi được (viên ${esc(t.name)})</th>
       <th style="white-space:normal">${own ? `So với 1 lần chế ${esc(t.name)}` : `Bán rồi mua ${esc(t.name)}`} (gồm tiền chế)</th></tr></thead><tbody>
-    ${rows.map((x) => `<tr class="click" data-target-open="${x.r.id}">
+    ${topRows("target", rows, 5).map((x) => `<tr class="click" data-target-open="${x.r.id}">
       <td class="name">${icn(x.r.output)}${esc(x.r.output)} <span class="hint" style="font-weight:400">×${fmt(x.r.output_qty)} · ${fmtDur(x.r.craft_minutes)}</span>
         <div style="margin-top:3px">${craftBadge(x.r.analysis.verdict)}${x.c.self ? ` <span class="badge v-consider">chính là đạn bạn bắn</span>` : ""}</div>
         ${swapShort(x.c, t)}</td>
@@ -2875,7 +2896,7 @@ function renderTarget() {
       <td class="num" style="white-space:normal;min-width:110px">${x.rounds > 0 ? `<b>${fmt(x.rounds)}</b> viên<div class="hint" style="margin:0">mỗi lần chế</div><div class="hint" style="margin:0">${fmt(Math.round(x.perHour))} viên/giờ chế</div>`
         : `<span class="neg">lỗ — không đổi được</span>`}</td>
       <td style="min-width:250px;white-space:normal;text-align:left">${swapHtml(x.c, t, true)}</td></tr>`).join("")}
-    </tbody></table></div>
+    </tbody></table></div>${moreBtn("target", rows.length, 5, "loại đạn")}
     <p class="hint">Bán đạn chế lúc giá cao nhất (sau phí + cọc), mua ${esc(t.name)} lúc ${hh(t.buy_hour)} ~${fmt(t.price)}/viên.
       ${own ? `Số viên mua = 1 lần chế ${esc(t.name)} (${fmt(own.output_qty)} viên).` : ""} Tiền chế = nguyên liệu mua đúng giờ rẻ.
       Bấm một dòng để xem chi tiết công thức.</p>`;
