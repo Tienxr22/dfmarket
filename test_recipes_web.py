@@ -81,6 +81,31 @@ class ImportTest(unittest.TestCase):
         with self.assertRaises(ValueError):  # xưởng Lv.1 chưa mở công thức này
             app.import_web_recipe(self.store, 905, level=1, cn_fallback=True)
 
+    def test_exchange_material_priced_from_market(self):
+        # Titanium Alloy ×4 đổi ở Quân Nhu từ 1 Bộ Vi Xử Lý + 1 Gel Năng Lượng Cam (data/doi-quan-nhu.json)
+        sync = dfloadout.Sync(self.store, log=lambda *_: None)
+        for ext, name, price in [("15030050003", "Bộ Vi Xử Lý Tự Lập Trình", 80000), ("15060080008", "Gel Năng Lượng Cam", 40000)]:
+            iid = sync.item_for(ext, name)
+            self.store.execute("INSERT INTO prices(item_id, price, observed_at, source) VALUES (?, ?, ?, 'dfloadout')",
+                               (iid, price, app.now_iso()))
+        vest = next(r for r in app.build_web_recipes(self.store)["recipes"] if r["key"] == 905)
+        self.assertEqual(vest["missing"], 0)
+        rid, _ = app.import_web_recipe(self.store, 905, level=3)  # không cần nhập giá tay
+        ti = next(m for m in self.store.recipes()[0]["materials"] if m["name"] == "Titanium Alloy")
+        self.assertEqual((ti["manual_price"], ti["price_src"]), (30000, "doi:15020050006"))  # (80k + 40k) / 4
+        self.assertIn("Đổi Quân Nhu", ti["price_note"])
+        # giá chợ của đồ đem đổi lên thì giá nguyên liệu tự tính lại
+        gel = self.store.query("SELECT item_id FROM ext_items WHERE ext_id = '15060080008'")[0]["item_id"]
+        self.store.execute("UPDATE prices SET price = 120000 WHERE item_id = ?", (gel,))
+        self.assertEqual(app.refresh_exchange_prices(self.store), 1)
+        ti = next(m for m in self.store.recipes()[0]["materials"] if m["name"] == "Titanium Alloy")
+        self.assertEqual(ti["manual_price"], 50000)
+
+    def test_exchange_with_coins(self):
+        fuel = app.exchange_cost(self.store, "15020010028")
+        self.assertEqual(fuel["unit"], 22975)
+        self.assertIn("22.975 tiền", fuel["note"])
+
 
 if __name__ == "__main__":
     unittest.main()

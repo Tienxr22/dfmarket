@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "23 * * * *"   # phút 23 mỗi giờ (đầu giờ GitHub hay quá tải, chạy trễ)
   workflow_dispatch:       # bấm "Run workflow" để chạy ngay
+    inputs:
+      nhap_cong_thuc:
+        description: "Nhap (lai) moi cong thuc che tao tu web (yunmaku.com)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # cất dữ liệu vào bản phát hành
@@ -60,6 +65,10 @@ jobs:
           fi
           echo "PC_SHA=${pc:-$ingested}" >> "$GITHUB_ENV"
           node deploy/web-tinh.mjs giai market.db.enc market.db
+
+      - name: Nhap cong thuc web
+        if: ${{ inputs.nhap_cong_thuc }}
+        run: python3 nhap_cong_thuc.py --db market.db
 
       - name: Lay gia moi tu dfloadout.gg
         run: |

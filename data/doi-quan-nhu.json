@@ -1,0 +1,16 @@
+{
+  "source": "orzice.com (Tencent/server Trung Quốc) - mục 军需处兑换 trên trang từng vật phẩm, lấy 29/11/2026. Kiểm tra lại trong game Garena.",
+  "note": "Nguyên liệu chế tạo không bán trên chợ: đổi ở Quân Nhu (bộ phận) bằng tiền hoặc bằng đồ khác. Giá mỗi cái = tổng giá chợ đồ đem đổi / số nhận được.",
+  "exchanges": {
+    "15020010028": {"cn": "燃油", "en": "Fuel", "get": 1, "coins": 22975, "unlock": 15, "limit": "2 lần / 2 giờ"},
+    "15020010035": {"cn": "高级燃料", "en": "Premium Fuel", "get": 4, "unlock": 30, "limit": "20 lần / 2 giờ",
+                    "cost": [{"id": "15080040002", "cn": "海盗弯刀", "qty": 1}, {"id": "15080050071", "cn": "盒装挂耳咖啡", "qty": 1}]},
+    "15080050024": {"cn": "中级子弹生产零件", "en": "Intermediate Ammo Production Part", "get": 4, "unlock": 18, "limit": "20 lần / 2 giờ",
+                    "cost": [{"id": "15040010019", "cn": "E型滤毒罐", "qty": 1}, {"id": "15020010018", "cn": "机械破障锤", "qty": 1}]},
+    "15020050006": {"cn": "钛合金", "en": "Titanium Alloy", "get": 4, "unlock": 12, "limit": "20 lần / 2 giờ",
+                    "cost": [{"id": "15030050003", "cn": "可编程处理器", "qty": 1}, {"id": "15060080008", "cn": "清新橘味能量凝胶", "qty": 1}]},
+    "15020050004": {"cn": "防弹陶瓷", "en": "Ceramic Armor", "get": 1, "coins": 36603, "unlock": 9, "limit": "2 lần / 2 giờ"},
+    "15020010025": {"cn": "高分子布料", "en": "Polymer Fabric", "get": 1, "coins": 16369, "guess": true,
+                    "limit": "chưa rõ cách đổi - tạm tính theo giá server Trung Quốc"}
+  }
+}

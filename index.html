@@ -2862,7 +2862,9 @@ function craftDetail(r) {
   const mats = a.materials.map((m) => {
     const p = matHour[m.name] || {};
     return `<tr class="click" data-open-item="${m.item_id}" title="Xem chi tiết giá của ${esc(m.name)}">
-    <td class="name">${esc(m.name)} <span class="hint" style="font-weight:400">↗</span>${m.manual ? ` <span class="hint">(giá tự nhập)</span>` : !m.hourly ? ` <span class="hint">(chưa có giá theo giờ)</span>` : ""}</td>
+    <td class="name">${esc(m.name)} <span class="hint" style="font-weight:400">↗</span>${m.manual
+      ? (m.price_note ? `<div class="hint" style="font-weight:400;margin:2px 0 0">${esc(m.price_note)}</div>` : ` <span class="hint">(giá tự nhập)</span>`)
+      : !m.hourly ? ` <span class="hint">(chưa có giá theo giờ)</span>` : ""}</td>
     <td class="num">${fmt(m.qty)}</td>
     <td class="num">${p.hour != null ? timePill(p.hour, "buy") : "—"}</td>
     <td class="num"><b class="pos">≤ ${fmt(p.price)}</b></td><td class="num"><b>${fmt(p.total)}</b></td>

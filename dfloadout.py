@@ -70,6 +70,7 @@ _ATTR_RE = re.compile(r'\b(data-[a-z]+)="([^"]*)"')
 _HIT_TIME_RE = re.compile(r"(\d\d)/(\d\d) (\d\d):(\d\d)\s*[–-]\s*(\d\d):(\d\d)")
 SITE_TZ = timezone(timedelta(hours=7))  # dfloadout ghi giờ Việt Nam
 HISTORY_RANGE = "24h"  # khung 24h chia từng giờ; 7d / 30d chỉ còn khối 3 / 12 tiếng
+HISTORY_FULL_HOURS = 24  # món đã có giá ở ngần này giờ trong 24 giờ qua thì khỏi tải lại biểu đồ
 _UPDATED_RE = re.compile(r"Cập nhật (\d+) (giây|phút|giờ|ngày) trước")
 _UPDATED_ISO_RE = re.compile(r'<time datetime="(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z)">Cập nhật')
 _TITLE_RE = re.compile(r"<title>Giá (.*?) trên chợ đấu giá", re.S)
@@ -316,6 +317,25 @@ class Sync:
             self.log("CẢNH BÁO: không đọc được giá từng giờ của món nào — có thể dfloadout.gg đã đổi giao diện trang chi tiết")
         return added, failed
 
+    def needs_history(self, ext_ids, now=None):
+        """Món còn thiếu giá ở giờ nào đó trong 24 giờ qua — chỉ những món này mới cần tải biểu đồ 24h để bù.
+        Món đã đủ giá từng giờ (lấy giá đều đặn mỗi giờ) thì bỏ qua cho đỡ tải dfloadout.gg."""
+        # 24 giờ trọn vẹn trước giờ hiện tại (giờ đang chạy không xét: có khi chưa có giá)
+        until = (now or datetime.now()).replace(minute=0, second=0, microsecond=0)
+        since = until - timedelta(hours=HISTORY_FULL_HOURS)
+        have = {}
+        ids = list(ext_ids)
+        for k in range(0, len(ids), 500):
+            part = ids[k:k + 500]
+            for r in self.store.query(
+                f"""SELECT e.ext_id, COUNT(DISTINCT substr(p.observed_at, 1, 13)) AS n FROM ext_items e
+                    JOIN prices p ON p.item_id = e.item_id AND p.source = ? AND p.observed_at >= ? AND p.observed_at < ?
+                    WHERE e.ext_id IN ({','.join('?' * len(part))}) GROUP BY e.ext_id""",
+                (SOURCE, since.isoformat(timespec="seconds"), until.isoformat(timespec="seconds"), *part),
+            ):
+                have[r["ext_id"]] = r["n"]
+        return [e for e in ids if have.get(e, 0) < HISTORY_FULL_HOURS]
+
     def watch_ammo_and_recipes(self):
         """Đặt danh sách theo dõi = mọi loại đạn + mọi nguyên liệu/thành phẩm trong công thức chế tạo. Trả về số món."""
         st = self.store
@@ -398,11 +418,15 @@ def main():
             seen, added = sync.snapshot()
             added += sync.snapshot(GROUPS["dan"])[1]  # đánh dấu món nào là đạn (chỉ đạn mua về bán lại được)
             log(f"Xong: {seen} vật phẩm, {added} giá mới.")
+            n = app.refresh_exchange_prices(sync.store)  # nguyên liệu đổi Quân Nhu: giá theo giá chợ mới của đồ đem đổi
+            if n:
+                log(f"Cập nhật giá {n} nguyên liệu đổi Quân Nhu.")
             sync.ensure_watch()  # đạn + đồ chế tạo + món yêu thích luôn có giá mới
             watch = sync.watchlist()
             if watch:
-                log(f"Lấy lịch sử theo giờ của {len(watch)} món đang theo dõi...")
-                added, failed = sync.update_histories([w["ext_id"] for w in watch])
+                need = sync.needs_history([w["ext_id"] for w in watch])
+                log(f"Lấy lịch sử theo giờ của {len(need)}/{len(watch)} món đang theo dõi còn thiếu giờ...")
+                added, failed = sync.update_histories(need)
                 log(f"Xong lịch sử: {added} giá mới" + (f", {failed} món lỗi" if failed else "") + ".")
             else:
                 log("Chưa theo dõi món nào. Thêm bằng: py dfloadout.py theo-doi <ID hoặc link dfloadout>")

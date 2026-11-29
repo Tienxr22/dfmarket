@@ -615,7 +615,7 @@ def craft_analysis(materials, output_points, output_qty, craft_minutes, fee_rate
         "cost_by_hour": {str(h): round(v) for h, v in cost_by_hour.items()},
         "value_by_hour": {str(h): round(v) for h, v in value_by_hour.items()},
         "materials": [{"name": m["name"], "item_id": m.get("item_id"), "qty": m["qty"], "manual": m["manual"], "median": round(m["med"]),
-                       "last": m["last"], "last_at": m["last_at"],
+                       "last": m["last"], "last_at": m["last_at"], "price_note": m.get("price_note"),
                        "cheapest_hour": None if m["manual"] or not m["prof"] else min(m["prof"], key=m["prof"].get),
                        "cheapest_price": None if m["manual"] or not m["prof"] else round(min(m["prof"].values())),
                        "hourly": bool(m["prof"])} for m in mats],

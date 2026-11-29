@@ -144,6 +144,16 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.sync.history("37250100001")[1], 2)
         self.assertIn("range=24h", paths[0])
 
+    def test_needs_history_skips_items_with_every_hour(self):
+        now = datetime(2026, 11, 29, 18, 30)
+        full = self.sync.item_for("111", "Đủ giờ")
+        gap = self.sync.item_for("222", "Thiếu giờ")
+        self.sync.item_for("333", "Chưa có giá")
+        rows = [(full, now - dfloadout.timedelta(hours=h), 10, 1) for h in range(25)]
+        rows += [(gap, now - dfloadout.timedelta(hours=h), 10, 1) for h in range(25) if h != 7]
+        self.sync.save([(i, t.replace(minute=0), p, s) for i, t, p, s in rows])
+        self.assertEqual(self.sync.needs_history(["111", "222", "333"], now=now), ["222", "333"])
+
     def test_warns_when_layout_changed(self):
         logs = []
         self.sync.log = logs.append

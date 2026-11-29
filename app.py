@@ -112,6 +112,12 @@ class Store:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
+        # cột thêm sau: nguồn giá tự nhập ("doi:<mã game>" = giá đổi Quân Nhu, tự tính lại theo giá chợ) + ghi chú hiện cho người dùng
+        have = {r[1] for r in self.conn.execute("PRAGMA table_info(recipe_materials)")}
+        for col in ("price_src", "price_note"):
+            if col not in have:
+                self.conn.execute(f"ALTER TABLE recipe_materials ADD COLUMN {col} TEXT")
+        self.conn.commit()
 
     def query(self, sql, args=()):
         with self.lock:
@@ -249,7 +255,8 @@ class Store:
             if qty <= 0:
                 raise ValueError(f"Số lượng nguyên liệu {m.get('item')} phải lớn hơn 0")
             price = analysis.parse_price(m["price"]) if str(m.get("price") or "").strip() else None
-            mats.append((self.item_id(m["item"]), qty, price))
+            src = m.get("price_src") if price is not None else None
+            mats.append((self.item_id(m["item"]), qty, price, src, m.get("price_note") if src else None))
         if not mats:
             raise ValueError("Cần ít nhất một nguyên liệu")
         out_id = self.item_id(data.get("output"))
@@ -263,14 +270,15 @@ class Store:
                 rid = self.conn.execute(
                     "INSERT INTO recipes(workshop, output_item_id, output_qty, craft_minutes, note, created_at) VALUES (?,?,?,?,?,?)",
                     (workshop, out_id, out_qty, minutes, (data.get("note") or "").strip() or None, now_iso())).lastrowid
-            self.conn.executemany("INSERT INTO recipe_materials(recipe_id, item_id, qty, manual_price) VALUES (?,?,?,?)",
-                                  [(rid, i, q, p) for i, q, p in mats])
+            self.conn.executemany("INSERT INTO recipe_materials(recipe_id, item_id, qty, manual_price, price_src, price_note) "
+                                  "VALUES (?,?,?,?,?,?)", [(rid, *m) for m in mats])
         return int(rid)
 
     def recipes(self):
         out = self.query("""SELECT r.*, i.name AS output FROM recipes r JOIN items i ON i.id = r.output_item_id
                             ORDER BY r.workshop, i.name""")
-        mats = self.query("""SELECT m.recipe_id, m.item_id, m.qty, m.manual_price, i.name FROM recipe_materials m
+        mats = self.query("""SELECT m.recipe_id, m.item_id, m.qty, m.manual_price, m.price_src, m.price_note, i.name
+                             FROM recipe_materials m
                              JOIN items i ON i.id = m.item_id ORDER BY m.rowid""")
         for r in out:
             r["materials"] = [m for m in mats if m["recipe_id"] == r["id"]]
@@ -440,10 +448,11 @@ class SyncRunner:
             sync = dfloadout.Sync(self.store, log=lambda *_: None)
             seen, added = sync.snapshot()
             added += sync.snapshot(dfloadout.GROUPS["dan"])[1]  # 3 trang: biết món nào là đạn (mua về bán lại được)
+            refresh_exchange_prices(self.store)  # nguyên liệu đổi Quân Nhu theo giá chợ mới
             if getattr(self, "rewatch", None) == "ammo_craft":
                 sync.watch_ammo_and_recipes()
             sync.ensure_watch()  # đạn + đồ chế tạo + món yêu thích luôn có giá mới (món từng lỗi đã lâu: thử lại)
-            watch = [w["ext_id"] for w in sync.watchlist()]
+            watch = sync.needs_history([w["ext_id"] for w in sync.watchlist()])  # chỉ món còn thiếu giờ trong 24 giờ qua
             self.phase, self.total = "history", len(watch)
             sync.progress = lambda k, total: setattr(self, "done", k)
             hist_added, failed = sync.update_histories(watch)
@@ -595,7 +604,7 @@ def build_recipes(store, days, fee_rate, buy_from, buy_to, sell_until=24):
     out = []
     for r in store.recipes():
         mats = [{"name": m["name"], "item_id": m["item_id"], "qty": m["qty"], "points": points(m["item_id"]),
-                 "manual_price": m["manual_price"]}
+                 "manual_price": m["manual_price"], "price_src": m.get("price_src"), "price_note": m.get("price_note")}
                 for m in r["materials"]]
         out.append({**r, "workshop_name": WORKSHOPS.get(r["workshop"], r["workshop"]),
                     "analysis": analysis.craft_analysis(mats, points(r["output_item_id"]), r["output_qty"],
@@ -651,6 +660,69 @@ def build_weekday(store, days):
     return {"weekdays": analysis.WEEKDAYS, "market": mk, "items": items, "from": dates["a"], "to": dates["b"]}
 
 
+EXCHANGE_FILE = os.path.join(BASE, "data", "doi-quan-nhu.json")
+
+
+def exchanges():
+    """Nguyên liệu không bán trên chợ mà đổi ở Quân Nhu: {mã game: {"get", "coins" | "cost": [{id, qty}], ...}}."""
+    try:
+        with open(EXCHANGE_FILE, encoding="utf-8") as f:
+            return json.load(f).get("exchanges", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _vnd(n):
+    return f"{int(round(n)):,}".replace(",", ".")
+
+
+def market_price(store, gid):
+    """Giá chợ gần đây của một món theo mã game: trung vị giá dfloadout 24 giờ trước lần giá mới nhất. (giá, tên) hoặc (None, None)."""
+    rows = store.query("""SELECT p.price, p.observed_at, i.name FROM prices p JOIN ext_items e ON e.item_id = p.item_id
+                          JOIN items i ON i.id = p.item_id
+                          WHERE e.ext_id = ? AND p.source = 'dfloadout' ORDER BY p.observed_at DESC LIMIT 60""", (gid,))
+    if not rows:
+        return None, None
+    cutoff = (datetime.fromisoformat(rows[0]["observed_at"]) - timedelta(hours=24)).isoformat(timespec="seconds")
+    return int(round(analysis.median([r["price"] for r in rows if r["observed_at"] >= cutoff]))), rows[0]["name"]
+
+
+def exchange_cost(store, gid, ex=None):
+    """Giá mỗi cái của một nguyên liệu đổi ở Quân Nhu, theo giá chợ VN của đồ đem đổi.
+    Trả về {"unit", "note"} hoặc None (không có công thức đổi / đồ đem đổi chưa có giá)."""
+    ex = ex or exchanges().get(str(gid))
+    if not ex:
+        return None
+    get = int(ex.get("get") or 1)
+    if ex.get("coins"):
+        note = f"Đổi Quân Nhu bằng {_vnd(ex['coins'])} tiền" + (f" được {get} cái" if get > 1 else "")
+        if ex.get("guess"):
+            note += " (tạm tính theo server Trung Quốc, chưa rõ cách đổi)"
+        return {"unit": int(round(ex["coins"] / get)), "note": note}
+    total, parts = 0, []
+    for c in ex.get("cost") or []:
+        price, name = market_price(store, c["id"])
+        if price is None:
+            return None
+        total += price * int(c["qty"])
+        parts.append(f"{c['qty']} {name} ({_vnd(price)})")
+    if not parts:
+        return None
+    return {"unit": int(round(total / get)), "note": f"Đổi Quân Nhu: {' + '.join(parts)} → {get} cái"}
+
+
+def refresh_exchange_prices(store):
+    """Giá nguyên liệu đổi Quân Nhu đi theo giá chợ của đồ đem đổi: tính lại sau mỗi lần lấy giá. Trả về số nguyên liệu đã cập nhật."""
+    n = 0
+    for r in store.query("SELECT DISTINCT price_src FROM recipe_materials WHERE price_src LIKE 'doi:%'"):
+        c = exchange_cost(store, r["price_src"][4:])
+        if c:
+            store.execute("UPDATE recipe_materials SET manual_price = ?, price_note = ? WHERE price_src = ?",
+                          (c["unit"], c["note"], r["price_src"]))
+            n += 1
+    return n
+
+
 def web_item_name(x):
     """Tên dùng trong app cho một món của công thức web: tên tiếng Việt trên chợ, không có thì tên tiếng Anh / tiếng Trung."""
     return x.get("vi") or x.get("en") or x.get("cn")
@@ -671,12 +743,21 @@ def build_web_recipes(store):
         return {"id": gid, "vi": r["name"] if r else None, "en": en.get(gid), "cn": cn,
                 "item_id": r["item_id"] if r else None, "on_market": bool(r) and r["item_id"] in priced}
 
+    ex, ex_cost = exchanges(), {}
+
+    def exchange(gid):  # nguyên liệu không bán trên chợ nhưng đổi được ở Quân Nhu và tính ra giá
+        if gid not in ex_cost:
+            ex_cost[gid] = exchange_cost(store, gid, ex.get(gid)) if gid in ex and not by_ext.get(gid) else None
+        return ex_cost[gid]
+
     out = []
     for w in data.get("recipes", []):
         o = item(w["output"]["id"], w["output"]["cn"])
-        mats = [{**item(m["id"], m["cn"]), "qty": m["qty"], "cn_price": m.get("cn_price")} for m in w["materials"]]
+        mats = [{**item(m["id"], m["cn"]), "qty": m["qty"], "cn_price": m.get("cn_price"),
+                 "exchange": bool(exchange(m["id"])), "exchange_note": (exchange(m["id"]) or {}).get("note")}
+                for m in w["materials"]]
         out.append({**w, "workshop_name": WORKSHOPS.get(w["workshop"], w["workshop"]), "output": o, "materials": mats,
-                    "missing": sum(not m["on_market"] for m in mats),
+                    "missing": sum(not m["on_market"] and not m["exchange"] for m in mats),
                     "existing_id": existing.get(o["item_id"]) if o["item_id"] else None})
     return {"source": data.get("source", recipes_web.SOURCE), "fetched_at": data.get("fetched_at"),
             "saved_at": data.get("saved_at"), "recipes": out}
@@ -699,19 +780,39 @@ def import_web_recipe(store, key, level=3, prices=None, cn_fallback=False, recip
     prices = prices or {}
     mats = []
     for m in w["materials"]:
-        price = None
+        price = src = note = None
         if not m["on_market"]:
             price = prices.get(m["id"])
-            if price in (None, "") and cn_fallback:
-                price = m.get("cn_price")
+            if price in (None, ""):  # đổi ở Quân Nhu: giá theo giá chợ của đồ đem đổi, tự cập nhật mỗi lần lấy giá
+                c = exchange_cost(store, m["id"]) if m.get("exchange", m["id"] in exchanges()) else None
+                if c:
+                    price, src, note = c["unit"], f"doi:{m['id']}", c["note"]
+            if price in (None, "") and cn_fallback and m.get("cn_price"):
+                price, src, note = m["cn_price"], "cn", "Giá tạm theo server Trung Quốc (không bán trên chợ VN)"
             if price in (None, ""):
                 raise ValueError(f"Nhập giá cho {web_item_name(m)} (không có trên chợ VN)")
             price = str(price)
-        mats.append({"item": web_item_name(m), "qty": m["qty"], "price": price})
+        mats.append({"item": web_item_name(m), "qty": m["qty"], "price": price, "price_src": src, "price_note": note})
     rid = store.save_recipe({"id": w["existing_id"], "workshop": w["workshop"], "output": web_item_name(w["output"]),
                              "output_qty": w["qty"], "craft_minutes": durations[max(usable)],
                              "note": f"Công thức từ yunmaku.com · xưởng Lv.{max(usable)}", "materials": mats})
     return rid, bool(w["existing_id"])
+
+
+def import_all_web_recipes(store, level=3, log=print):
+    """Nhập mọi công thức web tính được lời (thành phẩm có trên chợ VN, xưởng đủ cấp). Nguyên liệu không bán trên chợ:
+    giá đổi Quân Nhu, không có thì giá tạm server Trung Quốc. Công thức đã có cùng thành phẩm được thay (giữ nguyên ID).
+    Trả về {"added", "replaced", "skipped": [(tên, lý do)]}."""
+    web = build_web_recipes(store)["recipes"]
+    res = {"added": 0, "replaced": 0, "skipped": []}
+    for w in web:
+        try:
+            _, replaced = import_web_recipe(store, w["key"], level, cn_fallback=True, recipes=web)
+            res["replaced" if replaced else "added"] += 1
+        except ValueError as e:
+            res["skipped"].append((web_item_name(w["output"]), str(e)))
+    log(f"Nhập công thức web: thêm {res['added']}, thay {res['replaced']}, bỏ qua {len(res['skipped'])}")
+    return res
 
 
 def build_share(store, days, fee_rate, min_samples):
