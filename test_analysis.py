@@ -85,6 +85,34 @@ class AnalyzeTest(unittest.TestCase):
         self.assertGreater(r["trend_pct_per_day"], 0)
 
 
+class ForecastTest(unittest.TestCase):
+    def series(self, keep=0.8, days=14, seed=3):
+        """Giá theo giờ: tối (18h+) đắt hơn 20%, cộng phần lệch giữ lại `keep` mỗi giờ."""
+        import random
+        rnd, t0, r, pts = random.Random(seed), datetime(2026, 11, 1), 0.0, []
+        for i in range(24 * days):
+            t = t0 + timedelta(hours=i)
+            r = keep * r + rnd.gauss(0, 0.05)
+            pts.append((t + timedelta(minutes=5), round((120 if t.hour >= 18 else 100) * (1 + r))))
+        return pts
+
+    def test_learns_persistence_and_beats_hour_profile(self):
+        f = analysis.price_forecast(self.series())
+        self.assertGreater(f["phi"], 0.5)                  # lệch kéo dài nhiều giờ: học được
+        self.assertLess(f["err"], f["err_prof"])            # đoán sát hơn chỉ dùng giá theo giờ
+        self.assertEqual((f["prof"]["10"] < f["prof"]["20"]), True)
+        self.assertEqual(f["at"], "2026-11-14T23:00")
+
+    def test_no_persistence_falls_back_to_profile(self):
+        f = analysis.price_forecast(self.series(keep=0.0))
+        self.assertLess(f["phi"], 0.25)
+
+    def test_too_little_data(self):
+        self.assertIsNone(analysis.price_forecast([(datetime(2026, 11, 1, 8), 100)]))
+        f = analysis.price_forecast([(datetime(2026, 11, 1, 8), 100), (datetime(2026, 11, 2, 8), 110)])
+        self.assertEqual(f["phi"], 0.0)                     # chưa đủ cặp giờ liền nhau thì không đoán lệch
+
+
 class BacktestTest(unittest.TestCase):
     def hourly(self, prices):
         t0 = datetime(2026, 10, 1)

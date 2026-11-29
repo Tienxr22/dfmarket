@@ -1067,7 +1067,7 @@ class Handler(BaseHTTPRequestHandler):
             b0, b1, su = (int(float(s[k])) for k in ("buy_from", "buy_to", "sell_until"))
             recipes = build_recipes(st, days, fee, b0, b1, su)
             self.json({"workshops": WORKSHOPS, "target": target_info(st, days),
-                       "buy_from": b0, "buy_to": b1, "sell_until": su, "recipes": recipes,
+                       "buy_from": b0, "buy_to": b1, "sell_until": su, "recipes": recipes, "fee_rate": fee,
                        # giờ vào game được để bắt đầu chế: từ đầu giờ mua tới hạn chót bán
                        "plans": build_craft_plans(recipes, b0, su)})
         elif u.path == "/api/trades":

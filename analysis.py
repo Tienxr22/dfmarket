@@ -522,6 +522,74 @@ def craft_verdict(p, output_hourly=True):
     return verdict, reasons
 
 
+def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24)):
+    """Mô hình dự đoán giá một món trong 1–2 ngày tới (cho "chế xong lúc đó bán được bao nhiêu").
+
+    giá(t) ≈ giá thường gặp lúc giờ của t × (1 + mức + (lệch − mức) × phi^k), k = số giờ kể từ giá gần nhất
+    - giá thường gặp theo giờ: trung vị từng giờ trong ngày (giá lên xuống theo giờ lặp lại mỗi ngày).
+    - lệch: giá 3 giờ gần nhất cao / thấp hơn giá thường gặp đúng giờ đó bao nhiêu (+0.08 = cao hơn 8%).
+    - mức: lệch trung bình 24 giờ qua (giá cả ngày nay đang cao / thấp hơn thường lệ) × beta — phần mức giữ được sang
+      hôm sau, học từ lịch sử (món giá trôi theo ngày thì beta gần 1, món chỉ dao động quanh giá thường lệ thì gần 0).
+    - phi: phần lệch ngắn hạn còn giữ lại sang giờ sau, học từ lịch sử của chính món đó (0 = về ngay mức,
+      gần 1 = kéo dài nhiều giờ). Đoán càng xa thì lệch ngắn hạn càng nhỏ, chỉ còn mức 24 giờ.
+    Kèm sai số khi thử lại trên lịch sử (đứng ở từng giờ, đoán giá 1–24 giờ sau) so với chỉ dùng giá thường gặp theo giờ.
+    """
+    prof = _hour_profile(points)
+    if not prof:
+        return None
+    med = median(p for _, p in points)
+    price = {datetime(d.year, d.month, d.day, h): p for (d, h), p in hourly_prices(points).items()}
+    times = sorted(price)
+
+    def base(t):
+        return prof.get(t.hour, med)
+
+    res = {t: price[t] / base(t) - 1 for t in times}
+
+    def avg(t, hours):  # lệch trung bình các giờ có giá trong `hours` giờ tới t
+        v = [res[x] for x in (t - timedelta(hours=k) for k in range(hours)) if x in res]
+        return mean(v) if v else 0.0
+
+    level = {t: avg(t, 24) for t in times}
+    num = den = 0.0
+    pairs = 0
+    for t in times:
+        r1 = res.get(t + timedelta(hours=1))
+        if r1 is not None:
+            num += (res[t] - level[t]) * (r1 - level[t])
+            den += (res[t] - level[t]) ** 2
+            pairs += 1
+    phi = min(0.98, max(0.0, num / den)) if den > 0 and pairs >= min_pairs else 0.0
+    # mức 24 giờ có giữ được sang hôm sau không: học hệ số beta (0 = không, 1 = giữ nguyên) từ lịch sử
+    num = den = 0.0
+    pairs = 0
+    for t in times:
+        r24 = res.get(t + timedelta(hours=24))
+        if r24 is not None:
+            num += level[t] * r24
+            den += level[t] ** 2
+            pairs += 1
+    beta = min(1.0, max(0.0, num / den)) if den > 0 and pairs >= min_pairs else 0.0
+
+    err_m = err_p = 0.0
+    n = 0
+    for t in times:
+        lech, muc = avg(t, 3), beta * level[t]
+        for k in horizons:
+            actual = price.get(t + timedelta(hours=k))
+            if actual:
+                b = base(t + timedelta(hours=k))
+                err_m += abs(b * (1 + muc + (lech - muc) * phi ** k) - actual) / actual
+                err_p += abs(b - actual) / actual
+                n += 1
+    last = times[-1]
+    return {"prof": {str(h): round(v) for h, v in prof.items()}, "med": round(med),
+            "lech": round(avg(last, 3), 4), "muc": round(beta * level[last], 4), "phi": round(phi, 3), "beta": round(beta, 3),
+            "at": last.isoformat(timespec="minutes"),
+            "err": round(err_m / n * 100, 1) if n else None, "err_prof": round(err_p / n * 100, 1) if n else None,
+            "tests": n}
+
+
 def craft_analysis(materials, output_points, output_qty, craft_minutes, fee_rate, buy_from=8, buy_to=17, sell_until=24):
     """Chế tạo ở Black Site: mua nguyên liệu giờ nào, bán thành phẩm giờ nào, lời bao nhiêu.
 
@@ -620,6 +688,7 @@ def craft_analysis(materials, output_points, output_qty, craft_minutes, fee_rate
                        "cheapest_price": None if m["manual"] or not m["prof"] else round(min(m["prof"].values())),
                        "hourly": bool(m["prof"])} for m in mats],
         "output_hourly": bool(out["prof"]),
+        "forecast": price_forecast(output_points),  # dự đoán giá thành phẩm lúc chế xong
     }
 
 

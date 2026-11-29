@@ -66,6 +66,10 @@ body.static [data-office-trade], body.static [data-unfav-item], body.static [dat
 body.static [data-watch-ammo-craft] { display: none !important; }
 body.static [data-fav-recipe] { pointer-events: none; opacity: .6; }
 .sync-bar[hidden], .sync-bar [hidden] { display: none !important; }
+#toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1000; max-width: calc(100% - 32px);
+  display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 12px; background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line-strong); box-shadow: 0 8px 28px rgba(0,0,0,.28); font-weight: 600; }
+#toast[hidden] { display: none; }
 .ic { object-fit: contain; vertical-align: middle; margin: -4px 8px -4px 0; border-radius: 6px; background: var(--panel-2); }
 #staticText::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
   background: var(--accent); margin-right: 7px; vertical-align: 1px; }
@@ -560,6 +564,20 @@ details.explain p { margin: 10px 0 0; }
       giờ đắt nhất trong ngày, lần đầu tiên sau khi chế xong. Mọi con số đã trừ phí + cọc khi bán.</p>
   </div>
   <div class="cards" id="craftKpis" style="margin-bottom:16px"></div>
+  <div class="panel" id="crafting" hidden>
+    <div class="panel-head"><div><h3>⏱ Đang chế</h3>
+      <p class="hint">Lưu trên máy / điện thoại này. Trang đang mở thì app báo khi xong. Muốn được nhắc cả khi đã đóng trang hay khoá
+        màn hình: bấm <b>📅 Thêm vào lịch</b> (iPhone: mở tệp vừa tải → Thêm vào Lịch) hoặc <b>Google Lịch</b> (Android) — lịch của
+        điện thoại sẽ báo đúng giờ xong.</p></div></div>
+    <div class="panel-body" id="craftingList"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>⚡ Chế ngay bây giờ — mua nguyên liệu giá lúc này, chế xong bán được bao nhiêu</h3>
+      <p class="hint" id="nowHint"></p></div>
+      <div class="filters"><button class="chip nsort active" type="button" data-nsort="hour">Lời / giờ chế</button>
+        <button class="chip nsort" type="button" data-nsort="craft">Lời mỗi lần</button></div></div>
+    <div class="panel-body" id="craftNow"></div>
+  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -2366,6 +2384,8 @@ function renderCraft() {
   const bestHour = ok.slice().sort((a, b) => b.analysis.office.profit_per_hour - a.analysis.office.profit_per_hour)[0];
   renderTarget();
   renderCompare();
+  renderNow();
+  renderRunning();
   const perDay = Object.values(craftData.plans || {}).reduce((s, p) => s + (p.best?.profit_per_day || 0), 0);
   $("#craftKpis").innerHTML = `
     ${card("Nên chế", `${ok.filter((r) => r.analysis.verdict === "craft").length}<span style="font-size:14px;color:var(--muted)"> / ${all.length}</span>`,
@@ -2384,7 +2404,8 @@ function renderCraft() {
   $("#craftDetails").innerHTML = shown.map((r) => `<div class="panel" id="craftDetail-${r.id}">
     <div class="panel-head"><div><h3>${esc(r.output)} ×${fmt(r.output_qty)}</h3>
       <p class="hint">${esc(r.workshop_name)} · chế ${fmtDur(r.craft_minutes)}${r.note ? ` · ${esc(r.note)}` : ""}</p></div>
-      <div>${favBtn("recipe", r.id)} <button class="btn ghost" style="padding:4px 12px" data-open-item="${r.output_item_id}">Xem chi tiết thành phẩm ↗</button>
+      <div><button class="btn" type="button" data-craft-start="${r.id}" style="padding:4px 12px">▶ Bắt đầu chế</button>
+        ${favBtn("recipe", r.id)} <button class="btn ghost" style="padding:4px 12px" data-open-item="${r.output_item_id}">Xem chi tiết thành phẩm ↗</button>
         <button class="x" data-craft-close="${r.id}" title="Đóng">✕ đóng</button></div></div>
     <div class="panel-body">${craftDetail(r)}</div></div>`).join("");
   shown.forEach((r) => { wireHourChart(`cc${r.id}`); wireHourChart(`cs${r.id}`); wireHourChart(`cw${r.id}`); });
@@ -2460,6 +2481,171 @@ $("#craftCompare").addEventListener("click", (e) => {
   $(`#craftDetail-${id}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
 });
 
+
+// --- Chế ngay bây giờ: nguyên liệu mua giá lúc này, thành phẩm bán lúc chế xong (giá do mô hình dự đoán) ---
+let nowSort = "hour";
+const awakeAt = (h) => { const a = craftData.buy_from, b = Math.min(24, craftData.sell_until); return a < b ? h >= a && h < b : h >= a || h < b; };
+function sellAfter(done) {  // chế xong lúc bạn còn thức thì bán luôn, không thì bán lúc bạn dậy
+  const t = new Date(done);
+  for (let i = 0; i < 48 && !awakeAt(t.getHours()); i++) { t.setMinutes(0, 0, 0); t.setHours(t.getHours() + 1); }
+  return t;
+}
+const atLabel = (d, now = new Date()) => {
+  const days = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 864e5);
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}${days === 1 ? " hôm sau" : days > 1 ? ` (+${days} ngày)` : ""}`;
+};
+// mô hình: giá thường gặp đúng giờ đó × (1 + mức 24 giờ qua + phần lệch mấy giờ gần nhất, nhỏ dần theo phi mỗi giờ)
+function forecastAt(f, t) {
+  const b = f.prof[String(t.getHours())] ?? f.med;
+  const k = Math.max(0, (t - new Date(f.at)) / 3600e3);
+  return b * (1 + f.muc + (f.lech - f.muc) * Math.pow(f.phi, k));
+}
+function craftNowCalc(r, now) {
+  const a = r.analysis;
+  if (!a.ok) return null;
+  const fee = craftData.fee_rate ?? feeTotal() / 100;
+  const cost = a.materials.reduce((s, m) => s + m.qty * (m.manual ? m.median : m.last ?? m.median), 0);
+  const done = new Date(now.getTime() + r.craft_minutes * 60000), sellAt = sellAfter(done);
+  const unit = (t) => (a.forecast ? forecastAt(a.forecast, t) : a.value_by_hour[String(t.getHours())] / r.output_qty / (1 - fee));
+  const price = unit(sellAt), value = r.output_qty * price * (1 - fee), profit = value - cost;
+  let wait = null;  // để dành thêm vài giờ (lúc còn thức) có bán được giá hơn hẳn không
+  for (let i = 1; i <= 12; i++) {
+    const t = new Date(sellAt); t.setMinutes(0, 0, 0); t.setHours(t.getHours() + i);
+    if (!awakeAt(t.getHours())) continue;
+    const v = r.output_qty * unit(t) * (1 - fee);
+    if (v > (wait ? wait.value : value)) wait = { at: t, value: v };
+  }
+  if (wait && wait.value - value < 0.02 * Math.abs(value)) wait = null;
+  const stale = a.materials.filter((m) => !m.manual && m.last_at && now - new Date(m.last_at) > 6 * 3600e3).map((m) => m.name);
+  return { r, cost, done, sellAt, price, value, profit, ret: cost ? (profit / cost) * 100 : null,
+    perHour: profit / (r.craft_minutes / 60), wait, stale, fc: a.forecast };
+}
+const nowRow = (c) => `<tr>
+  <td class="name">${icn(c.r.output)}${esc(c.r.output)} <span class="hint" style="font-weight:400">×${fmt(c.r.output_qty)} · ${fmtDur(c.r.craft_minutes)}</span>
+    <div style="margin-top:3px">${craftBadge(c.r.analysis.verdict)}</div></td>
+  <td class="num">${fmt(c.cost)}${c.stale.length ? `<div class="hint" style="margin:2px 0 0" title="${esc(c.stale.join(", "))}">⚠ ${c.stale.length} nguyên liệu giá cũ hơn 6 giờ</div>` : ""}</td>
+  <td class="num">xong ${atLabel(c.done)}${c.sellAt - c.done > 60000 ? `<div class="hint" style="margin:2px 0 0">bán ${atLabel(c.sellAt)} (lúc bạn dậy)</div>` : ""}</td>
+  <td class="num">${fmt(c.value)}<div class="hint" style="margin:2px 0 0">~${fmt(c.price)}/cái${c.fc && Math.abs(c.fc.lech) >= 0.03
+    ? ` · đang ${c.fc.lech > 0 ? "cao" : "thấp"} hơn thường lệ ${Math.round(Math.abs(c.fc.lech) * 100)}%` : ""}</div></td>
+  <td class="num ${c.profit > 0 ? "pos" : "neg"}"><b>${money(c.profit)}</b><div style="font-size:12px">${pct(c.ret)}</div>
+    ${c.wait ? `<div class="hint" style="margin:2px 0 0">để tới ${atLabel(c.wait.at)} mới bán: ${money(c.wait.value - c.cost)}</div>` : ""}</td>
+  <td class="num">${money(c.perHour)}<span class="hint">/giờ</span></td>
+  <td><button class="btn ghost" type="button" data-craft-start="${c.r.id}" style="padding:4px 10px;white-space:nowrap">▶ Bắt đầu chế</button></td></tr>`;
+function renderNow() {
+  const box = $("#craftNow");
+  if (!craftData || !box) return;
+  const now = new Date(), calc = craftData.recipes.map((r) => craftNowCalc(r, now)).filter(Boolean);
+  const fcs = calc.map((c) => c.fc).filter((f) => f && f.tests);
+  const avgOf = (k) => fcs.reduce((s, f) => s + f[k] * f.tests, 0) / fcs.reduce((s, f) => s + f.tests, 0);
+  const last = (state.sync && state.sync.last) || (STATIC && staticMain.prices_at);
+  $("#nowHint").innerHTML = `Bây giờ ${atLabel(now)}. Nguyên liệu tính theo giá rao thấp nhất lần cập nhật gần nhất (${last ? when(last) : "—"}).
+    Giá bán lúc chế xong do <b>mô hình dự đoán</b>: giá thường gặp đúng giờ đó, chỉnh theo việc giá mấy giờ gần đây và cả ngày nay đang cao / thấp
+    hơn thường lệ (phần lệch nhỏ dần theo thời gian, tốc độ học từ lịch sử từng món)${fcs.length
+      ? ` — thử lại trên lịch sử, đoán sai trung bình <b>±${avgOf("err").toFixed(1)}%</b> (nếu chỉ dùng giá thường gặp theo giờ: ±${avgOf("err_prof").toFixed(1)}%)` : ""}.
+    Chế xong lúc bạn ngủ (ngoài ${hh(craftData.buy_from)}–${craftData.sell_until >= 24 ? "24:00" : hh(craftData.sell_until)}) thì tính bán lúc
+    ${hh(craftData.buy_from)} hôm sau. Đã trừ phí + cọc.`;
+  const key = nowSort === "hour" ? (c) => c.perHour : (c) => c.profit, running = runLoad();
+  box.innerHTML = Object.entries(craftData.workshops).map(([ws, name]) => {
+    const rows = calc.filter((c) => c.r.workshop === ws).sort((x, y) => key(y) - key(x));
+    if (!rows.length) return "";
+    const busy = running.find((x) => x.ws === ws && x.end > now);
+    return `<div style="margin-bottom:18px"><h4 style="margin:0 0 6px;font-size:15px">${esc(name)}
+        ${busy ? ` <span class="badge v-consider">đang chế ${esc(busy.name)} · xong ${atLabel(new Date(busy.end))}</span>` : ""}</h4>
+      <div class="table-wrap" style="border:1px solid var(--line);border-radius:10px"><table>
+      <thead><tr><th>Món</th><th>Mua nguyên liệu bây giờ</th><th>Chế xong · bán lúc</th><th>Bán được (dự đoán)</th><th>Lời</th>
+        <th>Lời / giờ chế</th><th></th></tr></thead><tbody>${topRows(`now-${ws}`, rows, 5).map(nowRow).join("")}</tbody></table></div>
+      ${moreBtn(`now-${ws}`, rows.length, 5)}</div>`;
+  }).join("") || `<p class="hint">Chưa có công thức tính được (thiếu giá).</p>`;
+}
+$$(".nsort").forEach((c) => c.addEventListener("click", () => {
+  $$(".nsort").forEach((x) => x.classList.toggle("active", x === c)); nowSort = c.dataset.nsort; renderNow();
+}));
+
+// --- Đang chế: bấm Bắt đầu chế → đếm ngược, báo khi xong (trang đang mở) và thêm nhắc vào lịch điện thoại ---
+const RUN_KEY = "dfm-dang-che";
+const runLoad = () => { try { return JSON.parse(localStorage.getItem(RUN_KEY) || "[]"); } catch { return []; } };
+const runSave = (list) => { try { localStorage.setItem(RUN_KEY, JSON.stringify(list)); } catch { /* trình duyệt chặn lưu thì thôi */ } };
+const timeLeft = (ms) => fmtDur(Math.max(0, Math.ceil(ms / 60000)));
+const icsTime = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const icsText = (t) => String(t).replace(/[\\,;]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+const doneTitle = (x) => `Chế xong: ${x.name} ×${fmt(x.qty)}`;
+const gcalUrl = (x) => "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(doneTitle(x))
+  + `&dates=${icsTime(x.end)}/${icsTime(x.end + 600000)}&details=` + encodeURIComponent(`${x.ws_name} — vào Black Site lấy đồ`);
+function downloadIcs(x) {
+  if (!x) return;
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//dfmarket//che-tao//VI", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${x.ws}-${x.start}@dfmarket`, `DTSTAMP:${icsTime(Date.now())}`, `DTSTART:${icsTime(x.end)}`, `DTEND:${icsTime(x.end + 600000)}`,
+    `SUMMARY:${icsText(doneTitle(x))}`, `DESCRIPTION:${icsText(`${x.ws_name} — vào Black Site lấy đồ`)}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(doneTitle(x))}`, "TRIGGER:PT0S", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+  const a = document.createElement("a"), end = new Date(x.end);
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = `che-xong-${String(end.getHours()).padStart(2, "0")}h${String(end.getMinutes()).padStart(2, "0")}.ics`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function showToast(text) {
+  let t = $("#toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.innerHTML = `<span>${esc(text)}</span> <button class="x" type="button" aria-label="Đóng">✕</button>`;
+  t.hidden = false;
+  t.querySelector(".x").onclick = () => { t.hidden = true; };
+}
+function renderRunning() {
+  const list = runLoad().sort((a, b) => a.end - b.end), now = Date.now();
+  $("#crafting").hidden = !list.length;
+  $("#craftingList").innerHTML = list.map((x) => {
+    const done = x.end <= now;
+    return `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
+      <div>${icn(x.name)}<b>${esc(x.name)}</b> ×${fmt(x.qty)} <span class="hint" style="margin:0">· ${esc(x.ws_name)}</span><br>
+        ${done ? `<b class="pos">✅ Xong lúc ${atLabel(new Date(x.end))} — vào Black Site lấy đồ</b>`
+          : `xong lúc <b>${atLabel(new Date(x.end))}</b> · còn ${timeLeft(x.end - now)}`}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${done ? "" : `<button class="btn ghost" type="button" data-run-ics="${esc(x.ws)}">📅 Thêm vào lịch</button>
+        <a class="btn ghost" style="text-decoration:none" href="${esc(gcalUrl(x))}" target="_blank" rel="noopener">Google Lịch</a>`}
+        <button class="btn ghost" type="button" data-run-del="${esc(x.ws)}">${done ? "Đã lấy ✓" : "✕ Huỷ"}</button></div></div>`;
+  }).join("");
+}
+let runTimers = [];
+function armRunning() {
+  runTimers.forEach(clearTimeout);
+  const now = Date.now();
+  runTimers = runLoad().filter((x) => x.end > now && x.end - now < 2 ** 31 - 1).map((x) => setTimeout(() => craftDone(x), x.end - now));
+}
+function craftDone(x) {
+  try {
+    if ("Notification" in window && Notification.permission === "granted")
+      new Notification(doneTitle(x), { body: `${x.ws_name} — vào Black Site lấy đồ.`, tag: `dfm-${x.ws}` });
+  } catch { /* điện thoại Android chỉ báo qua service worker: vẫn còn thông báo trên trang */ }
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch { /* không rung được */ }
+  showToast(`✅ ${doneTitle(x)} — vào Black Site lấy đồ`);
+  renderRunning();
+  if (currentTab === "craft") renderNow();
+}
+function startCraft(r) {
+  const now = Date.now(), list = runLoad(), busy = list.find((x) => x.ws === r.workshop && x.end > now);
+  if (busy && !confirm(`${r.workshop_name} đang chế ${busy.name} (còn ${timeLeft(busy.end - now)}). Thay bằng ${r.output}?`)) return;
+  const next = list.filter((x) => x.ws !== r.workshop);  // mỗi xưởng chỉ chế 1 món một lúc
+  next.push({ ws: r.workshop, ws_name: r.workshop_name, id: r.id, name: r.output, qty: r.output_qty, start: now, end: now + r.craft_minutes * 60000 });
+  runSave(next); armRunning(); renderRunning(); renderNow();
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch { /* không hỏi được */ }
+  $("#crafting").scrollIntoView({ block: "start", behavior: "smooth" });
+}
+document.addEventListener("click", (e) => {
+  const start = e.target.closest("[data-craft-start]"), ics = e.target.closest("[data-run-ics]"), del = e.target.closest("[data-run-del]");
+  if (start) {
+    e.stopPropagation();
+    const r = craftData && craftData.recipes.find((x) => x.id === +start.dataset.craftStart);
+    if (r) startCraft(r);
+  } else if (ics) downloadIcs(runLoad().find((x) => x.ws === ics.dataset.runIcs));
+  else if (del) {
+    runSave(runLoad().filter((x) => x.ws !== del.dataset.runDel)); armRunning(); renderRunning();
+    if (currentTab === "craft") renderNow();
+  }
+});
+setInterval(() => {  // đếm ngược và giờ "bây giờ" của bảng chế ngay
+  if (runLoad().length) renderRunning();
+  if (currentTab === "craft" && craftData) renderNow();
+}, 60000);
 
 // --- Thứ trong tuần: thứ mấy bán tốt, thứ mấy mua rẻ ---
 let wdData = null, wdFilter = "all";
@@ -3094,7 +3280,13 @@ $$("nav button").forEach((b) => b.addEventListener("click", () => switchTab(b.da
 })();
 (STATIC ? staticUnlock() : Promise.resolve())
   .then(() => Promise.all([loadState(), loadFavs()]))
-  .then(() => { if (STATIC) staticReady(); switchTab("dash"); })
+  .then(() => {
+    if (STATIC) staticReady();
+    switchTab("dash");
+    armRunning();
+    const done = runLoad().filter((x) => x.end <= Date.now());
+    if (done.length) showToast(`✅ ${done.length} món đã chế xong — xem tab Chế tạo`);
+  })
   .catch((e) => { document.body.insertAdjacentHTML("afterbegin", `<div class="demo-banner">${esc(e.message)}</div>`); });
 </script>
 </body>
