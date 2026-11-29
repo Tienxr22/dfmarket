@@ -1,0 +1,5042 @@
+{
+ "37240700001": {
+  "en": ".338 Lapua Mag AP",
+  "slug": "338-lapua-mag-ap",
+  "type": null
+ },
+ "37220400001": {
+  "en": ".357 Magnum FMJ",
+  "slug": "357-magnum-fmj",
+  "type": null
+ },
+ "37220200001": {
+  "en": ".357 Magnum HP",
+  "slug": "357-magnum-hp",
+  "type": null
+ },
+ "37220300001": {
+  "en": ".357 Magnum JHP",
+  "slug": "357-magnum-jhp",
+  "type": null
+ },
+ "37220000001": {
+  "en": ".357 Magnum Snake Shot",
+  "slug": "357-magnum-snake-shot",
+  "type": null
+ },
+ "18070000003": {
+  "en": ".357 Revolver",
+  "slug": "357-revolver",
+  "type": null
+ },
+ "13020000167": {
+  "en": ".357 Revolver Long Barrel",
+  "slug": "357-revolver-long-barrel",
+  "type": null
+ },
+ "13020000484": {
+  "en": ".357 Revolver Zephyr Barrel",
+  "slug": "357-revolver-zephyr-barrel",
+  "type": null
+ },
+ "13020000485": {
+  "en": ".357 Revolver Zephyr Long Barrel",
+  "slug": "357-revolver-zephyr-long-barrel",
+  "type": null
+ },
+ "13030000174": {
+  "en": ".357 Revolver Zephyr Rear Grip",
+  "slug": "357-revolver-zephyr-rear-grip",
+  "type": null
+ },
+ "13040000178": {
+  "en": ".357 Revolver Zephyr Stock",
+  "slug": "357-revolver-zephyr-stock",
+  "type": null
+ },
+ "37190400001": {
+  "en": ".45 ACP AP",
+  "slug": "45-acp-ap",
+  "type": null
+ },
+ "37190300001": {
+  "en": ".45 ACP FMJ",
+  "slug": "45-acp-fmj",
+  "type": null
+ },
+ "37190100001": {
+  "en": ".45 ACP HS",
+  "slug": "45-acp-hs",
+  "type": null
+ },
+ "37190200001": {
+  "en": ".45 ACP JHP",
+  "slug": "45-acp-jhp",
+  "type": null
+ },
+ "37190000001": {
+  "en": ".45 ACP RIP",
+  "slug": "45-acp-rip",
+  "type": null
+ },
+ "37230400001": {
+  "en": ".50 AE FMJ",
+  "slug": "50-ae-fmj",
+  "type": null
+ },
+ "37230200001": {
+  "en": ".50 AE HP",
+  "slug": "50-ae-hp",
+  "type": null
+ },
+ "37230300001": {
+  "en": ".50 AE JHP",
+  "slug": "50-ae-jhp",
+  "type": null
+ },
+ "13040000132": {
+  "en": "1014 Collapsible Stock (Extended)",
+  "slug": "1014-collapsible-stock-extended",
+  "type": null
+ },
+ "13040000133": {
+  "en": "1014 Collapsible Stock (Folded)",
+  "slug": "1014-collapsible-stock-folded",
+  "type": null
+ },
+ "13040000134": {
+  "en": "1014 Fixed Stock",
+  "slug": "1014-fixed-stock",
+  "type": null
+ },
+ "37250100001": {
+  "en": "12 Gauge 7mm Buckshot",
+  "slug": "12-gauge-7mm-buckshot",
+  "type": null
+ },
+ "37250000001": {
+  "en": "12 Gauge 8.5mm Buckshot",
+  "slug": "12-gauge-8-5mm-buckshot",
+  "type": null
+ },
+ "37250300001": {
+  "en": "12 Gauge Flechette",
+  "slug": "12-gauge-flechette",
+  "type": null
+ },
+ "37250400002": {
+  "en": "12 Gauge Slug AP-20",
+  "slug": "12-gauge-slug-ap-20",
+  "type": null
+ },
+ "37250300002": {
+  "en": "12 Gauge Slug FTX",
+  "slug": "12-gauge-slug-ftx",
+  "type": null
+ },
+ "37250200002": {
+  "en": "12 Gauge Slug GT",
+  "slug": "12-gauge-slug-gt",
+  "type": null
+ },
+ "37250000002": {
+  "en": "12 Gauge Slug RIP",
+  "slug": "12-gauge-slug-rip",
+  "type": null
+ },
+ "37160400002": {
+  "en": "12.7x55mm PD12",
+  "slug": "12-7x55mm-pd12",
+  "type": null
+ },
+ "37160400001": {
+  "en": "12.7x55mm PS12",
+  "slug": "12-7x55mm-ps12",
+  "type": null
+ },
+ "37160300001": {
+  "en": "12.7x55mm PS12A",
+  "slug": "12-7x55mm-ps12a",
+  "type": null
+ },
+ "37160500001": {
+  "en": "12.7x55mm PS12B",
+  "slug": "12-7x55mm-ps12b",
+  "type": null
+ },
+ "13110000072": {
+  "en": "1P-29 Russian 3x Scope",
+  "slug": "1p-29-russian-3x-scope",
+  "type": null
+ },
+ "13110000057": {
+  "en": "3/7 Adjustable Scope",
+  "slug": "3-7-adjustable-scope",
+  "type": null
+ },
+ "11080003002": {
+  "en": "3H Tactical Backpack",
+  "slug": "3h-tactical-backpack",
+  "type": null
+ },
+ "37260500001": {
+  "en": "4.6x30mm AP SX",
+  "slug": "4-6x30mm-ap-sx",
+  "type": null
+ },
+ "37260400001": {
+  "en": "4.6x30mm FMJ SX",
+  "slug": "4-6x30mm-fmj-sx",
+  "type": null
+ },
+ "37260300001": {
+  "en": "4.6x30mm Subsonic SX",
+  "slug": "4-6x30mm-subsonic-sx",
+  "type": null
+ },
+ "13040000112": {
+  "en": "416 Light Stock",
+  "slug": "416-light-stock",
+  "type": null
+ },
+ "13030000109": {
+  "en": "416 Practical Rear Grip",
+  "slug": "416-practical-rear-grip",
+  "type": null
+ },
+ "13040000113": {
+  "en": "416 Stable Stock",
+  "slug": "416-stable-stock",
+  "type": null
+ },
+ "13040000111": {
+  "en": "416-C Collapsible Stock",
+  "slug": "416-c-collapsible-stock",
+  "type": null
+ },
+ "37120500001": {
+  "en": "5.45x39mm BS",
+  "slug": "5-45x39mm-bs",
+  "type": null
+ },
+ "37120400001": {
+  "en": "5.45x39mm BT",
+  "slug": "5-45x39mm-bt",
+  "type": null
+ },
+ "37120100001": {
+  "en": "5.45x39mm PRS",
+  "slug": "5-45x39mm-prs",
+  "type": null
+ },
+ "37120300001": {
+  "en": "5.45x39mm PS",
+  "slug": "5-45x39mm-ps",
+  "type": null
+ },
+ "37120200001": {
+  "en": "5.45x39mm T",
+  "slug": "5-45x39mm-t",
+  "type": null
+ },
+ "13120000036": {
+  "en": "5.56x45 30-Round Aluminum Mag",
+  "slug": "5-56x45-30-round-aluminum-mag",
+  "type": null
+ },
+ "13120000030": {
+  "en": "5.56x45 30-Round Polymer Mag",
+  "slug": "5-56x45-30-round-polymer-mag",
+  "type": null
+ },
+ "37100200001": {
+  "en": "5.56x45mm FMJ",
+  "slug": "5-56x45mm-fmj",
+  "type": null
+ },
+ "37100300001": {
+  "en": "5.56x45mm M855",
+  "slug": "5-56x45mm-m855",
+  "type": null
+ },
+ "37100400001": {
+  "en": "5.56x45mm M855A1",
+  "slug": "5-56x45mm-m855a1",
+  "type": null
+ },
+ "37100500001": {
+  "en": "5.56x45mm M995",
+  "slug": "5-56x45mm-m995",
+  "type": null
+ },
+ "37100100001": {
+  "en": "5.56x45mm RRLP",
+  "slug": "5-56x45mm-rrlp",
+  "type": null
+ },
+ "37210300001": {
+  "en": "5.7x28mm L191",
+  "slug": "5-7x28mm-l191",
+  "type": null
+ },
+ "37210000001": {
+  "en": "5.7x28mm R37.F",
+  "slug": "5-7x28mm-r37-f",
+  "type": null
+ },
+ "37210500001": {
+  "en": "5.7x28mm SS190",
+  "slug": "5-7x28mm-ss190",
+  "type": null
+ },
+ "37210400001": {
+  "en": "5.7x28mm SS193",
+  "slug": "5-7x28mm-ss193",
+  "type": null
+ },
+ "37210200001": {
+  "en": "5.7x28mm SS197SR",
+  "slug": "5-7x28mm-ss197sr",
+  "type": null
+ },
+ "37210100001": {
+  "en": "5.7x28mm SS198LF",
+  "slug": "5-7x28mm-ss198lf",
+  "type": null
+ },
+ "13120000329": {
+  "en": "5.8 Newtype 30-Round Mag",
+  "slug": "5-8-newtype-30-round-mag",
+  "type": null
+ },
+ "13120000258": {
+  "en": "5.8 Newtype 60-Round Drum Mag",
+  "slug": "5-8-newtype-60-round-drum-mag",
+  "type": null
+ },
+ "37130400001": {
+  "en": "5.8x42mm DBP10",
+  "slug": "5-8x42mm-dbp10",
+  "type": null
+ },
+ "37130200001": {
+  "en": "5.8x42mm DBP87",
+  "slug": "5-8x42mm-dbp87",
+  "type": null
+ },
+ "37130500001": {
+  "en": "5.8x42mm DVC12",
+  "slug": "5-8x42mm-dvc12",
+  "type": null
+ },
+ "37130300001": {
+  "en": "5.8x42mm DVP88",
+  "slug": "5-8x42mm-dvp88",
+  "type": null
+ },
+ "37150600001": {
+  "en": "6.8x51mm AP",
+  "slug": "6-8x51mm-ap",
+  "type": null
+ },
+ "37150400001": {
+  "en": "6.8x51mm FMJ",
+  "slug": "6-8x51mm-fmj",
+  "type": null
+ },
+ "37150500001": {
+  "en": "6.8x51mm Hybrid",
+  "slug": "6-8x51mm-hybrid",
+  "type": null
+ },
+ "13110000070": {
+  "en": "6/12 Expert Sniper Scope",
+  "slug": "6-12-expert-sniper-scope",
+  "type": null
+ },
+ "37110500001": {
+  "en": "7.62x39mm AP",
+  "slug": "7-62x39mm-ap",
+  "type": null
+ },
+ "37110400001": {
+  "en": "7.62x39mm BP",
+  "slug": "7-62x39mm-bp",
+  "type": null
+ },
+ "37110100001": {
+  "en": "7.62x39mm LP",
+  "slug": "7-62x39mm-lp",
+  "type": null
+ },
+ "37110300001": {
+  "en": "7.62x39mm PS",
+  "slug": "7-62x39mm-ps",
+  "type": null
+ },
+ "37110200001": {
+  "en": "7.62x39mm T45M",
+  "slug": "7-62x39mm-t45m",
+  "type": null
+ },
+ "37170300001": {
+  "en": "7.62x51mm BPZ",
+  "slug": "7-62x51mm-bpz",
+  "type": null
+ },
+ "37170600001": {
+  "en": "7.62x51mm M61",
+  "slug": "7-62x51mm-m61",
+  "type": null
+ },
+ "37170500001": {
+  "en": "7.62x51mm M62",
+  "slug": "7-62x51mm-m62",
+  "type": null
+ },
+ "37170400001": {
+  "en": "7.62x51mm M80",
+  "slug": "7-62x51mm-m80",
+  "type": null
+ },
+ "37180500001": {
+  "en": "7.62x54R BT",
+  "slug": "7-62x54r-bt",
+  "type": null
+ },
+ "37180400001": {
+  "en": "7.62x54R LPS",
+  "slug": "7-62x54r-lps",
+  "type": null
+ },
+ "37180600001": {
+  "en": "7.62x54R SNB",
+  "slug": "7-62x54r-snb",
+  "type": null
+ },
+ "37180300001": {
+  "en": "7.62x54R T46M",
+  "slug": "7-62x54r-t46m",
+  "type": null
+ },
+ "18070000006": {
+  "en": "93R",
+  "slug": "93r",
+  "type": null
+ },
+ "13120000298": {
+  "en": "93R 18-Round Mag",
+  "slug": "93r-18-round-mag",
+  "type": null
+ },
+ "13120000299": {
+  "en": "93R 24-Round Mag",
+  "slug": "93r-24-round-mag",
+  "type": null
+ },
+ "13020000467": {
+  "en": "93R Longshot Ultra-Long Barrel",
+  "slug": "93r-longshot-ultra-long-barrel",
+  "type": null
+ },
+ "13020000465": {
+  "en": "93R Practical Heavy Barrel",
+  "slug": "93r-practical-heavy-barrel",
+  "type": null
+ },
+ "13020000466": {
+  "en": "93R Practical Light Barrel",
+  "slug": "93r-practical-light-barrel",
+  "type": null
+ },
+ "13020000464": {
+  "en": "93R Practical Long Barrel",
+  "slug": "93r-practical-long-barrel",
+  "type": null
+ },
+ "13020000508": {
+  "en": "93R Tactical Barrel",
+  "slug": "93r-tactical-barrel",
+  "type": null
+ },
+ "13220000001": {
+  "en": "95 Longbow Platform Kit",
+  "slug": "95-longbow-platform-kit",
+  "type": null
+ },
+ "15080050010": {
+  "en": "999.9 Gold Bar",
+  "slug": "999-9-gold-bar",
+  "type": "Craftwork"
+ },
+ "15080050111": {
+  "en": "9V Battery",
+  "slug": "9v-battery",
+  "type": null
+ },
+ "37200300001": {
+  "en": "9x19mm AP6.3",
+  "slug": "9x19mm-ap6-3",
+  "type": null
+ },
+ "37200400001": {
+  "en": "9x19mm PBP",
+  "slug": "9x19mm-pbp",
+  "type": null
+ },
+ "37200100001": {
+  "en": "9x19mm PSO",
+  "slug": "9x19mm-pso",
+  "type": null
+ },
+ "37200200001": {
+  "en": "9x19mm Pst",
+  "slug": "9x19mm-pst",
+  "type": null
+ },
+ "37200000001": {
+  "en": "9x19mm RIP",
+  "slug": "9x19mm-rip",
+  "type": null
+ },
+ "37140500001": {
+  "en": "9x39mm BP",
+  "slug": "9x39mm-bp",
+  "type": null
+ },
+ "37140300001": {
+  "en": "9x39mm SP5",
+  "slug": "9x39mm-sp5",
+  "type": null
+ },
+ "37140400001": {
+  "en": "9x39mm SP6",
+  "slug": "9x39mm-sp6",
+  "type": null
+ },
+ "15080050093": {
+  "en": "Ace Staff Trophy",
+  "slug": "ace-staff-trophy",
+  "type": "Craftwork"
+ },
+ "13110000089": {
+  "en": "ACOG Precision 6x Scope",
+  "slug": "acog-precision-6x-scope",
+  "type": null
+ },
+ "11050006001": {
+  "en": "Adamantine Vest",
+  "slug": "adamantine-vest",
+  "type": null
+ },
+ "13130000208": {
+  "en": "Advanced Multi-Caliber Suppressor",
+  "slug": "advanced-multi-caliber-suppressor",
+  "type": null
+ },
+ "15080040005": {
+  "en": "African Wood Sculpture",
+  "slug": "african-wood-sculpture",
+  "type": "Craftwork"
+ },
+ "15080050022": {
+  "en": "Ahsarah Entertainment Monthly",
+  "slug": "ahsarah-entertainment-monthly",
+  "type": "Household Item"
+ },
+ "15080050021": {
+  "en": "Ahsarah Fashion Weekly",
+  "slug": "ahsarah-fashion-weekly",
+  "type": "Household Item"
+ },
+ "15040010014": {
+  "en": "Ahsarah Glamour Hookah",
+  "slug": "ahsarah-glamour-hookah",
+  "type": "Craftwork"
+ },
+ "15080050064": {
+  "en": "Ahsarah Guard Confidential Files",
+  "slug": "ahsarah-guard-confidential-files",
+  "type": "Intel"
+ },
+ "15080050020": {
+  "en": "Ahsarah News Weekly",
+  "slug": "ahsarah-news-weekly",
+  "type": "Household Item"
+ },
+ "15080050017": {
+  "en": "Ahsarah Specialty Ceramics",
+  "slug": "ahsarah-specialty-ceramics",
+  "type": "Craftwork"
+ },
+ "15080050016": {
+  "en": "Ahsarah Specialty Flask",
+  "slug": "ahsarah-specialty-flask",
+  "type": "Craftwork"
+ },
+ "15080050015": {
+  "en": "Ahsarah Specialty Wine Glass",
+  "slug": "ahsarah-specialty-wine-glass",
+  "type": "Craftwork"
+ },
+ "15030010018": {
+  "en": "Air-Cooled Heat Sink",
+  "slug": "air-cooled-heat-sink",
+  "type": "Electronic Product"
+ },
+ "13040000172": {
+  "en": "AK Bolt Cover",
+  "slug": "ak-bolt-cover",
+  "type": null
+ },
+ "13130000176": {
+  "en": "AK Bravefire Suppressor",
+  "slug": "ak-bravefire-suppressor",
+  "type": null
+ },
+ "13040000117": {
+  "en": "AK Folding Stock",
+  "slug": "ak-folding-stock",
+  "type": null
+ },
+ "13030000167": {
+  "en": "AK Heavy Tower Grip",
+  "slug": "ak-heavy-tower-grip",
+  "type": null
+ },
+ "13030000121": {
+  "en": "AK Marksman Rear Grip",
+  "slug": "ak-marksman-rear-grip",
+  "type": null
+ },
+ "13040000116": {
+  "en": "AK Polymer Stock",
+  "slug": "ak-polymer-stock",
+  "type": null
+ },
+ "13130000175": {
+  "en": "AK Practical Compensator",
+  "slug": "ak-practical-compensator",
+  "type": null
+ },
+ "13030000117": {
+  "en": "AK Practical Rear Grip",
+  "slug": "ak-practical-rear-grip",
+  "type": null
+ },
+ "13030000168": {
+  "en": "AK Skeleton Foregrip",
+  "slug": "ak-skeleton-foregrip",
+  "type": null
+ },
+ "13040000119": {
+  "en": "AK Skeleton Stock",
+  "slug": "ak-skeleton-stock",
+  "type": null
+ },
+ "13030000122": {
+  "en": "AK Stable Rear Grip",
+  "slug": "ak-stable-rear-grip",
+  "type": null
+ },
+ "13240000006": {
+  "en": "AK Stock Recoil Pad",
+  "slug": "ak-stock-recoil-pad",
+  "type": null
+ },
+ "13120000246": {
+  "en": "AK-12 30-Round Polymer Mag",
+  "slug": "ak-12-30-round-polymer-mag",
+  "type": null
+ },
+ "18010000018": {
+  "en": "AK-12 Assault Rifle",
+  "slug": "ak-12-assault-rifle",
+  "type": null
+ },
+ "13170000008": {
+  "en": "AK-12 Bipod",
+  "slug": "ak-12-bipod",
+  "type": null
+ },
+ "13020000370": {
+  "en": "AK-12 Elite Bipod Long Barrel",
+  "slug": "ak-12-elite-bipod-long-barrel",
+  "type": null
+ },
+ "13020000369": {
+  "en": "AK-12 Frontline Long Barrel",
+  "slug": "ak-12-frontline-long-barrel",
+  "type": null
+ },
+ "13040000182": {
+  "en": "AK-19 Stock",
+  "slug": "ak-19-stock",
+  "type": null
+ },
+ "13120000243": {
+  "en": "AK545 30-Round Mag",
+  "slug": "ak545-30-round-mag",
+  "type": null
+ },
+ "13120000240": {
+  "en": "AK762 30-Round Wooden Mag",
+  "slug": "ak762-30-round-wooden-mag",
+  "type": null
+ },
+ "13120000313": {
+  "en": "AKM 30-Round Polymer Mag",
+  "slug": "akm-30-round-polymer-mag",
+  "type": null
+ },
+ "13120000239": {
+  "en": "AKM 40-Round Extended Mag",
+  "slug": "akm-40-round-extended-mag",
+  "type": null
+ },
+ "13120000241": {
+  "en": "AKM 70-Round Large Drum Mag",
+  "slug": "akm-70-round-large-drum-mag",
+  "type": null
+ },
+ "18010000006": {
+  "en": "AKM Assault Rifle",
+  "slug": "akm-assault-rifle",
+  "type": null
+ },
+ "13020000490": {
+  "en": "AKM Beaver Barrel Combo",
+  "slug": "akm-beaver-barrel-combo",
+  "type": null
+ },
+ "13020000491": {
+  "en": "AKM Beaver Long Barrel Combo",
+  "slug": "akm-beaver-long-barrel-combo",
+  "type": null
+ },
+ "13020000355": {
+  "en": "AKM Performance Barrel Combo",
+  "slug": "akm-performance-barrel-combo",
+  "type": null
+ },
+ "13020000357": {
+  "en": "AKM Practical Long Barrel Combo",
+  "slug": "akm-practical-long-barrel-combo",
+  "type": null
+ },
+ "13020000356": {
+  "en": "AKM Practical Standard Barrel Combo",
+  "slug": "akm-practical-standard-barrel-combo",
+  "type": null
+ },
+ "13020000358": {
+  "en": "AKM Transcendent Long Barrel Combo",
+  "slug": "akm-transcendent-long-barrel-combo",
+  "type": null
+ },
+ "13120000327": {
+  "en": "AKS-74 30-Round Mag",
+  "slug": "aks-74-30-round-mag",
+  "type": null
+ },
+ "13120000245": {
+  "en": "AKS-74 45-Round Extended Mag",
+  "slug": "aks-74-45-round-extended-mag",
+  "type": null
+ },
+ "13120000247": {
+  "en": "AKS-74 75-Round Polymer Drum Mag",
+  "slug": "aks-74-75-round-polymer-drum-mag",
+  "type": null
+ },
+ "18010000010": {
+  "en": "AKS-74 Assault Rifle",
+  "slug": "aks-74-assault-rifle",
+  "type": null
+ },
+ "13050000328": {
+  "en": "AKS-74 Lower Rail Handguard",
+  "slug": "aks-74-lower-rail-handguard",
+  "type": null
+ },
+ "13400000002": {
+  "en": "AKS-74 Upper Rail Handguard",
+  "slug": "aks-74-upper-rail-handguard",
+  "type": null
+ },
+ "11080005001": {
+  "en": "ALS Load System",
+  "slug": "als-load-system",
+  "type": null
+ },
+ "15020010027": {
+  "en": "Analog Thermometer",
+  "slug": "analog-thermometer",
+  "type": "Tool & Material"
+ },
+ "15080050011": {
+  "en": "Ancient Pirate Telescope",
+  "slug": "ancient-pirate-telescope",
+  "type": "Craftwork"
+ },
+ "15040010003": {
+  "en": "Ancient Sphinx Statue",
+  "slug": "ancient-sphinx-statue",
+  "type": "Craftwork"
+ },
+ "15020010021": {
+  "en": "Angle Grinder",
+  "slug": "angle-grinder",
+  "type": "Tool & Material"
+ },
+ "13140000026": {
+  "en": "Angled Hand Stop",
+  "slug": "angled-hand-stop",
+  "type": null
+ },
+ "11010003001": {
+  "en": "Anti-Riot Helmet",
+  "slug": "anti-riot-helmet",
+  "type": null
+ },
+ "15080040003": {
+  "en": "Antler Wall Decoration",
+  "slug": "antler-wall-decoration",
+  "type": null
+ },
+ "13110000085": {
+  "en": "AP5000 Reflex Sight",
+  "slug": "ap5000-reflex-sight",
+  "type": null
+ },
+ "15060080001": {
+  "en": "Apple",
+  "slug": "apple",
+  "type": "Household Item"
+ },
+ "13020000347": {
+  "en": "AR Carbon Fiber Barrel Combo",
+  "slug": "ar-carbon-fiber-barrel-combo",
+  "type": null
+ },
+ "13020000349": {
+  "en": "AR Gabriel Long Barrel Combo",
+  "slug": "ar-gabriel-long-barrel-combo",
+  "type": null
+ },
+ "13030000166": {
+  "en": "AR Heavy Tower Grip",
+  "slug": "ar-heavy-tower-grip",
+  "type": null
+ },
+ "13020000351": {
+  "en": "AR Raid Short Barrel Combo",
+  "slug": "ar-raid-short-barrel-combo",
+  "type": null
+ },
+ "13020000173": {
+  "en": "AR SpecOps Integrally Suppressed Combo",
+  "slug": "ar-specops-integrally-suppressed-combo",
+  "type": null
+ },
+ "13020000348": {
+  "en": "AR Standard Barrel Combo",
+  "slug": "ar-standard-barrel-combo",
+  "type": null
+ },
+ "13020000350": {
+  "en": "AR Trench Standard Barrel Combo",
+  "slug": "ar-trench-standard-barrel-combo",
+  "type": null
+ },
+ "15020040002": {
+  "en": "Aramid Fiber",
+  "slug": "aramid-fiber",
+  "type": "Tool & Material"
+ },
+ "15070010005": {
+  "en": "Architectural Drawing 1",
+  "slug": "architectural-drawing-1",
+  "type": "Intel"
+ },
+ "15070010006": {
+  "en": "Architectural Drawing 2",
+  "slug": "architectural-drawing-2",
+  "type": "Intel"
+ },
+ "15070010007": {
+  "en": "Architectural Drawing 3",
+  "slug": "architectural-drawing-3",
+  "type": "Intel"
+ },
+ "15070010008": {
+  "en": "Architectural Drawing 4",
+  "slug": "architectural-drawing-4",
+  "type": "Intel"
+ },
+ "15070010009": {
+  "en": "Architectural Drawing 5",
+  "slug": "architectural-drawing-5",
+  "type": "Intel"
+ },
+ "15080050099": {
+  "en": "Armored Vehicle Battery",
+  "slug": "armored-vehicle-battery",
+  "type": "Energy Fuel"
+ },
+ "15080050062": {
+  "en": "Array Server",
+  "slug": "array-server",
+  "type": "Intel"
+ },
+ "18010000037": {
+  "en": "AS Val Assault Rifle",
+  "slug": "as-val-assault-rifle",
+  "type": null
+ },
+ "13040000194": {
+  "en": "AS Val Bolt Cover",
+  "slug": "as-val-bolt-cover",
+  "type": null
+ },
+ "13120000260": {
+  "en": "ASh-12 30-Round Extended Mag",
+  "slug": "ash-12-30-round-extended-mag",
+  "type": null
+ },
+ "13020000378": {
+  "en": "ASh-12 Annihilator Precision Long Barrel",
+  "slug": "ash-12-annihilator-precision-long-barrel",
+  "type": null
+ },
+ "18010000012": {
+  "en": "ASh-12 Assault Rifle",
+  "slug": "ash-12-assault-rifle",
+  "type": null
+ },
+ "13020000379": {
+  "en": "ASh-12 CQB Short Barrel",
+  "slug": "ash-12-cqb-short-barrel",
+  "type": null
+ },
+ "13040000121": {
+  "en": "ASh-12 Skeleton Stock",
+  "slug": "ash-12-skeleton-stock",
+  "type": null
+ },
+ "13040000122": {
+  "en": "ASh-12 Sniper Stock",
+  "slug": "ash-12-sniper-stock",
+  "type": null
+ },
+ "15030040007": {
+  "en": "ASOS Motherboard",
+  "slug": "asos-motherboard",
+  "type": "Electronic Product"
+ },
+ "11080002003": {
+  "en": "Assault Tactical Backpack",
+  "slug": "assault-tactical-backpack",
+  "type": null
+ },
+ "11070004001": {
+  "en": "Assault Tactical Vest",
+  "slug": "assault-tactical-vest",
+  "type": null
+ },
+ "11050004002": {
+  "en": "Assault Vest",
+  "slug": "assault-vest",
+  "type": null
+ },
+ "15050200010": {
+  "en": "Assembly Workshop 2F Lab",
+  "slug": "assembly-workshop-2f-lab",
+  "type": null
+ },
+ "15030010008": {
+  "en": "Audio Player",
+  "slug": "audio-player",
+  "type": "Electronic Product"
+ },
+ "13120000256": {
+  "en": "AUG 60-Round Drum Mag",
+  "slug": "aug-60-round-drum-mag",
+  "type": null
+ },
+ "18010000015": {
+  "en": "AUG Assault Rifle",
+  "slug": "aug-assault-rifle",
+  "type": null
+ },
+ "13170000005": {
+  "en": "AUG Bipod",
+  "slug": "aug-bipod",
+  "type": null
+ },
+ "13020000366": {
+  "en": "AUG Dawn Zero Integrally Suppressed Barrel",
+  "slug": "aug-dawn-zero-integrally-suppressed-barrel",
+  "type": null
+ },
+ "13020000367": {
+  "en": "AUG Elite Bipod Long Barrel",
+  "slug": "aug-elite-bipod-long-barrel",
+  "type": null
+ },
+ "13020000364": {
+  "en": "AUG Practical Integral 3x Scope Barrel",
+  "slug": "aug-practical-integral-3x-scope-barrel",
+  "type": null
+ },
+ "13240000005": {
+  "en": "AUG Stock Pad",
+  "slug": "aug-stock-pad",
+  "type": null
+ },
+ "13020000365": {
+  "en": "AUG Vanguard Standard Barrel",
+  "slug": "aug-vanguard-standard-barrel",
+  "type": null
+ },
+ "15080050058": {
+  "en": "Automated External Defibrillator",
+  "slug": "automated-external-defibrillator",
+  "type": "Medical Item"
+ },
+ "13170000001": {
+  "en": "AWM Bipod",
+  "slug": "awm-bipod",
+  "type": null
+ },
+ "13200000006": {
+  "en": "AWM M-Lok Kit",
+  "slug": "awm-m-lok-kit",
+  "type": null
+ },
+ "13020000441": {
+  "en": "AWM Skyline Long Barrel",
+  "slug": "awm-skyline-long-barrel",
+  "type": null
+ },
+ "18060000011": {
+  "en": "AWM Sniper Rifle",
+  "slug": "awm-sniper-rifle",
+  "type": null
+ },
+ "13340000001": {
+  "en": "Badger Small Mag Assist (Black)",
+  "slug": "badger-small-mag-assist-black",
+  "type": null
+ },
+ "13340000005": {
+  "en": "Badger Small Mag Assist (Green)",
+  "slug": "badger-small-mag-assist-green",
+  "type": null
+ },
+ "13340000009": {
+  "en": "Badger Small Mag Assist (Sand)",
+  "slug": "badger-small-mag-assist-sand",
+  "type": null
+ },
+ "15080050078": {
+  "en": "Bagged Coffee Beans",
+  "slug": "bagged-coffee-beans",
+  "type": "Household Item"
+ },
+ "13330000002": {
+  "en": "Balanced Grip Base",
+  "slug": "balanced-grip-base",
+  "type": null
+ },
+ "15050100004": {
+  "en": "Barracks Storage Room",
+  "slug": "barracks-storage-room",
+  "type": null
+ },
+ "15080050023": {
+  "en": "Basic Ammo Production Part",
+  "slug": "basic-ammo-production-part",
+  "type": "Craftwork"
+ },
+ "11070001004": {
+  "en": "Basic Chest Rig",
+  "slug": "basic-chest-rig",
+  "type": null
+ },
+ "15020010034": {
+  "en": "Basic Fuel",
+  "slug": "basic-fuel",
+  "type": "Tool & Material"
+ },
+ "14020000001": {
+  "en": "Basic Injector",
+  "slug": "basic-injector",
+  "type": null
+ },
+ "11070003001": {
+  "en": "Basic Portable Chest Rig",
+  "slug": "basic-portable-chest-rig",
+  "type": null
+ },
+ "15060080003": {
+  "en": "Basic Protein Powder",
+  "slug": "basic-protein-powder",
+  "type": "Household Item"
+ },
+ "11050002001": {
+  "en": "Basic Stab Vest",
+  "slug": "basic-stab-vest",
+  "type": null
+ },
+ "13130000167": {
+  "en": "Bastion Horizontal Compensator",
+  "slug": "bastion-horizontal-compensator",
+  "type": null
+ },
+ "15080050040": {
+  "en": "Battle Tank Model",
+  "slug": "battle-tank-model",
+  "type": "Craftwork"
+ },
+ "13130000174": {
+  "en": "Bell Mouth Flash Hider",
+  "slug": "bell-mouth-flash-hider",
+  "type": null
+ },
+ "15050400015": {
+  "en": "Biological Data Server Room",
+  "slug": "biological-data-server-room",
+  "type": null
+ },
+ "13130000178": {
+  "en": "Birdcage Flash Hider",
+  "slug": "birdcage-flash-hider",
+  "type": null
+ },
+ "13120000282": {
+  "en": "Bizon 64-Round Helical Mag",
+  "slug": "bizon-64-round-helical-mag",
+  "type": null
+ },
+ "13020000439": {
+  "en": "Bizon Blade Ultra-Long Barrel",
+  "slug": "bizon-blade-ultra-long-barrel",
+  "type": null
+ },
+ "13050000285": {
+  "en": "Bizon Carbon Fiber Handguard",
+  "slug": "bizon-carbon-fiber-handguard",
+  "type": null
+ },
+ "13020000437": {
+  "en": "Bizon Paratrooper Short Barrel",
+  "slug": "bizon-paratrooper-short-barrel",
+  "type": null
+ },
+ "13020000438": {
+  "en": "Bizon Striker Standard Barrel",
+  "slug": "bizon-striker-standard-barrel",
+  "type": null
+ },
+ "18020000005": {
+  "en": "Bizon Submachine Gun",
+  "slug": "bizon-submachine-gun",
+  "type": null
+ },
+ "15050200004": {
+  "en": "Black Chamber Server Room",
+  "slug": "black-chamber-server-room",
+  "type": null
+ },
+ "11070005003": {
+  "en": "Black Hawk Field Chest Rig",
+  "slug": "black-hawk-field-chest-rig",
+  "type": null
+ },
+ "15030050008": {
+  "en": "Blade Server",
+  "slug": "blade-server",
+  "type": "Electronic Product"
+ },
+ "13130000159": {
+  "en": "Blazing Fire Suppressor",
+  "slug": "blazing-fire-suppressor",
+  "type": null
+ },
+ "15060040002": {
+  "en": "Blood Pressure Meter",
+  "slug": "blood-pressure-meter",
+  "type": "Medical Item"
+ },
+ "15080050065": {
+  "en": "Bone Saw",
+  "slug": "bone-saw",
+  "type": "Medical Item"
+ },
+ "11010001003": {
+  "en": "Boonie Hat",
+  "slug": "boonie-hat",
+  "type": null
+ },
+ "14050000002": {
+  "en": "Bottled Antibiotics",
+  "slug": "bottled-antibiotics",
+  "type": null
+ },
+ "15080050086": {
+  "en": "Box of Nails",
+  "slug": "box-of-nails",
+  "type": "Tool & Material"
+ },
+ "15080050112": {
+  "en": "Boxed Candles",
+  "slug": "boxed-candles",
+  "type": "Energy Fuel"
+ },
+ "15080050071": {
+  "en": "Boxed Drip Coffee",
+  "slug": "boxed-drip-coffee",
+  "type": "Household Item"
+ },
+ "15020010016": {
+  "en": "Bucket of Paint",
+  "slug": "bucket-of-paint",
+  "type": "Tool & Material"
+ },
+ "15080040004": {
+  "en": "Bullet Pendant",
+  "slug": "bullet-pendant",
+  "type": "Craftwork"
+ },
+ "15050200006": {
+  "en": "Buoyancy Lab Infirmary",
+  "slug": "buoyancy-lab-infirmary",
+  "type": null
+ },
+ "15040050002": {
+  "en": "Bust of Claudius",
+  "slug": "bust-of-claudius",
+  "type": "Craftwork"
+ },
+ "15030040002": {
+  "en": "Camera",
+  "slug": "camera",
+  "type": "Electronic Product"
+ },
+ "11080002004": {
+  "en": "Camping Backpack",
+  "slug": "camping-backpack",
+  "type": null
+ },
+ "15060080013": {
+  "en": "Canned Ration",
+  "slug": "canned-ration",
+  "type": "Household Item"
+ },
+ "15020050007": {
+  "en": "Capacitor",
+  "slug": "capacitor",
+  "type": "Electronic Product"
+ },
+ "15080050068": {
+  "en": "Capsule Coffee Machine Set",
+  "slug": "capsule-coffee-machine-set",
+  "type": "Household Item"
+ },
+ "18010000031": {
+  "en": "CAR-15 Assault Rifle",
+  "slug": "car-15-assault-rifle",
+  "type": null
+ },
+ "13160000013": {
+  "en": "CAR-15 Bound Flashlight",
+  "slug": "car-15-bound-flashlight",
+  "type": null
+ },
+ "15080050046": {
+  "en": "Card - 10",
+  "slug": "card-10",
+  "type": "Household Item"
+ },
+ "15080050054": {
+  "en": "Card - 2",
+  "slug": "card-2",
+  "type": "Household Item"
+ },
+ "15080050053": {
+  "en": "Card - 3",
+  "slug": "card-3",
+  "type": "Household Item"
+ },
+ "15080050052": {
+  "en": "Card - 4",
+  "slug": "card-4",
+  "type": "Household Item"
+ },
+ "15080050051": {
+  "en": "Card - 5",
+  "slug": "card-5",
+  "type": "Household Item"
+ },
+ "15080050050": {
+  "en": "Card - 6",
+  "slug": "card-6",
+  "type": "Household Item"
+ },
+ "15080050049": {
+  "en": "Card - 7",
+  "slug": "card-7",
+  "type": "Household Item"
+ },
+ "15080050048": {
+  "en": "Card - 8",
+  "slug": "card-8",
+  "type": "Household Item"
+ },
+ "15080050047": {
+  "en": "Card - 9",
+  "slug": "card-9",
+  "type": "Household Item"
+ },
+ "15080050055": {
+  "en": "Card - Ace",
+  "slug": "card-ace",
+  "type": "Household Item"
+ },
+ "15080050060": {
+  "en": "Card - Big Joker",
+  "slug": "card-big-joker",
+  "type": "Household Item"
+ },
+ "15040010007": {
+  "en": "Card - Jack",
+  "slug": "card-jack",
+  "type": "Household Item"
+ },
+ "15040010009": {
+  "en": "Card - King",
+  "slug": "card-king",
+  "type": "Household Item"
+ },
+ "15040010008": {
+  "en": "Card - Queen",
+  "slug": "card-queen",
+  "type": "Household Item"
+ },
+ "15080050059": {
+  "en": "Card - Small Joker",
+  "slug": "card-small-joker",
+  "type": "Household Item"
+ },
+ "13040000167": {
+  "en": "Cardinal Advanced Combat Stock",
+  "slug": "cardinal-advanced-combat-stock",
+  "type": null
+ },
+ "13040000107": {
+  "en": "Cardinal Stable Stock",
+  "slug": "cardinal-stable-stock",
+  "type": null
+ },
+ "15050300025": {
+  "en": "Cargo Plane Conference Room",
+  "slug": "cargo-plane-conference-room",
+  "type": null
+ },
+ "14040000001": {
+  "en": "CAT Tourniquet",
+  "slug": "cat-tourniquet",
+  "type": null
+ },
+ "15030040013": {
+  "en": "Cell Phone",
+  "slug": "cell-phone",
+  "type": "Electronic Product"
+ },
+ "15050100003": {
+  "en": "Cement Plant - Dormitory 201",
+  "slug": "cement-plant-dormitory-201",
+  "type": null
+ },
+ "15050100001": {
+  "en": "Cement Plant Office",
+  "slug": "cement-plant-office",
+  "type": null
+ },
+ "15050200008": {
+  "en": "Central Command Room 3F",
+  "slug": "central-command-room-3f",
+  "type": null
+ },
+ "15050100007": {
+  "en": "Central VIP Room",
+  "slug": "central-vip-room",
+  "type": null
+ },
+ "15050400013": {
+  "en": "CEO Conference Room",
+  "slug": "ceo-conference-room",
+  "type": null
+ },
+ "15050200001": {
+  "en": "CEO Office Reception Room",
+  "slug": "ceo-office-reception-room",
+  "type": null
+ },
+ "15020050004": {
+  "en": "Ceramic Armor",
+  "slug": "ceramic-armor",
+  "type": "Tool & Material"
+ },
+ "15080050043": {
+  "en": "Ceremony Dagger",
+  "slug": "ceremony-dagger",
+  "type": "Craftwork"
+ },
+ "15050300029": {
+  "en": "Checkpoint Storeroom",
+  "slug": "checkpoint-storeroom",
+  "type": null
+ },
+ "18010000038": {
+  "en": "CI-19 Assault Rifle",
+  "slug": "ci-19-assault-rifle",
+  "type": null
+ },
+ "13390000002": {
+  "en": "CI-19 High Flow Gas Block",
+  "slug": "ci-19-high-flow-gas-block",
+  "type": null
+ },
+ "13020000513": {
+  "en": "CI-19 Leopard Short Barrel",
+  "slug": "ci-19-leopard-short-barrel",
+  "type": null
+ },
+ "13020000514": {
+  "en": "CI-19 Leviathan Tactical Long Barrel",
+  "slug": "ci-19-leviathan-tactical-long-barrel",
+  "type": null
+ },
+ "13390000003": {
+  "en": "CI-19 Low Flow Gas Block",
+  "slug": "ci-19-low-flow-gas-block",
+  "type": null
+ },
+ "15080050085": {
+  "en": "Claw Hammer",
+  "slug": "claw-hammer",
+  "type": "Tool & Material"
+ },
+ "15080050061": {
+  "en": "Cloud Storage Array",
+  "slug": "cloud-storage-array",
+  "type": "Intel"
+ },
+ "13110000064": {
+  "en": "Cobra Accuracy Sight",
+  "slug": "cobra-accuracy-sight",
+  "type": null
+ },
+ "15060080014": {
+  "en": "Coffee",
+  "slug": "coffee",
+  "type": "Household Item"
+ },
+ "15060080011": {
+  "en": "Coke",
+  "slug": "coke",
+  "type": "Household Item"
+ },
+ "13140000038": {
+  "en": "Collapsible Bipod Grip",
+  "slug": "collapsible-bipod-grip",
+  "type": null
+ },
+ "13110000063": {
+  "en": "Combat Red Dot Sight",
+  "slug": "combat-red-dot-sight",
+  "type": null
+ },
+ "13140000024": {
+  "en": "Competition Hand Stop",
+  "slug": "competition-hand-stop",
+  "type": null
+ },
+ "15020050002": {
+  "en": "Cordless Portable Drill",
+  "slug": "cordless-portable-drill",
+  "type": "Tool & Material"
+ },
+ "13040000009": {
+  "en": "Core Rail Stock",
+  "slug": "core-rail-stock",
+  "type": null
+ },
+ "15020010026": {
+  "en": "Corrugated Tube",
+  "slug": "corrugated-tube",
+  "type": "Tool & Material"
+ },
+ "13340000003": {
+  "en": "Coyote Medium P. Mag Assist (Black)",
+  "slug": "coyote-medium-p-mag-assist-black",
+  "type": null
+ },
+ "13340000007": {
+  "en": "Coyote Medium P. Mag Assist (Green)",
+  "slug": "coyote-medium-p-mag-assist-green",
+  "type": null
+ },
+ "13340000011": {
+  "en": "Coyote Medium P. Mag Assist (Sand)",
+  "slug": "coyote-medium-p-mag-assist-sand",
+  "type": null
+ },
+ "15030040003": {
+  "en": "CPU",
+  "slug": "cpu",
+  "type": "Electronic Product"
+ },
+ "13140000040": {
+  "en": "CR Prism Hand Stop",
+  "slug": "cr-prism-hand-stop",
+  "type": null
+ },
+ "15060080007": {
+  "en": "Crispy Noodles",
+  "slug": "crispy-noodles",
+  "type": "Household Item"
+ },
+ "15080040002": {
+  "en": "Cutlass",
+  "slug": "cutlass",
+  "type": "Craftwork"
+ },
+ "11070002003": {
+  "en": "D01 Light Chest Rig",
+  "slug": "d01-light-chest-rig",
+  "type": null
+ },
+ "11080004003": {
+  "en": "D2 Tactical Climbing Bag",
+  "slug": "d2-tactical-climbing-bag",
+  "type": null
+ },
+ "11080005003": {
+  "en": "D3 Tactical Climbing Bag",
+  "slug": "d3-tactical-climbing-bag",
+  "type": null
+ },
+ "11010004001": {
+  "en": "D6 Tactical Helmet",
+  "slug": "d6-tactical-helmet",
+  "type": null
+ },
+ "11080006003": {
+  "en": "D7 Tactical Backpack",
+  "slug": "d7-tactical-backpack",
+  "type": null
+ },
+ "15040050003": {
+  "en": "Damaged Thermal Imager",
+  "slug": "damaged-thermal-imager",
+  "type": "Electronic Product"
+ },
+ "15080050012": {
+  "en": "Dancing Girl - Charm",
+  "slug": "dancing-girl-charm",
+  "type": "Craftwork"
+ },
+ "11070005004": {
+  "en": "DAR Assault Chest Rig",
+  "slug": "dar-assault-chest-rig",
+  "type": null
+ },
+ "11010003003": {
+  "en": "DAS Helmet",
+  "slug": "das-helmet",
+  "type": null
+ },
+ "11080003003": {
+  "en": "DASH Tactical Backpack",
+  "slug": "dash-tactical-backpack",
+  "type": null
+ },
+ "15070040001": {
+  "en": "Data: Design Blueprints",
+  "slug": "data-design-blueprints",
+  "type": "Intel"
+ },
+ "15070050002": {
+  "en": "Data: Military Intel",
+  "slug": "data-military-intel",
+  "type": "Intel"
+ },
+ "15070040002": {
+  "en": "Data: Trade Documents",
+  "slug": "data-trade-documents",
+  "type": "Intel"
+ },
+ "13140000042": {
+  "en": "Dawn Angled Flashlight Grip",
+  "slug": "dawn-angled-flashlight-grip",
+  "type": null
+ },
+ "13140000041": {
+  "en": "Daybreak Vertical Flashlight Grip",
+  "slug": "daybreak-vertical-flashlight-grip",
+  "type": null
+ },
+ "13160000010": {
+  "en": "DBAL-X2 Purple Laser-Light Combo",
+  "slug": "dbal-x2-purple-laser-light-combo",
+  "type": null
+ },
+ "13320000010": {
+  "en": "DD Python Handguard",
+  "slug": "dd-python-handguard",
+  "type": null
+ },
+ "14030000003": {
+  "en": "DEK Field Surgical Kit",
+  "slug": "dek-field-surgical-kit",
+  "type": null
+ },
+ "15080050026": {
+  "en": "Delta Force: Black Hawk Down - Team Sabre",
+  "slug": "delta-force-black-hawk-down-team-sabre",
+  "type": "Household Item"
+ },
+ "15080050070": {
+  "en": "Delta Force: Black Hawk Down (Disc Ver.)",
+  "slug": "delta-force-black-hawk-down-disc-ver",
+  "type": "Household Item"
+ },
+ "15080050027": {
+  "en": "Delta Force: Task Force Dagger",
+  "slug": "delta-force-task-force-dagger",
+  "type": "Household Item"
+ },
+ "18070000004": {
+  "en": "Desert Eagle",
+  "slug": "desert-eagle",
+  "type": null
+ },
+ "13120000296": {
+  "en": "Desert Eagle 13-Round Mag",
+  "slug": "desert-eagle-13-round-mag",
+  "type": null
+ },
+ "13020000462": {
+  "en": "Desert Eagle Competition Barrel",
+  "slug": "desert-eagle-competition-barrel",
+  "type": null
+ },
+ "13030000130": {
+  "en": "Desert Eagle Competition Rear Grip",
+  "slug": "desert-eagle-competition-rear-grip",
+  "type": null
+ },
+ "13020000461": {
+  "en": "Desert Eagle Rifled Long Barrel",
+  "slug": "desert-eagle-rifled-long-barrel",
+  "type": null
+ },
+ "11080001004": {
+  "en": "DG Sports Backpack",
+  "slug": "dg-sports-backpack",
+  "type": null
+ },
+ "15050300011": {
+  "en": "Diamonds Room",
+  "slug": "diamonds-room",
+  "type": null
+ },
+ "11010004003": {
+  "en": "DICH Training Helmet",
+  "slug": "dich-training-helmet",
+  "type": null
+ },
+ "11010005003": {
+  "en": "DICH-1 Tactical Helmet",
+  "slug": "dich-1-tactical-helmet",
+  "type": null
+ },
+ "11010006003": {
+  "en": "DICH-9 Heavy Helmet",
+  "slug": "dich-9-heavy-helmet",
+  "type": null
+ },
+ "15030050006": {
+  "en": "Digital Camera",
+  "slug": "digital-camera",
+  "type": "Electronic Product"
+ },
+ "14060000007": {
+  "en": "DIY Helmet Repair Kit",
+  "slug": "diy-helmet-repair-kit",
+  "type": null
+ },
+ "14060000008": {
+  "en": "DIY Vest Repair Kit",
+  "slug": "diy-vest-repair-kit",
+  "type": null
+ },
+ "15080010003": {
+  "en": "Djembe",
+  "slug": "djembe",
+  "type": "Craftwork"
+ },
+ "15080050056": {
+  "en": "Document Fragment",
+  "slug": "document-fragment",
+  "type": "Intel"
+ },
+ "11070004003": {
+  "en": "DRC Advanced Recon Chest Rig",
+  "slug": "drc-advanced-recon-chest-rig",
+  "type": null
+ },
+ "11010002003": {
+  "en": "DRO Tactical Helmet",
+  "slug": "dro-tactical-helmet",
+  "type": null
+ },
+ "11070003003": {
+  "en": "DSA Tactical Chest Rig",
+  "slug": "dsa-tactical-chest-rig",
+  "type": null
+ },
+ "11050004003": {
+  "en": "DT-AVS Vest",
+  "slug": "dt-avs-vest",
+  "type": null
+ },
+ "13130000202": {
+  "en": "DTK Muzzle Brake",
+  "slug": "dtk-muzzle-brake",
+  "type": null
+ },
+ "15020010003": {
+  "en": "Duct Tape",
+  "slug": "duct-tape",
+  "type": "Tool & Material"
+ },
+ "15030010007": {
+  "en": "DVD Drive",
+  "slug": "dvd-drive",
+  "type": "Electronic Product"
+ },
+ "14050000003": {
+  "en": "DVE Painkiller",
+  "slug": "dve-painkiller",
+  "type": null
+ },
+ "15040010019": {
+  "en": "E-Type Canister",
+  "slug": "e-type-canister",
+  "type": "Medical Item"
+ },
+ "15050400009": {
+  "en": "East Town Residential Bedroom",
+  "slug": "east-town-residential-bedroom",
+  "type": null
+ },
+ "15050100019": {
+  "en": "East Wing Manager's Office",
+  "slug": "east-wing-manager-s-office",
+  "type": null
+ },
+ "15050200002": {
+  "en": "Eastern Suspension Bridge",
+  "slug": "eastern-suspension-bridge",
+  "type": null
+ },
+ "15030040014": {
+  "en": "ECM Jammer",
+  "slug": "ecm-jammer",
+  "type": "Electronic Product"
+ },
+ "14040000002": {
+  "en": "Elastic Bandage",
+  "slug": "elastic-bandage",
+  "type": null
+ },
+ "15020010007": {
+  "en": "Electric Breaching Hammer",
+  "slug": "electric-breaching-hammer",
+  "type": "Tool & Material"
+ },
+ "15010010013": {
+  "en": "Electric Lighter",
+  "slug": "electric-lighter",
+  "type": "Household Item"
+ },
+ "15080050039": {
+  "en": "Electronic Thermometer",
+  "slug": "electronic-thermometer",
+  "type": "Electronic Product"
+ },
+ "13040000109": {
+  "en": "Elite Light Stock",
+  "slug": "elite-light-stock",
+  "type": null
+ },
+ "13130000193": {
+  "en": "Elite Pistol Muzzle Brake",
+  "slug": "elite-pistol-muzzle-brake",
+  "type": null
+ },
+ "11050005001": {
+  "en": "Elite Vest",
+  "slug": "elite-vest",
+  "type": null
+ },
+ "13130000182": {
+  "en": "Ember Suppressor",
+  "slug": "ember-suppressor",
+  "type": null
+ },
+ "15050200009": {
+  "en": "Employee Passage",
+  "slug": "employee-passage",
+  "type": null
+ },
+ "15080050001": {
+  "en": "Empress Earrings",
+  "slug": "empress-earrings",
+  "type": "Craftwork"
+ },
+ "15080050045": {
+  "en": "Encrypted Router",
+  "slug": "encrypted-router",
+  "type": "Intel"
+ },
+ "15080050074": {
+  "en": "English Tea Bag",
+  "slug": "english-tea-bag",
+  "type": "Household Item"
+ },
+ "14020000003": {
+  "en": "Enhanced Injector",
+  "slug": "enhanced-injector",
+  "type": null
+ },
+ "15050100016": {
+  "en": "Equipment Collection Room",
+  "slug": "equipment-collection-room",
+  "type": null
+ },
+ "15040040007": {
+  "en": "EV Battery",
+  "slug": "ev-battery",
+  "type": "Tool & Material"
+ },
+ "15070040003": {
+  "en": "Experimental Data",
+  "slug": "experimental-data",
+  "type": "Intel"
+ },
+ "14050000001": {
+  "en": "Extended-Release Painkiller",
+  "slug": "extended-release-painkiller",
+  "type": null
+ },
+ "15050300031": {
+  "en": "Farm Admin Room",
+  "slug": "farm-admin-room",
+  "type": null
+ },
+ "15060080009": {
+  "en": "Field Energy Bar",
+  "slug": "field-energy-bar",
+  "type": "Household Item"
+ },
+ "14020000004": {
+  "en": "Field First Aid Kit",
+  "slug": "field-first-aid-kit",
+  "type": null
+ },
+ "11080004002": {
+  "en": "Field Hiking Backpack",
+  "slug": "field-hiking-backpack",
+  "type": null
+ },
+ "14020000006": {
+  "en": "Field Med Crate",
+  "slug": "field-med-crate",
+  "type": null
+ },
+ "15040010021": {
+  "en": "Firearm Parts",
+  "slug": "firearm-parts",
+  "type": "Tool & Material"
+ },
+ "13160000007": {
+  "en": "Flare Tactical Flashlight",
+  "slug": "flare-tactical-flashlight",
+  "type": null
+ },
+ "15070010001": {
+  "en": "Flash Drive",
+  "slug": "flash-drive",
+  "type": "Electronic Product"
+ },
+ "15030050014": {
+  "en": "Flight Recorder",
+  "slug": "flight-recorder",
+  "type": "Electronic Product"
+ },
+ "13140000037": {
+  "en": "Folding Grip",
+  "slug": "folding-grip",
+  "type": null
+ },
+ "15060010004": {
+  "en": "Forehead Thermometer",
+  "slug": "forehead-thermometer",
+  "type": "Medical Item"
+ },
+ "15060080010": {
+  "en": "Fried Noodles",
+  "slug": "fried-noodles",
+  "type": "Household Item"
+ },
+ "11050005003": {
+  "en": "FS Composite Vest",
+  "slug": "fs-composite-vest",
+  "type": null
+ },
+ "15020010028": {
+  "en": "Fuel",
+  "slug": "fuel",
+  "type": "Tool & Material"
+ },
+ "15020010036": {
+  "en": "Fuel Cell",
+  "slug": "fuel-cell",
+  "type": "Tool & Material"
+ },
+ "13120000293": {
+  "en": "G-Series Pistol 25-Round Mag",
+  "slug": "g-series-pistol-25-round-mag",
+  "type": null
+ },
+ "13120000294": {
+  "en": "G-Series Pistol 33-Round Mag",
+  "slug": "g-series-pistol-33-round-mag",
+  "type": null
+ },
+ "15030050013": {
+  "en": "G.T.I. SATCOM Antenna",
+  "slug": "g-t-i-satcom-antenna",
+  "type": "Electronic Product"
+ },
+ "11070003004": {
+  "en": "G01 Tactical Chest Rig",
+  "slug": "g01-tactical-chest-rig",
+  "type": null
+ },
+ "18070000010": {
+  "en": "G17",
+  "slug": "g17",
+  "type": null
+ },
+ "13020000476": {
+  "en": "G17 Light Barrel",
+  "slug": "g17-light-barrel",
+  "type": null
+ },
+ "13020000477": {
+  "en": "G17 Tactical Heavy Barrel",
+  "slug": "g17-tactical-heavy-barrel",
+  "type": null
+ },
+ "18070000005": {
+  "en": "G18",
+  "slug": "g18",
+  "type": null
+ },
+ "13020000456": {
+  "en": "G18 Impact Long Barrel",
+  "slug": "g18-impact-long-barrel",
+  "type": null
+ },
+ "13120000173": {
+  "en": "G3 30-Round Mag",
+  "slug": "g3-30-round-mag",
+  "type": null
+ },
+ "13120000054": {
+  "en": "G3 50-Round Drum Mag",
+  "slug": "g3-50-round-drum-mag",
+  "type": null
+ },
+ "18010000023": {
+  "en": "G3 Battle Rifle",
+  "slug": "g3-battle-rifle",
+  "type": null
+ },
+ "13040000128": {
+  "en": "G3 Collapsible Stock",
+  "slug": "g3-collapsible-stock",
+  "type": null
+ },
+ "13020000486": {
+  "en": "G3 Enhanced Long Barrel Combo",
+  "slug": "g3-enhanced-long-barrel-combo",
+  "type": null
+ },
+ "13020000394": {
+  "en": "G3 Guard Standard Barrel Combo",
+  "slug": "g3-guard-standard-barrel-combo",
+  "type": null
+ },
+ "13020000483": {
+  "en": "G3 Hurricane Short Barrel Combo",
+  "slug": "g3-hurricane-short-barrel-combo",
+  "type": null
+ },
+ "13020000512": {
+  "en": "G3 Platform Marksman Barrel Combo",
+  "slug": "g3-platform-marksman-barrel-combo",
+  "type": null
+ },
+ "13030000106": {
+  "en": "G3 Rear Grip",
+  "slug": "g3-rear-grip",
+  "type": null
+ },
+ "13030000172": {
+  "en": "G3 Skeleton Foregrip",
+  "slug": "g3-skeleton-foregrip",
+  "type": null
+ },
+ "13040000189": {
+  "en": "G3 Stable Stock",
+  "slug": "g3-stable-stock",
+  "type": null
+ },
+ "13040000100": {
+  "en": "G3 Stock",
+  "slug": "g3-stock",
+  "type": null
+ },
+ "11080003004": {
+  "en": "GA Field Backpack",
+  "slug": "ga-field-backpack",
+  "type": null
+ },
+ "15020010037": {
+  "en": "Gas Tank",
+  "slug": "gas-tank",
+  "type": "Tool & Material"
+ },
+ "15080050103": {
+  "en": "Gas Torch",
+  "slug": "gas-torch",
+  "type": "Energy Fuel"
+ },
+ "15050300032": {
+  "en": "General's Room",
+  "slug": "general-s-room",
+  "type": null
+ },
+ "11070004004": {
+  "en": "GIR Field Chest Rig",
+  "slug": "gir-field-chest-rig",
+  "type": null
+ },
+ "11010005004": {
+  "en": "GN Heavy Helmet",
+  "slug": "gn-heavy-helmet",
+  "type": null
+ },
+ "15080050018": {
+  "en": "Gold Crest",
+  "slug": "gold-crest",
+  "type": "Craftwork"
+ },
+ "15010050001": {
+  "en": "Golden Gazelle",
+  "slug": "golden-gazelle",
+  "type": "Craftwork"
+ },
+ "15030050001": {
+  "en": "Graphics Card",
+  "slug": "graphics-card",
+  "type": "Electronic Product"
+ },
+ "13340000004": {
+  "en": "Grizzly Full P. Mag Assist (Black)",
+  "slug": "grizzly-full-p-mag-assist-black",
+  "type": null
+ },
+ "13340000008": {
+  "en": "Grizzly Full P. Mag Assist (Green)",
+  "slug": "grizzly-full-p-mag-assist-green",
+  "type": null
+ },
+ "13340000012": {
+  "en": "Grizzly Full P. Mag Assist (Sand)",
+  "slug": "grizzly-full-p-mag-assist-sand",
+  "type": null
+ },
+ "15030050011": {
+  "en": "GS5 Controller",
+  "slug": "gs5-controller",
+  "type": "Electronic Product"
+ },
+ "11080004004": {
+  "en": "GT1 Outdoor Climbing Bag",
+  "slug": "gt1-outdoor-climbing-bag",
+  "type": null
+ },
+ "11010004004": {
+  "en": "GT1 Tactical Helmet",
+  "slug": "gt1-tactical-helmet",
+  "type": null
+ },
+ "11010006004": {
+  "en": "GT5 Commander Helmet",
+  "slug": "gt5-commander-helmet",
+  "type": null
+ },
+ "11080005004": {
+  "en": "GT5 Field Backpack",
+  "slug": "gt5-field-backpack",
+  "type": null
+ },
+ "11080006004": {
+  "en": "GTO Heavy Tactical Bag",
+  "slug": "gto-heavy-tactical-bag",
+  "type": null
+ },
+ "15080050092": {
+  "en": "Guard Gold Ring",
+  "slug": "guard-gold-ring",
+  "type": "Craftwork"
+ },
+ "15040010017": {
+  "en": "Gunpowder",
+  "slug": "gunpowder",
+  "type": "Tool & Material"
+ },
+ "11010002002": {
+  "en": "H01 Tactical Helmet",
+  "slug": "h01-tactical-helmet",
+  "type": null
+ },
+ "11010003002": {
+  "en": "H07 Tactical Helmet",
+  "slug": "h07-tactical-helmet",
+  "type": null
+ },
+ "11010005002": {
+  "en": "H09 Anti-Riot Helmet",
+  "slug": "h09-anti-riot-helmet",
+  "type": null
+ },
+ "11010006002": {
+  "en": "H70 Elite Helmet",
+  "slug": "h70-elite-helmet",
+  "type": null
+ },
+ "11050006002": {
+  "en": "HA-2 Ballistic Vest",
+  "slug": "ha-2-ballistic-vest",
+  "type": null
+ },
+ "15080050063": {
+  "en": "Haavk Confidential Files",
+  "slug": "haavk-confidential-files",
+  "type": "Intel"
+ },
+ "13110000051": {
+  "en": "HAMR Combined Scope",
+  "slug": "hamr-combined-scope",
+  "type": null
+ },
+ "15080050087": {
+  "en": "Handsaw",
+  "slug": "handsaw",
+  "type": "Tool & Material"
+ },
+ "11070003002": {
+  "en": "HD3 Tactical Chest Rig",
+  "slug": "hd3-tactical-chest-rig",
+  "type": null
+ },
+ "15030010019": {
+  "en": "HDD",
+  "slug": "hdd",
+  "type": "Electronic Product"
+ },
+ "15080050006": {
+  "en": "Heart of Africa",
+  "slug": "heart-of-africa",
+  "type": "Craftwork"
+ },
+ "11050005004": {
+  "en": "Heavy Assault Vest",
+  "slug": "heavy-assault-vest",
+  "type": null
+ },
+ "11080006002": {
+  "en": "Heavy Climbing Bag",
+  "slug": "heavy-climbing-bag",
+  "type": null
+ },
+ "15030050005": {
+  "en": "HiFi Sound Card",
+  "slug": "hifi-sound-card",
+  "type": "Electronic Product"
+ },
+ "15020010024": {
+  "en": "High-power Crusher",
+  "slug": "high-power-crusher",
+  "type": "Tool & Material"
+ },
+ "15080050067": {
+  "en": "High-Power Vacuum Cleaner",
+  "slug": "high-power-vacuum-cleaner",
+  "type": "Household Item"
+ },
+ "15020010023": {
+  "en": "High-precision Digital Caliper",
+  "slug": "high-precision-digital-caliper",
+  "type": "Tool & Material"
+ },
+ "15030050012": {
+  "en": "High-Speed Disk Array",
+  "slug": "high-speed-disk-array",
+  "type": "Electronic Product"
+ },
+ "15080050090": {
+  "en": "High-Speed SSD",
+  "slug": "high-speed-ssd",
+  "type": "Electronic Product"
+ },
+ "11070002002": {
+  "en": "HK3 Portable Chest Rig",
+  "slug": "hk3-portable-chest-rig",
+  "type": null
+ },
+ "11080005002": {
+  "en": "HLS-2 Heavy Backpack",
+  "slug": "hls-2-heavy-backpack",
+  "type": null
+ },
+ "11050004007": {
+  "en": "HMP Special Ops Vest",
+  "slug": "hmp-special-ops-vest",
+  "type": null
+ },
+ "13110000040": {
+  "en": "Holographic Sight",
+  "slug": "holographic-sight",
+  "type": null
+ },
+ "13110000065": {
+  "en": "Holographic Sight Type II",
+  "slug": "holographic-sight-type-ii",
+  "type": null
+ },
+ "13370000001": {
+  "en": "Honeycomb Killflash",
+  "slug": "honeycomb-killflash",
+  "type": null
+ },
+ "13320000015": {
+  "en": "Hornet Handguard",
+  "slug": "hornet-handguard",
+  "type": null
+ },
+ "13340000002": {
+  "en": "Hornet SMG Mag Assist (Black)",
+  "slug": "hornet-smg-mag-assist-black",
+  "type": null
+ },
+ "13340000006": {
+  "en": "Hornet SMG Mag Assist (Green)",
+  "slug": "hornet-smg-mag-assist-green",
+  "type": null
+ },
+ "13340000010": {
+  "en": "Hornet SMG Mag Assist (Sand)",
+  "slug": "hornet-smg-mag-assist-sand",
+  "type": null
+ },
+ "15050400006": {
+  "en": "Hotel Dining Room",
+  "slug": "hotel-dining-room",
+  "type": null
+ },
+ "15080050019": {
+  "en": "Hotel Poster",
+  "slug": "hotel-poster",
+  "type": "Household Item"
+ },
+ "15050400007": {
+  "en": "Hotel Staff Break Room",
+  "slug": "hotel-staff-break-room",
+  "type": null
+ },
+ "11050002002": {
+  "en": "HT Tactical Vest",
+  "slug": "ht-tactical-vest",
+  "type": null
+ },
+ "15080050107": {
+  "en": "Hunting Matches",
+  "slug": "hunting-matches",
+  "type": "Energy Fuel"
+ },
+ "13030000113": {
+  "en": "Hurricane D-1 Rear Grip",
+  "slug": "hurricane-d-1-rear-grip",
+  "type": null
+ },
+ "11070005001": {
+  "en": "Hurricane Tactical Chest Rig",
+  "slug": "hurricane-tactical-chest-rig",
+  "type": null
+ },
+ "11050003002": {
+  "en": "Hvk QR Vest",
+  "slug": "hvk-qr-vest",
+  "type": null
+ },
+ "11050005002": {
+  "en": "Hvk-2 Vest",
+  "slug": "hvk-2-vest",
+  "type": null
+ },
+ "15080050041": {
+  "en": "Infantry Fighting Vehicle Model",
+  "slug": "infantry-fighting-vehicle-model",
+  "type": "Craftwork"
+ },
+ "15060010012": {
+  "en": "Infusion Set",
+  "slug": "infusion-set",
+  "type": "Medical Item"
+ },
+ "15060010010": {
+  "en": "Injector",
+  "slug": "injector",
+  "type": "Medical Item"
+ },
+ "13110000091": {
+  "en": "Insight 3/7 Sniper Scope",
+  "slug": "insight-3-7-sniper-scope",
+  "type": null
+ },
+ "13110000092": {
+  "en": "Insight 6/12 Sniper Scope",
+  "slug": "insight-6-12-sniper-scope",
+  "type": null
+ },
+ "15070050003": {
+  "en": "Intel Document",
+  "slug": "intel-document",
+  "type": "Intel"
+ },
+ "15080050096": {
+  "en": "Intel Recorder",
+  "slug": "intel-recorder",
+  "type": "Intel"
+ },
+ "15080050024": {
+  "en": "Intermediate Ammo Production Part",
+  "slug": "intermediate-ammo-production-part",
+  "type": "Craftwork"
+ },
+ "15050400011": {
+  "en": "Interrogation Room 1",
+  "slug": "interrogation-room-1",
+  "type": null
+ },
+ "13040000108": {
+  "en": "Invasion Core Stock",
+  "slug": "invasion-core-stock",
+  "type": null
+ },
+ "13030000112": {
+  "en": "Invasion Rear Grip",
+  "slug": "invasion-rear-grip",
+  "type": null
+ },
+ "13140000036": {
+  "en": "K1 Elite Bevel Foregrip",
+  "slug": "k1-elite-bevel-foregrip",
+  "type": null
+ },
+ "13020000492": {
+  "en": "K416 A8 Barrel Combo",
+  "slug": "k416-a8-barrel-combo",
+  "type": null
+ },
+ "13020000493": {
+  "en": "K416 A8 Long Barrel Combo",
+  "slug": "k416-a8-long-barrel-combo",
+  "type": null
+ },
+ "18010000013": {
+  "en": "K416 Assault Rifle",
+  "slug": "k416-assault-rifle",
+  "type": null
+ },
+ "13020000360": {
+  "en": "K416 Elite Heavy Barrel Combo",
+  "slug": "k416-elite-heavy-barrel-combo",
+  "type": null
+ },
+ "13020000362": {
+  "en": "K416 SpecOps Short Barrel Combo",
+  "slug": "k416-specops-short-barrel-combo",
+  "type": null
+ },
+ "13320000005": {
+  "en": "KC Hound Handguard",
+  "slug": "kc-hound-handguard",
+  "type": null
+ },
+ "15030010014": {
+  "en": "Keyboard",
+  "slug": "keyboard",
+  "type": "Electronic Product"
+ },
+ "15050300001": {
+  "en": "King's Suite",
+  "slug": "king-s-suite",
+  "type": null
+ },
+ "13160000006": {
+  "en": "LA-3C Green Laser-Light Combo",
+  "slug": "la-3c-green-laser-light-combo",
+  "type": null
+ },
+ "15050300019": {
+  "en": "Lab Building Archive Room",
+  "slug": "lab-building-archive-room",
+  "type": null
+ },
+ "15050300020": {
+  "en": "Lab Building Office",
+  "slug": "lab-building-office",
+  "type": null
+ },
+ "15030050007": {
+  "en": "Laptop",
+  "slug": "laptop",
+  "type": "Electronic Product"
+ },
+ "11080003001": {
+  "en": "Large Climbing Bag",
+  "slug": "large-climbing-bag",
+  "type": null
+ },
+ "15080050088": {
+  "en": "Large Radio Station",
+  "slug": "large-radio-station",
+  "type": "Electronic Product"
+ },
+ "15030040010": {
+  "en": "LCD Screen",
+  "slug": "lcd-screen",
+  "type": "Electronic Product"
+ },
+ "15020010032": {
+  "en": "LED Light",
+  "slug": "led-light",
+  "type": "Tool & Material"
+ },
+ "15060040001": {
+  "en": "LEDX",
+  "slug": "ledx",
+  "type": "Medical Item"
+ },
+ "15060080005": {
+  "en": "Lemon Tea",
+  "slug": "lemon-tea",
+  "type": "Household Item"
+ },
+ "15030040001": {
+  "en": "Lens",
+  "slug": "lens",
+  "type": "Electronic Product"
+ },
+ "15020040004": {
+  "en": "Leveler",
+  "slug": "leveler",
+  "type": "Tool & Material"
+ },
+ "11080002001": {
+  "en": "Light Outdoor Backpack",
+  "slug": "light-outdoor-backpack",
+  "type": null
+ },
+ "15080050109": {
+  "en": "Light Outdoor Stove",
+  "slug": "light-outdoor-stove",
+  "type": "Energy Fuel"
+ },
+ "11070001003": {
+  "en": "Light Tactical Chest Rig",
+  "slug": "light-tactical-chest-rig",
+  "type": null
+ },
+ "11050001004": {
+  "en": "Light Vest",
+  "slug": "light-vest",
+  "type": null
+ },
+ "13040000006": {
+  "en": "Lightning Rail Stock",
+  "slug": "lightning-rail-stock",
+  "type": null
+ },
+ "15030010002": {
+  "en": "Lithium Battery",
+  "slug": "lithium-battery",
+  "type": "Electronic Product"
+ },
+ "15090910016": {
+  "en": "Local Newspaper",
+  "slug": "local-newspaper",
+  "type": "Intel"
+ },
+ "15080050079": {
+  "en": "Local Rebrewed Coffee",
+  "slug": "local-rebrewed-coffee",
+  "type": "Household Item"
+ },
+ "15080050082": {
+  "en": "Local Specialty Jewelry",
+  "slug": "local-specialty-jewelry",
+  "type": "Craftwork"
+ },
+ "13110000069": {
+  "en": "LPVO Scope",
+  "slug": "lpvo-scope",
+  "type": null
+ },
+ "15080050042": {
+  "en": "Luxury Mechanical Watch",
+  "slug": "luxury-mechanical-watch",
+  "type": "Craftwork"
+ },
+ "14070000001": {
+  "en": "M1 Muscle Booster",
+  "slug": "m1-muscle-booster",
+  "type": null
+ },
+ "13020000453": {
+  "en": "M1014 Breakpoint Barrel",
+  "slug": "m1014-breakpoint-barrel",
+  "type": null
+ },
+ "13050000188": {
+  "en": "M1014 Rail Handguard",
+  "slug": "m1014-rail-handguard",
+  "type": null
+ },
+ "18030000001": {
+  "en": "M1014 Shotgun",
+  "slug": "m1014-shotgun",
+  "type": null
+ },
+ "13120000249": {
+  "en": "M14 20-Round Mag",
+  "slug": "m14-20-round-mag",
+  "type": null
+ },
+ "13120000049": {
+  "en": "M14 30-Round Mag",
+  "slug": "m14-30-round-mag",
+  "type": null
+ },
+ "13120000053": {
+  "en": "M14 50-Round Drum Mag",
+  "slug": "m14-50-round-drum-mag",
+  "type": null
+ },
+ "13050000183": {
+  "en": "M14 Adv. Frame System",
+  "slug": "m14-adv-frame-system",
+  "type": null
+ },
+ "13040000176": {
+  "en": "M14 EBR Stock",
+  "slug": "m14-ebr-stock",
+  "type": null
+ },
+ "13020000388": {
+  "en": "M14 Insight Ultra-Long Barrel",
+  "slug": "m14-insight-ultra-long-barrel",
+  "type": null
+ },
+ "18050000005": {
+  "en": "M14 Marksman Rifle",
+  "slug": "m14-marksman-rifle",
+  "type": null
+ },
+ "13050000233": {
+  "en": "M14 Polymer Integral Stock",
+  "slug": "m14-polymer-integral-stock",
+  "type": null
+ },
+ "13050000234": {
+  "en": "M14 Rail Integral Stock",
+  "slug": "m14-rail-integral-stock",
+  "type": null
+ },
+ "13020000386": {
+  "en": "M14 Roamer Standard Barrel",
+  "slug": "m14-roamer-standard-barrel",
+  "type": null
+ },
+ "13020000387": {
+  "en": "M14 Whisper Short Barrel",
+  "slug": "m14-whisper-short-barrel",
+  "type": null
+ },
+ "13110000082": {
+  "en": "M157 Fire Control Scope",
+  "slug": "m157-fire-control-scope",
+  "type": null
+ },
+ "18010000014": {
+  "en": "M16A4 Assault Rifle",
+  "slug": "m16a4-assault-rifle",
+  "type": null
+ },
+ "13040000114": {
+  "en": "M16A4 Stable Stock",
+  "slug": "m16a4-stable-stock",
+  "type": null
+ },
+ "18070000033": {
+  "en": "M1911",
+  "slug": "m1911",
+  "type": null
+ },
+ "13120000334": {
+  "en": "M1911 11-Round Extended Mag",
+  "slug": "m1911-11-round-extended-mag",
+  "type": null
+ },
+ "13020000519": {
+  "en": "M1911 Nighthawk Tactical Barrel",
+  "slug": "m1911-nighthawk-tactical-barrel",
+  "type": null
+ },
+ "13380000002": {
+  "en": "M1911 Nighthawk Tactical Hammer",
+  "slug": "m1911-nighthawk-tactical-hammer",
+  "type": null
+ },
+ "13030000185": {
+  "en": "M1911 Nighthawk Tactical Rear Grip",
+  "slug": "m1911-nighthawk-tactical-rear-grip",
+  "type": null
+ },
+ "13250000006": {
+  "en": "M1911 Nighthawk Tactical Trigger",
+  "slug": "m1911-nighthawk-tactical-trigger",
+  "type": null
+ },
+ "14070000003": {
+  "en": "M2 Muscle Injector",
+  "slug": "m2-muscle-injector",
+  "type": null
+ },
+ "13050000325": {
+  "en": "M249 Bipod Handguard",
+  "slug": "m249-bipod-handguard",
+  "type": null
+ },
+ "13040000138": {
+  "en": "M249 Bolt Cover",
+  "slug": "m249-bolt-cover",
+  "type": null
+ },
+ "13040000137": {
+  "en": "M249 Elite Skeleton Stock",
+  "slug": "m249-elite-skeleton-stock",
+  "type": null
+ },
+ "13020000311": {
+  "en": "M249 Gulf Short Barrel",
+  "slug": "m249-gulf-short-barrel",
+  "type": null
+ },
+ "18040000002": {
+  "en": "M249 Light Machine Gun",
+  "slug": "m249-light-machine-gun",
+  "type": null
+ },
+ "13050000338": {
+  "en": "M249 Military Rail Handguard",
+  "slug": "m249-military-rail-handguard",
+  "type": null
+ },
+ "13050000186": {
+  "en": "M249 Rail Handguard",
+  "slug": "m249-rail-handguard",
+  "type": null
+ },
+ "13020000239": {
+  "en": "M249 Rhino Long Barrel",
+  "slug": "m249-rhino-long-barrel",
+  "type": null
+ },
+ "13120000332": {
+  "en": "M250 75-Round Belt",
+  "slug": "m250-75-round-belt",
+  "type": null
+ },
+ "18040000003": {
+  "en": "M250 General Machine Gun",
+  "slug": "m250-general-machine-gun",
+  "type": null
+ },
+ "13020000520": {
+  "en": "M250 Sentinel Short Barrel",
+  "slug": "m250-sentinel-short-barrel",
+  "type": null
+ },
+ "13020000524": {
+  "en": "M250 Titanium Gold Long Barrel",
+  "slug": "m250-titanium-gold-long-barrel",
+  "type": null
+ },
+ "13110000090": {
+  "en": "M3 Sniper Scope",
+  "slug": "m3-sniper-scope",
+  "type": null
+ },
+ "13120000234": {
+  "en": "M4 45-Round Extended Mag",
+  "slug": "m4-45-round-extended-mag",
+  "type": null
+ },
+ "13120000235": {
+  "en": "M4 60-Round Drum Mag",
+  "slug": "m4-60-round-drum-mag",
+  "type": null
+ },
+ "13040000179": {
+  "en": "M4 Recoil Buffer Tube",
+  "slug": "m4-recoil-buffer-tube",
+  "type": null
+ },
+ "18010000001": {
+  "en": "M4A1 Assault Rifle",
+  "slug": "m4a1-assault-rifle",
+  "type": null
+ },
+ "13120000262": {
+  "en": "M7 6.8 30-Round Mag",
+  "slug": "m7-6-8-30-round-mag",
+  "type": null
+ },
+ "13120000263": {
+  "en": "M7 6.8 45-Round Drum Mag",
+  "slug": "m7-6-8-45-round-drum-mag",
+  "type": null
+ },
+ "18010000016": {
+  "en": "M7 Battle Rifle",
+  "slug": "m7-battle-rifle",
+  "type": null
+ },
+ "13020000518": {
+  "en": "M7 Lizard Short Barrel",
+  "slug": "m7-lizard-short-barrel",
+  "type": null
+ },
+ "13020000381": {
+  "en": "M7 Practical Long Barrel Combo",
+  "slug": "m7-practical-long-barrel-combo",
+  "type": null
+ },
+ "13130000196": {
+  "en": "M7 Practical Suppressor",
+  "slug": "m7-practical-suppressor",
+  "type": null
+ },
+ "13030000110": {
+  "en": "M7 Stable Rear Grip",
+  "slug": "m7-stable-rear-grip",
+  "type": null
+ },
+ "13020000383": {
+  "en": "M7 Tidal Ultra-Long Barrel Combo",
+  "slug": "m7-tidal-ultra-long-barrel-combo",
+  "type": null
+ },
+ "13120000286": {
+  "en": "M700 10-Round Mag",
+  "slug": "m700-10-round-mag",
+  "type": null
+ },
+ "13050000308": {
+  "en": "M700 Adv. Frame System",
+  "slug": "m700-adv-frame-system",
+  "type": null
+ },
+ "13050000306": {
+  "en": "M700 Black Integral Stock",
+  "slug": "m700-black-integral-stock",
+  "type": null
+ },
+ "13290000002": {
+  "en": "M700 Cheek Pad",
+  "slug": "m700-cheek-pad",
+  "type": null
+ },
+ "13020000443": {
+  "en": "M700 Integral Suppressor",
+  "slug": "m700-integral-suppressor",
+  "type": null
+ },
+ "13050000334": {
+  "en": "M700 Military Handguard",
+  "slug": "m700-military-handguard",
+  "type": null
+ },
+ "13020000515": {
+  "en": "M700 Predator Military Barrel",
+  "slug": "m700-predator-military-barrel",
+  "type": null
+ },
+ "18060000009": {
+  "en": "M700 Sniper Rifle",
+  "slug": "m700-sniper-rifle",
+  "type": null
+ },
+ "13050000307": {
+  "en": "M700 Stable Integral Stock",
+  "slug": "m700-stable-integral-stock",
+  "type": null
+ },
+ "13020000444": {
+  "en": "M700 Stratosphere Long Barrel",
+  "slug": "m700-stratosphere-long-barrel",
+  "type": null
+ },
+ "13020000494": {
+  "en": "M870 Extended Barrel",
+  "slug": "m870-extended-barrel",
+  "type": null
+ },
+ "13050000191": {
+  "en": "M870 Rail Handguard",
+  "slug": "m870-rail-handguard",
+  "type": null
+ },
+ "18030000004": {
+  "en": "M870 Shotgun",
+  "slug": "m870-shotgun",
+  "type": null
+ },
+ "13030000131": {
+  "en": "M9 Black Balanced Rear Grip",
+  "slug": "m9-black-balanced-rear-grip",
+  "type": null
+ },
+ "13030000133": {
+  "en": "M9 Carneose Stable Rear Grip",
+  "slug": "m9-carneose-stable-rear-grip",
+  "type": null
+ },
+ "13030000132": {
+  "en": "M9 Wooden Stable Rear Grip",
+  "slug": "m9-wooden-stable-rear-grip",
+  "type": null
+ },
+ "16110000017": {
+  "en": "MandelBrick - Medusa",
+  "slug": "mandelbrick-medusa",
+  "type": null
+ },
+ "16110000014": {
+  "en": "MandelBrick - Spectrum Blitz",
+  "slug": "mandelbrick-spectrum-blitz",
+  "type": null
+ },
+ "15080050030": {
+  "en": "MandelBrick Supercomputing Unit",
+  "slug": "mandelbrick-supercomputing-unit",
+  "type": "Electronic Product"
+ },
+ "15020040003": {
+  "en": "Manometer",
+  "slug": "manometer",
+  "type": "Tool & Material"
+ },
+ "15080050083": {
+  "en": "Mantel Clock",
+  "slug": "mantel-clock",
+  "type": "Craftwork"
+ },
+ "11080004001": {
+  "en": "MAP Recon Backpack",
+  "slug": "map-recon-backpack",
+  "type": null
+ },
+ "13030000114": {
+  "en": "Marksman D-2 Rear Grip",
+  "slug": "marksman-d-2-rear-grip",
+  "type": null
+ },
+ "11050003004": {
+  "en": "Marksman TAC Vest",
+  "slug": "marksman-tac-vest",
+  "type": null
+ },
+ "11010005001": {
+  "en": "Mask-1 Iron Helmet",
+  "slug": "mask-1-iron-helmet",
+  "type": null
+ },
+ "15010010008": {
+  "en": "Matches",
+  "slug": "matches",
+  "type": "Household Item"
+ },
+ "11010002004": {
+  "en": "MC Helmet",
+  "slug": "mc-helmet",
+  "type": null
+ },
+ "11010003004": {
+  "en": "MC201 Helmet",
+  "slug": "mc201-helmet",
+  "type": null
+ },
+ "15020010018": {
+  "en": "Mechanical Sledgehammer",
+  "slug": "mechanical-sledgehammer",
+  "type": "Tool & Material"
+ },
+ "15090010040": {
+  "en": "Mechanical Worker Bee Model",
+  "slug": "mechanical-worker-bee-model",
+  "type": "Intel"
+ },
+ "15060010007": {
+  "en": "Medical Alcohol",
+  "slug": "medical-alcohol",
+  "type": "Medical Item"
+ },
+ "15050400017": {
+  "en": "Medical Conference Room",
+  "slug": "medical-conference-room",
+  "type": null
+ },
+ "15090010041": {
+  "en": "Medical UAV",
+  "slug": "medical-uav",
+  "type": "Medical Item"
+ },
+ "15080050097": {
+  "en": "Medical Ventilator",
+  "slug": "medical-ventilator",
+  "type": "Medical Item"
+ },
+ "15070010002": {
+  "en": "Memory Card",
+  "slug": "memory-card",
+  "type": "Electronic Product"
+ },
+ "15080050004": {
+  "en": "Merit Medal",
+  "slug": "merit-medal",
+  "type": "Craftwork"
+ },
+ "11010004002": {
+  "en": "MHS Tactical Helmet",
+  "slug": "mhs-tactical-helmet",
+  "type": null
+ },
+ "15080050098": {
+  "en": "Micro Reactor",
+  "slug": "micro-reactor",
+  "type": "Energy Fuel"
+ },
+ "13210000012": {
+  "en": "Micro Sight Riser",
+  "slug": "micro-sight-riser",
+  "type": null
+ },
+ "15080050035": {
+  "en": "Military Binoculars",
+  "slug": "military-binoculars",
+  "type": "Electronic Product"
+ },
+ "15080050105": {
+  "en": "Military Camping Light",
+  "slug": "military-camping-light",
+  "type": "Energy Fuel"
+ },
+ "15030050018": {
+  "en": "Military Control Terminal",
+  "slug": "military-control-terminal",
+  "type": "Electronic Product"
+ },
+ "15030050019": {
+  "en": "Military Explosive",
+  "slug": "military-explosive",
+  "type": "Tool & Material"
+ },
+ "15080050032": {
+  "en": "Military Information Terminal",
+  "slug": "military-information-terminal",
+  "type": "Electronic Product"
+ },
+ "15090010024": {
+  "en": "Military Photo",
+  "slug": "military-photo",
+  "type": "Intel"
+ },
+ "15030010001": {
+  "en": "Military Power Bank",
+  "slug": "military-power-bank",
+  "type": "Electronic Product"
+ },
+ "15030050004": {
+  "en": "Military Radio",
+  "slug": "military-radio",
+  "type": "Electronic Product"
+ },
+ "15080050033": {
+  "en": "Military Satellite Communication Device",
+  "slug": "military-satellite-communication-device",
+  "type": "Electronic Product"
+ },
+ "15030050017": {
+  "en": "Military Shell",
+  "slug": "military-shell",
+  "type": "Tool & Material"
+ },
+ "15080050036": {
+  "en": "Military Thermal Imaging Device",
+  "slug": "military-thermal-imaging-device",
+  "type": "Electronic Product"
+ },
+ "15080050089": {
+  "en": "Military Trajectory Computer",
+  "slug": "military-trajectory-computer",
+  "type": "Electronic Product"
+ },
+ "15030050002": {
+  "en": "Military UAV",
+  "slug": "military-uav",
+  "type": "Electronic Product"
+ },
+ "13140000023": {
+  "en": "Mini Hand Stop",
+  "slug": "mini-hand-stop",
+  "type": null
+ },
+ "15010010015": {
+  "en": "Mini Hydrogen Battery",
+  "slug": "mini-hydrogen-battery",
+  "type": "Household Item"
+ },
+ "13110000062": {
+  "en": "Mini Red Dot Sight",
+  "slug": "mini-red-dot-sight",
+  "type": null
+ },
+ "13120000035": {
+  "en": "Mini-14 20-Round Mag",
+  "slug": "mini-14-20-round-mag",
+  "type": null
+ },
+ "13120000267": {
+  "en": "Mini-14 30-Round Mag",
+  "slug": "mini-14-30-round-mag",
+  "type": null
+ },
+ "13050000182": {
+  "en": "Mini-14 Adv. Frame System",
+  "slug": "mini-14-adv-frame-system",
+  "type": null
+ },
+ "13020000489": {
+  "en": "Mini-14 Enhanced Barrel",
+  "slug": "mini-14-enhanced-barrel",
+  "type": null
+ },
+ "18050000002": {
+  "en": "Mini-14 Marksman Rifle",
+  "slug": "mini-14-marksman-rifle",
+  "type": null
+ },
+ "13050000181": {
+  "en": "Mini-14 Polymer Integral Stock",
+  "slug": "mini-14-polymer-integral-stock",
+  "type": null
+ },
+ "13050000180": {
+  "en": "Mini-14 Polymer Stock",
+  "slug": "mini-14-polymer-stock",
+  "type": null
+ },
+ "11050004004": {
+  "en": "MK-2 Tactical Vest",
+  "slug": "mk-2-tactical-vest",
+  "type": null
+ },
+ "15040010023": {
+  "en": "Mobile Cable",
+  "slug": "mobile-cable",
+  "type": "Tool & Material"
+ },
+ "15080050072": {
+  "en": "Mocha Coffee Pot",
+  "slug": "mocha-coffee-pot",
+  "type": "Household Item"
+ },
+ "13320000020": {
+  "en": "Modular Handguard Panel",
+  "slug": "modular-handguard-panel",
+  "type": null
+ },
+ "11050001001": {
+  "en": "Motorcycle Vest",
+  "slug": "motorcycle-vest",
+  "type": null
+ },
+ "15030010009": {
+  "en": "Mouse",
+  "slug": "mouse",
+  "type": "Electronic Product"
+ },
+ "13120000277": {
+  "en": "MP5 50-Round Drum Mag",
+  "slug": "mp5-50-round-drum-mag",
+  "type": null
+ },
+ "13040000127": {
+  "en": "MP5 Bolt Cover",
+  "slug": "mp5-bolt-cover",
+  "type": null
+ },
+ "13020000427": {
+  "en": "MP5 Performance Barrel Combo",
+  "slug": "mp5-performance-barrel-combo",
+  "type": null
+ },
+ "13040000190": {
+  "en": "MP5 Retractable Stock",
+  "slug": "mp5-retractable-stock",
+  "type": null
+ },
+ "13020000430": {
+  "en": "MP5 Scout Long Barrel Combo",
+  "slug": "mp5-scout-long-barrel-combo",
+  "type": null
+ },
+ "13020000429": {
+  "en": "MP5 Stealth Short Barrel Combo",
+  "slug": "mp5-stealth-short-barrel-combo",
+  "type": null
+ },
+ "18020000001": {
+  "en": "MP5 Submachine Gun",
+  "slug": "mp5-submachine-gun",
+  "type": null
+ },
+ "13020000428": {
+  "en": "MP5 Tactical Barrel Combo",
+  "slug": "mp5-tactical-barrel-combo",
+  "type": null
+ },
+ "13040000129": {
+  "en": "MP5K Folding Stock",
+  "slug": "mp5k-folding-stock",
+  "type": null
+ },
+ "13020000474": {
+  "en": "MP5SD SpecOps Integrally Suppressed Barrel",
+  "slug": "mp5sd-specops-integrally-suppressed-barrel",
+  "type": null
+ },
+ "18020000010": {
+  "en": "MP7",
+  "slug": "mp7",
+  "type": null
+ },
+ "13120000319": {
+  "en": "MP7 30-Round Mag",
+  "slug": "mp7-30-round-mag",
+  "type": null
+ },
+ "13120000320": {
+  "en": "MP7 40-Round Mag",
+  "slug": "mp7-40-round-mag",
+  "type": null
+ },
+ "13120000321": {
+  "en": "MP7 60-Round Drum Mag",
+  "slug": "mp7-60-round-drum-mag",
+  "type": null
+ },
+ "13030000164": {
+  "en": "MP7 Balanced Rear Grip",
+  "slug": "mp7-balanced-rear-grip",
+  "type": null
+ },
+ "13040000196": {
+  "en": "MP7 Bolt Cover",
+  "slug": "mp7-bolt-cover",
+  "type": null
+ },
+ "13020000499": {
+  "en": "MP7 Enhanced Barrel Combo",
+  "slug": "mp7-enhanced-barrel-combo",
+  "type": null
+ },
+ "13030000165": {
+  "en": "MP7 Stable Rear Grip",
+  "slug": "mp7-stable-rear-grip",
+  "type": null
+ },
+ "13020000498": {
+  "en": "MP7 Stinger Long Barrel Combo",
+  "slug": "mp7-stinger-long-barrel-combo",
+  "type": null
+ },
+ "13020000500": {
+  "en": "MP7 Wolf Fang Light Barrel",
+  "slug": "mp7-wolf-fang-light-barrel",
+  "type": null
+ },
+ "13040000183": {
+  "en": "MRGS Skeleton Stock",
+  "slug": "mrgs-skeleton-stock",
+  "type": null
+ },
+ "15080050108": {
+  "en": "Multi-Purpose Battery",
+  "slug": "multi-purpose-battery",
+  "type": "Energy Fuel"
+ },
+ "13210000013": {
+  "en": "Multi-Purpose Tactical Riser",
+  "slug": "multi-purpose-tactical-riser",
+  "type": null
+ },
+ "15020010006": {
+  "en": "Multitool",
+  "slug": "multitool",
+  "type": "Tool & Material"
+ },
+ "15050400003": {
+  "en": "Museum Abandoned Exhibition Hall",
+  "slug": "museum-abandoned-exhibition-hall",
+  "type": null
+ },
+ "15050400002": {
+  "en": "Museum Exhibition Suite",
+  "slug": "museum-exhibition-suite",
+  "type": null
+ },
+ "15050400004": {
+  "en": "Museum Surveillance Room",
+  "slug": "museum-surveillance-room",
+  "type": null
+ },
+ "15020010019": {
+  "en": "Needle-Nose Pliers",
+  "slug": "needle-nose-pliers",
+  "type": "Tool & Material"
+ },
+ "15040010016": {
+  "en": "Network Cable",
+  "slug": "network-cable",
+  "type": "Tool & Material"
+ },
+ "15080050095": {
+  "en": "Neural Interface Terminal",
+  "slug": "neural-interface-terminal",
+  "type": "Electronic Product"
+ },
+ "13030000181": {
+  "en": "New Sword Heavy Grip",
+  "slug": "new-sword-heavy-grip",
+  "type": null
+ },
+ "15050400014": {
+  "en": "New Tower of Babel Power Supply Access Card",
+  "slug": "new-tower-of-babel-power-supply-access-card",
+  "type": null
+ },
+ "13030000180": {
+  "en": "New Vanguard Light Grip",
+  "slug": "new-vanguard-light-grip",
+  "type": null
+ },
+ "15050200012": {
+  "en": "No.3 Dormitory Back Room",
+  "slug": "no-3-dormitory-back-room",
+  "type": null
+ },
+ "14070000009": {
+  "en": "Norepinephrine",
+  "slug": "norepinephrine",
+  "type": null
+ },
+ "11070002001": {
+  "en": "Nylon Sling Bag",
+  "slug": "nylon-sling-bag",
+  "type": null
+ },
+ "11050001003": {
+  "en": "Nylon Vest",
+  "slug": "nylon-vest",
+  "type": null
+ },
+ "15050400012": {
+  "en": "Ocean Surveillance Room",
+  "slug": "ocean-surveillance-room",
+  "type": null
+ },
+ "14070000008": {
+  "en": "OE2 Combat Stimulant",
+  "slug": "oe2-combat-stimulant",
+  "type": null
+ },
+ "13110000079": {
+  "en": "Offset Combat Red Dot Sight",
+  "slug": "offset-combat-red-dot-sight",
+  "type": null
+ },
+ "13110000078": {
+  "en": "Offset Mini Red Dot Sight",
+  "slug": "offset-mini-red-dot-sight",
+  "type": null
+ },
+ "13110000088": {
+  "en": "Offset OSIGHT Red Dot",
+  "slug": "offset-osight-red-dot",
+  "type": null
+ },
+ "13110000076": {
+  "en": "Offset Panoramic Red Dot Sight",
+  "slug": "offset-panoramic-red-dot-sight",
+  "type": null
+ },
+ "13110000077": {
+  "en": "Offset XRO Quick Response Sight",
+  "slug": "offset-xro-quick-response-sight",
+  "type": null
+ },
+ "13110000061": {
+  "en": "OKP-7 Reflex Sight",
+  "slug": "okp-7-reflex-sight",
+  "type": null
+ },
+ "15050400010": {
+  "en": "Old Bath Diner",
+  "slug": "old-bath-diner",
+  "type": null
+ },
+ "15050400005": {
+  "en": "Old Bath VIP Room",
+  "slug": "old-bath-vip-room",
+  "type": null
+ },
+ "13160000014": {
+  "en": "OLIGHT Baldr Pro R Multi-Function Flashlight",
+  "slug": "olight-baldr-pro-r-multi-function-flashlight",
+  "type": null
+ },
+ "13160000016": {
+  "en": "OLIGHT Odin S",
+  "slug": "olight-odin-s",
+  "type": null
+ },
+ "13160000018": {
+  "en": "OLIGHT Warrior 3S",
+  "slug": "olight-warrior-3s",
+  "type": null
+ },
+ "15060080015": {
+  "en": "Olivia Champagne",
+  "slug": "olivia-champagne",
+  "type": "Household Item"
+ },
+ "13130000201": {
+  "en": "OPS Suppressor",
+  "slug": "ops-suppressor",
+  "type": null
+ },
+ "13110000056": {
+  "en": "Optical Sniper 8x Scope",
+  "slug": "optical-sniper-8x-scope",
+  "type": null
+ },
+ "15060080008": {
+  "en": "Orange Energy Gel",
+  "slug": "orange-energy-gel",
+  "type": "Household Item"
+ },
+ "13110000087": {
+  "en": "OSIGHT Red Dot",
+  "slug": "osight-red-dot",
+  "type": null
+ },
+ "11010001004": {
+  "en": "Outdoor Baseball Cap",
+  "slug": "outdoor-baseball-cap",
+  "type": null
+ },
+ "14020000005": {
+  "en": "Outdoor Med Crate",
+  "slug": "outdoor-med-crate",
+  "type": null
+ },
+ "15050400018": {
+  "en": "Outpatient Room",
+  "slug": "outpatient-room",
+  "type": null
+ },
+ "15060040003": {
+  "en": "Oximeter",
+  "slug": "oximeter",
+  "type": "Medical Item"
+ },
+ "13020000473": {
+  "en": "P90 Cheetah Heavy Barrel",
+  "slug": "p90-cheetah-heavy-barrel",
+  "type": null
+ },
+ "13020000472": {
+  "en": "P90 Heavy Assault Long Barrel",
+  "slug": "p90-heavy-assault-long-barrel",
+  "type": null
+ },
+ "13240000002": {
+  "en": "P90 Stock Pad",
+  "slug": "p90-stock-pad",
+  "type": null
+ },
+ "18020000002": {
+  "en": "P90 Submachine Gun",
+  "slug": "p90-submachine-gun",
+  "type": null
+ },
+ "15020010015": {
+  "en": "Pack of Cement",
+  "slug": "pack-of-cement",
+  "type": "Tool & Material"
+ },
+ "15020010004": {
+  "en": "Paint Brush",
+  "slug": "paint-brush",
+  "type": "Tool & Material"
+ },
+ "11080004005": {
+  "en": "Pangolin Universal Tactical Backpack",
+  "slug": "pangolin-universal-tactical-backpack",
+  "type": null
+ },
+ "13110000043": {
+  "en": "Panoramic Red Dot Sight",
+  "slug": "panoramic-red-dot-sight",
+  "type": null
+ },
+ "13130000173": {
+  "en": "PBS Russian Suppressor",
+  "slug": "pbs-russian-suppressor",
+  "type": null
+ },
+ "15080050081": {
+  "en": "Pepper Bottle",
+  "slug": "pepper-bottle",
+  "type": "Household Item"
+ },
+ "13160000005": {
+  "en": "PEQ-2 Red Laser-Light Combo",
+  "slug": "peq-2-red-laser-light-combo",
+  "type": null
+ },
+ "14070000004": {
+  "en": "Perception Activator",
+  "slug": "perception-activator",
+  "type": null
+ },
+ "14070000005": {
+  "en": "Perception Booster",
+  "slug": "perception-booster",
+  "type": null
+ },
+ "15090910023": {
+  "en": "Personal Note",
+  "slug": "personal-note",
+  "type": null
+ },
+ "13160000009": {
+  "en": "PERST-7 Blue Laser-Light Combo",
+  "slug": "perst-7-blue-laser-light-combo",
+  "type": null
+ },
+ "13030000111": {
+  "en": "Phantom Rear Grip",
+  "slug": "phantom-rear-grip",
+  "type": null
+ },
+ "13140000033": {
+  "en": "Phantom Vertical Foregrip",
+  "slug": "phantom-vertical-foregrip",
+  "type": null
+ },
+ "13140000022": {
+  "en": "Phase Combat Foregrip",
+  "slug": "phase-combat-foregrip",
+  "type": null
+ },
+ "13170000002": {
+  "en": "PKM Bipod",
+  "slug": "pkm-bipod",
+  "type": null
+ },
+ "13040000198": {
+  "en": "PKM Bolt Cover",
+  "slug": "pkm-bolt-cover",
+  "type": null
+ },
+ "13120000301": {
+  "en": "PKM Extended Magazine",
+  "slug": "pkm-extended-magazine",
+  "type": null
+ },
+ "18040000001": {
+  "en": "PKM General Machine Gun",
+  "slug": "pkm-general-machine-gun",
+  "type": null
+ },
+ "13020000416": {
+  "en": "PKM Horizon Heavy Barrel",
+  "slug": "pkm-horizon-heavy-barrel",
+  "type": null
+ },
+ "13020000414": {
+  "en": "PKM Trench Short Barrel",
+  "slug": "pkm-trench-short-barrel",
+  "type": null
+ },
+ "13040000139": {
+  "en": "PKM ZenitCo Stock",
+  "slug": "pkm-zenitco-stock",
+  "type": null
+ },
+ "15020050003": {
+  "en": "Polyethylene Fiber",
+  "slug": "polyethylene-fiber",
+  "type": "Tool & Material"
+ },
+ "15020010025": {
+  "en": "Polymer Fabric",
+  "slug": "polymer-fabric",
+  "type": "Tool & Material"
+ },
+ "11070001001": {
+  "en": "Portable Chest Rig",
+  "slug": "portable-chest-rig",
+  "type": null
+ },
+ "15020010017": {
+  "en": "Portable Hydraulic Wrench",
+  "slug": "portable-hydraulic-wrench",
+  "type": "Tool & Material"
+ },
+ "15080050031": {
+  "en": "Portable Military Radar",
+  "slug": "portable-military-radar",
+  "type": "Electronic Product"
+ },
+ "15080050091": {
+  "en": "Portable Speakers",
+  "slug": "portable-speakers",
+  "type": "Electronic Product"
+ },
+ "15080050106": {
+  "en": "Portable Survival Kit",
+  "slug": "portable-survival-kit",
+  "type": "Energy Fuel"
+ },
+ "15090010026": {
+  "en": "Portrait Photo",
+  "slug": "portrait-photo",
+  "type": "Intel"
+ },
+ "13130000165": {
+  "en": "Poseidon Flash Hider",
+  "slug": "poseidon-flash-hider",
+  "type": null
+ },
+ "15030010011": {
+  "en": "Power",
+  "slug": "power",
+  "type": "Electronic Product"
+ },
+ "15080050100": {
+  "en": "Power Battery Pack",
+  "slug": "power-battery-pack",
+  "type": "Energy Fuel"
+ },
+ "13170000004": {
+  "en": "Practical Bipod",
+  "slug": "practical-bipod",
+  "type": null
+ },
+ "13130000155": {
+  "en": "Practical Flash Hider",
+  "slug": "practical-flash-hider",
+  "type": null
+ },
+ "13040000106": {
+  "en": "Practical Light Stock",
+  "slug": "practical-light-stock",
+  "type": null
+ },
+ "13130000192": {
+  "en": "Practical Pistol Flash Hider",
+  "slug": "practical-pistol-flash-hider",
+  "type": null
+ },
+ "13040000104": {
+  "en": "Practical Stable Stock",
+  "slug": "practical-stable-stock",
+  "type": null
+ },
+ "13130000157": {
+  "en": "Practical Suppressor",
+  "slug": "practical-suppressor",
+  "type": null
+ },
+ "13040000105": {
+  "en": "Practical Tactical Stock",
+  "slug": "practical-tactical-stock",
+  "type": null
+ },
+ "13140000021": {
+  "en": "Practical Vertical Foregrip",
+  "slug": "practical-vertical-foregrip",
+  "type": null
+ },
+ "13160000008": {
+  "en": "Practical Weapon Light‏‏‎‏",
+  "slug": "practical-weapon-light",
+  "type": null
+ },
+ "14060000001": {
+  "en": "Precision Helmet Repair Kit",
+  "slug": "precision-helmet-repair-kit",
+  "type": null
+ },
+ "15020010001": {
+  "en": "Precision Tool Set",
+  "slug": "precision-tool-set",
+  "type": "Tool & Material"
+ },
+ "14060000002": {
+  "en": "Precision Vest Repair Kit",
+  "slug": "precision-vest-repair-kit",
+  "type": null
+ },
+ "15080050025": {
+  "en": "Premium Ammo Production Part",
+  "slug": "premium-ammo-production-part",
+  "type": "Craftwork"
+ },
+ "15080050069": {
+  "en": "Premium Coffee Beans",
+  "slug": "premium-coffee-beans",
+  "type": "Household Item"
+ },
+ "15020010035": {
+  "en": "Premium Fuel",
+  "slug": "premium-fuel",
+  "type": "Tool & Material"
+ },
+ "14060000003": {
+  "en": "Premium Helmet Repair Combo",
+  "slug": "premium-helmet-repair-combo",
+  "type": null
+ },
+ "14060000004": {
+  "en": "Premium Vest Repair Combo",
+  "slug": "premium-vest-repair-combo",
+  "type": null
+ },
+ "15050300005": {
+  "en": "Prince's Suite",
+  "slug": "prince-s-suite",
+  "type": null
+ },
+ "15030010013": {
+  "en": "Printed Circuit Board",
+  "slug": "printed-circuit-board",
+  "type": "Electronic Product"
+ },
+ "15090910017": {
+  "en": "Private Notebook",
+  "slug": "private-notebook",
+  "type": "Intel"
+ },
+ "15080050038": {
+  "en": "Professional Sound Card",
+  "slug": "professional-sound-card",
+  "type": "Electronic Product"
+ },
+ "15030050003": {
+  "en": "Programmable Processor",
+  "slug": "programmable-processor",
+  "type": "Electronic Product"
+ },
+ "13120000330": {
+  "en": "PSG 20-Round Extended Mag",
+  "slug": "psg-20-round-extended-mag",
+  "type": null
+ },
+ "18050000031": {
+  "en": "PSG-1 Marksman Rifle",
+  "slug": "psg-1-marksman-rifle",
+  "type": null
+ },
+ "13250000005": {
+  "en": "PSG-1 Precision Trigger",
+  "slug": "psg-1-precision-trigger",
+  "type": null
+ },
+ "13030000171": {
+  "en": "PSG-1 Rear Grip",
+  "slug": "psg-1-rear-grip",
+  "type": null
+ },
+ "13110000049": {
+  "en": "PSO Battle 2.5x Scope",
+  "slug": "pso-battle-2-5x-scope",
+  "type": null
+ },
+ "13110000081": {
+  "en": "PSO Sniper 8x Scope",
+  "slug": "pso-sniper-8x-scope",
+  "type": null
+ },
+ "13040000118": {
+  "en": "PT1 Spec Ops Stock",
+  "slug": "pt1-spec-ops-stock",
+  "type": null
+ },
+ "13040000181": {
+  "en": "PT3 Sacrifice Stock",
+  "slug": "pt3-sacrifice-stock",
+  "type": null
+ },
+ "18010000024": {
+  "en": "PTR-32 Assault Rifle",
+  "slug": "ptr-32-assault-rifle",
+  "type": null
+ },
+ "15080050002": {
+  "en": "Pure Gold Lighter",
+  "slug": "pure-gold-lighter",
+  "type": "Household Item"
+ },
+ "13130000195": {
+  "en": "Purifica Pistol Suppressor",
+  "slug": "purifica-pistol-suppressor",
+  "type": null
+ },
+ "15060080006": {
+  "en": "Purified Water",
+  "slug": "purified-water",
+  "type": "Household Item"
+ },
+ "13290000003": {
+  "en": "QBZ Cheek Pad",
+  "slug": "qbz-cheek-pad",
+  "type": null
+ },
+ "13020000505": {
+  "en": "QBZ-95 Tactical Barrel",
+  "slug": "qbz-95-tactical-barrel",
+  "type": null
+ },
+ "18010000008": {
+  "en": "QBZ95-1 Assault Rifle",
+  "slug": "qbz95-1-assault-rifle",
+  "type": null
+ },
+ "13020000373": {
+  "en": "QBZ95-1 Longbow Barrel Combo",
+  "slug": "qbz95-1-longbow-barrel-combo",
+  "type": null
+ },
+ "13020000372": {
+  "en": "QBZ95-1 Practical Short Barrel",
+  "slug": "qbz95-1-practical-short-barrel",
+  "type": null
+ },
+ "18070000002": {
+  "en": "QSZ-92G",
+  "slug": "qsz-92g",
+  "type": null
+ },
+ "15070050001": {
+  "en": "Quantum Storage",
+  "slug": "quantum-storage",
+  "type": "Intel"
+ },
+ "11070001002": {
+  "en": "Quick Recon Chest Rig",
+  "slug": "quick-recon-chest-rig",
+  "type": null
+ },
+ "13120000314": {
+  "en": "R93 15-Round Mag",
+  "slug": "r93-15-round-mag",
+  "type": null
+ },
+ "13410000001": {
+  "en": "R93 Barrel Heat Shield",
+  "slug": "r93-barrel-heat-shield",
+  "type": null
+ },
+ "13020000488": {
+  "en": "R93 Fission Long Barrel",
+  "slug": "r93-fission-long-barrel",
+  "type": null
+ },
+ "13020000487": {
+  "en": "R93 Lightweight Short Barrel",
+  "slug": "r93-lightweight-short-barrel",
+  "type": null
+ },
+ "18060000008": {
+  "en": "R93 Sniper Rifle",
+  "slug": "r93-sniper-rifle",
+  "type": null
+ },
+ "15050300017": {
+  "en": "Radar Station Conference Room",
+  "slug": "radar-station-conference-room",
+  "type": null
+ },
+ "15050300014": {
+  "en": "Radar Station Control Room",
+  "slug": "radar-station-control-room",
+  "type": null
+ },
+ "15050300015": {
+  "en": "Radar Station Data Center",
+  "slug": "radar-station-data-center",
+  "type": null
+ },
+ "15050300021": {
+  "en": "Radar Station Side Entrance Keycard",
+  "slug": "radar-station-side-entrance-keycard",
+  "type": null
+ },
+ "15050300013": {
+  "en": "Radar Station UAV Platform",
+  "slug": "radar-station-uav-platform",
+  "type": null
+ },
+ "15030040012": {
+  "en": "Radio",
+  "slug": "radio",
+  "type": "Electronic Product"
+ },
+ "11070004002": {
+  "en": "Raider Tactical Vest",
+  "slug": "raider-tactical-vest",
+  "type": null
+ },
+ "11080003005": {
+  "en": "Rainforest Hunter Backpack",
+  "slug": "rainforest-hunter-backpack",
+  "type": null
+ },
+ "15030040006": {
+  "en": "RAM",
+  "slug": "ram",
+  "type": "Electronic Product"
+ },
+ "13320000001": {
+  "en": "Ranger Handguard",
+  "slug": "ranger-handguard",
+  "type": null
+ },
+ "15080050110": {
+  "en": "Rechargeable Battery Pack",
+  "slug": "rechargeable-battery-pack",
+  "type": "Energy Fuel"
+ },
+ "13110000052": {
+  "en": "Recon 1.5/5 Adjustable Scope",
+  "slug": "recon-1-5-5-adjustable-scope",
+  "type": null
+ },
+ "13110000046": {
+  "en": "Reflex Sight",
+  "slug": "reflex-sight",
+  "type": null
+ },
+ "15020010031": {
+  "en": "Reinforced Carbon Fiberboard",
+  "slug": "reinforced-carbon-fiberboard",
+  "type": "Tool & Material"
+ },
+ "15080050013": {
+  "en": "Reis's Music Scorebook",
+  "slug": "reis-s-music-scorebook",
+  "type": "Intel"
+ },
+ "15020050008": {
+  "en": "Relay",
+  "slug": "relay",
+  "type": "Electronic Product"
+ },
+ "15050400016": {
+  "en": "Relink Implant Surgery Room",
+  "slug": "relink-implant-surgery-room",
+  "type": null
+ },
+ "13030000178": {
+  "en": "Resonant 2 Integral Stock",
+  "slug": "resonant-2-integral-stock",
+  "type": null
+ },
+ "13140000034": {
+  "en": "Resonant Ergonomic Grip",
+  "slug": "resonant-ergonomic-grip",
+  "type": null
+ },
+ "13140000039": {
+  "en": "Resonant MKII Foregrip",
+  "slug": "resonant-mkii-foregrip",
+  "type": null
+ },
+ "13130000181": {
+  "en": "Resonant Sniper Rifle Suppressor",
+  "slug": "resonant-sniper-rifle-suppressor",
+  "type": null
+ },
+ "13030000115": {
+  "en": "Restricted Zone Integral Stock",
+  "slug": "restricted-zone-integral-stock",
+  "type": null
+ },
+ "11010002001": {
+  "en": "Retro Motorcycle Helmet",
+  "slug": "retro-motorcycle-helmet",
+  "type": null
+ },
+ "13020000459": {
+  "en": "Revolver Practical Long Barrel",
+  "slug": "revolver-practical-long-barrel",
+  "type": null
+ },
+ "13020000458": {
+  "en": "Revolver Practical Short Barrel",
+  "slug": "revolver-practical-short-barrel",
+  "type": null
+ },
+ "13030000060": {
+  "en": "Revolver Sniper Rear Grip",
+  "slug": "revolver-sniper-rear-grip",
+  "type": null
+ },
+ "13140000029": {
+  "en": "RK-0 Foregrip",
+  "slug": "rk-0-foregrip",
+  "type": null
+ },
+ "13030000169": {
+  "en": "RK-3 Rear Grip",
+  "slug": "rk-3-rear-grip",
+  "type": null
+ },
+ "15080050066": {
+  "en": "Robot Cleaner",
+  "slug": "robot-cleaner",
+  "type": "Household Item"
+ },
+ "15020010033": {
+  "en": "Rocket Fuel",
+  "slug": "rocket-fuel",
+  "type": "Tool & Material"
+ },
+ "11080001005": {
+  "en": "Rucksack",
+  "slug": "rucksack",
+  "type": null
+ },
+ "13110000042": {
+  "en": "Russian Accuracy 2x Scope",
+  "slug": "russian-accuracy-2x-scope",
+  "type": null
+ },
+ "13130000177": {
+  "en": "Russian SMG Precision Suppressor",
+  "slug": "russian-smg-precision-suppressor",
+  "type": null
+ },
+ "15080050007": {
+  "en": "Rusty Pirate Copper Coin",
+  "slug": "rusty-pirate-copper-coin",
+  "type": "Craftwork"
+ },
+ "13120000289": {
+  "en": "S12K 10-Round Extended Mag",
+  "slug": "s12k-10-round-extended-mag",
+  "type": null
+ },
+ "13120000291": {
+  "en": "S12K 24-Round Extended Drum Mag",
+  "slug": "s12k-24-round-extended-drum-mag",
+  "type": null
+ },
+ "13020000451": {
+  "en": "S12K Breakthrough Long Barrel Combo",
+  "slug": "s12k-breakthrough-long-barrel-combo",
+  "type": null
+ },
+ "13040000135": {
+  "en": "S12K Bump Stock",
+  "slug": "s12k-bump-stock",
+  "type": null
+ },
+ "13020000449": {
+  "en": "S12K Defender Short Barrel Set",
+  "slug": "s12k-defender-short-barrel-set",
+  "type": null
+ },
+ "13020000450": {
+  "en": "S12K Practical Long Barrel Combo",
+  "slug": "s12k-practical-long-barrel-combo",
+  "type": null
+ },
+ "13020000448": {
+  "en": "S12K Practical Short Barrel Combo",
+  "slug": "s12k-practical-short-barrel-combo",
+  "type": null
+ },
+ "18030000002": {
+  "en": "S12K Shotgun",
+  "slug": "s12k-shotgun",
+  "type": null
+ },
+ "15080050094": {
+  "en": "Saeed's Crossbow",
+  "slug": "saeed-s-crossbow",
+  "type": "Craftwork"
+ },
+ "15080050014": {
+  "en": "Saeed's Pocket Watch",
+  "slug": "saeed-s-pocket-watch",
+  "type": "Craftwork"
+ },
+ "15060010001": {
+  "en": "Saline Solution",
+  "slug": "saline-solution",
+  "type": "Medical Item"
+ },
+ "15090010077": {
+  "en": "Sample Test Tube",
+  "slug": "sample-test-tube",
+  "type": "Medical Item"
+ },
+ "13130000168": {
+  "en": "Sandstorm Vertical Compensator",
+  "slug": "sandstorm-vertical-compensator",
+  "type": null
+ },
+ "13120000250": {
+  "en": "SCAR-H 30-Round Mag",
+  "slug": "scar-h-30-round-mag",
+  "type": null
+ },
+ "13120000174": {
+  "en": "SCAR-H 50-Round Drum Mag",
+  "slug": "scar-h-50-round-drum-mag",
+  "type": null
+ },
+ "18010000021": {
+  "en": "SCAR-H Battle Rifle",
+  "slug": "scar-h-battle-rifle",
+  "type": null
+ },
+ "13020000390": {
+  "en": "SCAR-H Beaver Long Barrel",
+  "slug": "scar-h-beaver-long-barrel",
+  "type": null
+ },
+ "13040000193": {
+  "en": "SCAR-H Bolt Cover",
+  "slug": "scar-h-bolt-cover",
+  "type": null
+ },
+ "13020000391": {
+  "en": "SCAR-H Practical Standard Barrel",
+  "slug": "scar-h-practical-standard-barrel",
+  "type": null
+ },
+ "13020000392": {
+  "en": "SCAR-H Type-0 Short Barrel",
+  "slug": "scar-h-type-0-short-barrel",
+  "type": null
+ },
+ "13030000170": {
+  "en": "Scorpio Rear Grip",
+  "slug": "scorpio-rear-grip",
+  "type": null
+ },
+ "15020010005": {
+  "en": "Screwdriver",
+  "slug": "screwdriver",
+  "type": "Tool & Material"
+ },
+ "15080050077": {
+  "en": "Seasoning Set",
+  "slug": "seasoning-set",
+  "type": "Household Item"
+ },
+ "13140000030": {
+  "en": "Secret Order Bevel Foregrip",
+  "slug": "secret-order-bevel-foregrip",
+  "type": null
+ },
+ "11010001002": {
+  "en": "Security Helmet",
+  "slug": "security-helmet",
+  "type": null
+ },
+ "11050001002": {
+  "en": "Security Vest",
+  "slug": "security-vest",
+  "type": null
+ },
+ "15020010014": {
+  "en": "Set Square",
+  "slug": "set-square",
+  "type": "Tool & Material"
+ },
+ "13120000315": {
+  "en": "SG552 30-Round Mag",
+  "slug": "sg552-30-round-mag",
+  "type": null
+ },
+ "13120000317": {
+  "en": "SG552 45-Round Extended Mag",
+  "slug": "sg552-45-round-extended-mag",
+  "type": null
+ },
+ "18010000017": {
+  "en": "SG552 Assault Rifle",
+  "slug": "sg552-assault-rifle",
+  "type": null
+ },
+ "13040000091": {
+  "en": "SG552 Bolt Cover",
+  "slug": "sg552-bolt-cover",
+  "type": null
+ },
+ "13020000320": {
+  "en": "SG552 Knight Heavy Barrel",
+  "slug": "sg552-knight-heavy-barrel",
+  "type": null
+ },
+ "13040000184": {
+  "en": "Shadow Buffer Tube Stock",
+  "slug": "shadow-buffer-tube-stock",
+  "type": null
+ },
+ "13040000007": {
+  "en": "Shadow Rail Stock",
+  "slug": "shadow-rail-stock",
+  "type": null
+ },
+ "15080050009": {
+  "en": "Shiny Pirate Gold Coin",
+  "slug": "shiny-pirate-gold-coin",
+  "type": "Craftwork"
+ },
+ "13130000187": {
+  "en": "Shotgun Cage Compensator",
+  "slug": "shotgun-cage-compensator",
+  "type": null
+ },
+ "13130000188": {
+  "en": "Shotgun Cannon Muzzle Brake",
+  "slug": "shotgun-cannon-muzzle-brake",
+  "type": null
+ },
+ "13130000190": {
+  "en": "Shotgun Echo Suppressor",
+  "slug": "shotgun-echo-suppressor",
+  "type": null
+ },
+ "13130000184": {
+  "en": "Shotgun Practical Choke",
+  "slug": "shotgun-practical-choke",
+  "type": null
+ },
+ "13130000186": {
+  "en": "Shotgun Precision Suppressor",
+  "slug": "shotgun-precision-suppressor",
+  "type": null
+ },
+ "13130000189": {
+  "en": "Shotgun Vortex Choke",
+  "slug": "shotgun-vortex-choke",
+  "type": null
+ },
+ "15080050102": {
+  "en": "Signal Stick",
+  "slug": "signal-stick",
+  "type": "Energy Fuel"
+ },
+ "13130000169": {
+  "en": "Silent Suppressor",
+  "slug": "silent-suppressor",
+  "type": null
+ },
+ "14030000001": {
+  "en": "Simple Surgical Kit",
+  "slug": "simple-surgical-kit",
+  "type": null
+ },
+ "13040000185": {
+  "en": "Skeleton Sniper Stock",
+  "slug": "skeleton-sniper-stock",
+  "type": null
+ },
+ "13050000254": {
+  "en": "SKS Advanced Handguard",
+  "slug": "sks-advanced-handguard",
+  "type": null
+ },
+ "13020000406": {
+  "en": "SKS Cutoff Standard Barrel",
+  "slug": "sks-cutoff-standard-barrel",
+  "type": null
+ },
+ "13020000407": {
+  "en": "SKS Instant Ultra-Long Barrel",
+  "slug": "sks-instant-ultra-long-barrel",
+  "type": null
+ },
+ "18050000006": {
+  "en": "SKS Marksman Rifle",
+  "slug": "sks-marksman-rifle",
+  "type": null
+ },
+ "11080001001": {
+  "en": "Sling Bag",
+  "slug": "sling-bag",
+  "type": null
+ },
+ "15080050034": {
+  "en": "SLR Camera",
+  "slug": "slr-camera",
+  "type": "Electronic Product"
+ },
+ "15050300033": {
+  "en": "Small Train Station Ticket Office",
+  "slug": "small-train-station-ticket-office",
+  "type": null
+ },
+ "15060010003": {
+  "en": "Small Vial",
+  "slug": "small-vial",
+  "type": "Medical Item"
+ },
+ "13130000172": {
+  "en": "SMG Echo Suppressor",
+  "slug": "smg-echo-suppressor",
+  "type": null
+ },
+ "13120000318": {
+  "en": "SMG-45 40-Round Extended Mag",
+  "slug": "smg-45-40-round-extended-mag",
+  "type": null
+ },
+ "13020000425": {
+  "en": "SMG-45 Bamboo Rat Short Barrel",
+  "slug": "smg-45-bamboo-rat-short-barrel",
+  "type": null
+ },
+ "13040000092": {
+  "en": "SMG-45 Bolt Cover",
+  "slug": "smg-45-bolt-cover",
+  "type": null
+ },
+ "13020000523": {
+  "en": "SMG-45 Fission Long Barrel",
+  "slug": "smg-45-fission-long-barrel",
+  "type": null
+ },
+ "13020000424": {
+  "en": "SMG-45 Longbow Ultra-Long Barrel",
+  "slug": "smg-45-longbow-ultra-long-barrel",
+  "type": null
+ },
+ "13020000423": {
+  "en": "SMG-45 Practical Heavy Barrel",
+  "slug": "smg-45-practical-heavy-barrel",
+  "type": null
+ },
+ "18020000006": {
+  "en": "SMG-45 Submachine Gun",
+  "slug": "smg-45-submachine-gun",
+  "type": null
+ },
+ "15080050003": {
+  "en": "Smoothbore Gun Exhibit",
+  "slug": "smoothbore-gun-exhibit",
+  "type": "Craftwork"
+ },
+ "15040010012": {
+  "en": "Socket",
+  "slug": "socket",
+  "type": "Tool & Material"
+ },
+ "15040010022": {
+  "en": "Socket Adapter",
+  "slug": "socket-adapter",
+  "type": "Tool & Material"
+ },
+ "15080010004": {
+  "en": "Solar Dish",
+  "slug": "solar-dish",
+  "type": "Craftwork"
+ },
+ "15030050016": {
+  "en": "Solar Panel",
+  "slug": "solar-panel",
+  "type": "Electronic Product"
+ },
+ "15080050101": {
+  "en": "Solid Fuel",
+  "slug": "solid-fuel",
+  "type": "Energy Fuel"
+ },
+ "15020010010": {
+  "en": "Sonic Distance Tape Measure",
+  "slug": "sonic-distance-tape-measure",
+  "type": "Tool & Material"
+ },
+ "15060080016": {
+  "en": "Soy Protein Powder Packet",
+  "slug": "soy-protein-powder-packet",
+  "type": "Household Item"
+ },
+ "15050300008": {
+  "en": "Spades Room",
+  "slug": "spades-room",
+  "type": null
+ },
+ "15020050005": {
+  "en": "Special Steel",
+  "slug": "special-steel",
+  "type": "Tool & Material"
+ },
+ "15020050001": {
+  "en": "Spinning Handsaw",
+  "slug": "spinning-handsaw",
+  "type": "Tool & Material"
+ },
+ "15080040001": {
+  "en": "Spinosaurus Claw Fossil",
+  "slug": "spinosaurus-claw-fossil",
+  "type": "Craftwork"
+ },
+ "13130000209": {
+  "en": "Spiral Fire Flash Hider",
+  "slug": "spiral-fire-flash-hider",
+  "type": null
+ },
+ "11080001002": {
+  "en": "Sports Backpack",
+  "slug": "sports-backpack",
+  "type": null
+ },
+ "15020010030": {
+  "en": "Spray Paint",
+  "slug": "spray-paint",
+  "type": "Tool & Material"
+ },
+ "15040010015": {
+  "en": "Spy Pen",
+  "slug": "spy-pen",
+  "type": "Electronic Product"
+ },
+ "13120000150": {
+  "en": "SR-25 20-Round Mag",
+  "slug": "sr-25-20-round-mag",
+  "type": null
+ },
+ "13120000331": {
+  "en": "SR-25 30-Round Extended Mag",
+  "slug": "sr-25-30-round-extended-mag",
+  "type": null
+ },
+ "13050000178": {
+  "en": "SR-25 Elite Handguard",
+  "slug": "sr-25-elite-handguard",
+  "type": null
+ },
+ "13020000398": {
+  "en": "SR-25 Instant Short Barrel",
+  "slug": "sr-25-instant-short-barrel",
+  "type": null
+ },
+ "18050000007": {
+  "en": "SR-25 Marksman Rifle",
+  "slug": "sr-25-marksman-rifle",
+  "type": null
+ },
+ "13020000396": {
+  "en": "SR-25 Nova Ultra-Long Barrel",
+  "slug": "sr-25-nova-ultra-long-barrel",
+  "type": null
+ },
+ "13020000397": {
+  "en": "SR-25 Zephyr Long Barrel",
+  "slug": "sr-25-zephyr-long-barrel",
+  "type": null
+ },
+ "13040000195": {
+  "en": "SR-3M Bolt Cover",
+  "slug": "sr-3m-bolt-cover",
+  "type": null
+ },
+ "13020000522": {
+  "en": "SR-3M Cast Steel Tactical Barrel",
+  "slug": "sr-3m-cast-steel-tactical-barrel",
+  "type": null
+ },
+ "18020000008": {
+  "en": "SR-3M Compact Assault Rifle",
+  "slug": "sr-3m-compact-assault-rifle",
+  "type": null
+ },
+ "13130000211": {
+  "en": "SR-3M Stealth Suppressor",
+  "slug": "sr-3m-stealth-suppressor",
+  "type": null
+ },
+ "15030040005": {
+  "en": "SSD",
+  "slug": "ssd",
+  "type": "Electronic Product"
+ },
+ "13330000001": {
+  "en": "Stable Grip Base",
+  "slug": "stable-grip-base",
+  "type": null
+ },
+ "14070000006": {
+  "en": "Stamina Activator",
+  "slug": "stamina-activator",
+  "type": null
+ },
+ "14070000007": {
+  "en": "Stamina Booster",
+  "slug": "stamina-booster",
+  "type": null
+ },
+ "15090910022": {
+  "en": "Stamped Through Bill of Lading",
+  "slug": "stamped-through-bill-of-lading",
+  "type": null
+ },
+ "14060000005": {
+  "en": "Standard Helmet Repair Kit",
+  "slug": "standard-helmet-repair-kit",
+  "type": null
+ },
+ "11050003001": {
+  "en": "Standard Issue Vest",
+  "slug": "standard-issue-vest",
+  "type": null
+ },
+ "14060000006": {
+  "en": "Standard Vest Repair Kit",
+  "slug": "standard-vest-repair-kit",
+  "type": null
+ },
+ "11010001001": {
+  "en": "Steel Helmet",
+  "slug": "steel-helmet",
+  "type": null
+ },
+ "13130000158": {
+  "en": "Steel Muzzle Brake",
+  "slug": "steel-muzzle-brake",
+  "type": null
+ },
+ "15080050057": {
+  "en": "Sterile Dressing Pack",
+  "slug": "sterile-dressing-pack",
+  "type": "Medical Item"
+ },
+ "15060010006": {
+  "en": "Stethoscope",
+  "slug": "stethoscope",
+  "type": "Medical Item"
+ },
+ "15080050084": {
+  "en": "Stone Hammer",
+  "slug": "stone-hammer",
+  "type": "Tool & Material"
+ },
+ "15050100009": {
+  "en": "Substation Dormitory",
+  "slug": "substation-dormitory",
+  "type": null
+ },
+ "15050100008": {
+  "en": "Substation Tech Room",
+  "slug": "substation-tech-room",
+  "type": null
+ },
+ "15080050076": {
+  "en": "Sugar Bun",
+  "slug": "sugar-bun",
+  "type": "Household Item"
+ },
+ "15060080004": {
+  "en": "Sugar Free Energy Bar",
+  "slug": "sugar-free-energy-bar",
+  "type": "Household Item"
+ },
+ "15080050080": {
+  "en": "Super Glue",
+  "slug": "super-glue",
+  "type": "Household Item"
+ },
+ "15060010002": {
+  "en": "Surgical Forceps",
+  "slug": "surgical-forceps",
+  "type": "Medical Item"
+ },
+ "15060010009": {
+  "en": "Surgical Gloves",
+  "slug": "surgical-gloves",
+  "type": "Medical Item"
+ },
+ "15060010008": {
+  "en": "Surgical Scissors",
+  "slug": "surgical-scissors",
+  "type": "Medical Item"
+ },
+ "13020000291": {
+  "en": "SV-98 Agile Short Barrel",
+  "slug": "sv-98-agile-short-barrel",
+  "type": null
+ },
+ "13170000003": {
+  "en": "SV-98 Bipod",
+  "slug": "sv-98-bipod",
+  "type": null
+ },
+ "13020000231": {
+  "en": "SV-98 Dragonfly Light Barrel",
+  "slug": "sv-98-dragonfly-light-barrel",
+  "type": null
+ },
+ "18060000007": {
+  "en": "SV-98 Sniper Rifle",
+  "slug": "sv-98-sniper-rifle",
+  "type": null
+ },
+ "13020000230": {
+  "en": "SV-98 Sublime Ultra-Long Barrel",
+  "slug": "sv-98-sublime-ultra-long-barrel",
+  "type": null
+ },
+ "13120000300": {
+  "en": "SVD 20-Round Mag",
+  "slug": "svd-20-round-mag",
+  "type": null
+ },
+ "13020000403": {
+  "en": "SVD Black Thorn Ultra-Long Barrel",
+  "slug": "svd-black-thorn-ultra-long-barrel",
+  "type": null
+ },
+ "13030000184": {
+  "en": "SVD Grip Adapter",
+  "slug": "svd-grip-adapter",
+  "type": null
+ },
+ "13050000249": {
+  "en": "SVD Polymer Handguard",
+  "slug": "svd-polymer-handguard",
+  "type": null
+ },
+ "13030000124": {
+  "en": "SVD Polymer Integral Stock",
+  "slug": "svd-polymer-integral-stock",
+  "type": null
+ },
+ "13020000402": {
+  "en": "SVD Practical Long Barrel",
+  "slug": "svd-practical-long-barrel",
+  "type": null
+ },
+ "13050000250": {
+  "en": "SVD Rail Handguard",
+  "slug": "svd-rail-handguard",
+  "type": null
+ },
+ "18050000004": {
+  "en": "SVD Sniper Rifle",
+  "slug": "svd-sniper-rifle",
+  "type": null
+ },
+ "13140000027": {
+  "en": "Tactical Angled Foregrip",
+  "slug": "tactical-angled-foregrip",
+  "type": null
+ },
+ "11080002002": {
+  "en": "Tactical QR Backpack",
+  "slug": "tactical-qr-backpack",
+  "type": null
+ },
+ "14030000002": {
+  "en": "Tactical Quick-Use Surgical Kit",
+  "slug": "tactical-quick-use-surgical-kit",
+  "type": null
+ },
+ "13140000032": {
+  "en": "Tactical Vertical Foregrip",
+  "slug": "tactical-vertical-foregrip",
+  "type": null
+ },
+ "15050200005": {
+  "en": "Test Range Core",
+  "slug": "test-range-core",
+  "type": null
+ },
+ "15050200003": {
+  "en": "Test Range Data Center",
+  "slug": "test-range-data-center",
+  "type": null
+ },
+ "15050200011": {
+  "en": "Test Range Glass Room",
+  "slug": "test-range-glass-room",
+  "type": null
+ },
+ "11050002003": {
+  "en": "TG Tactical Vest",
+  "slug": "tg-tactical-vest",
+  "type": null
+ },
+ "11050003003": {
+  "en": "TG-H Vest",
+  "slug": "tg-h-vest",
+  "type": null
+ },
+ "15050100006": {
+  "en": "Ticket Office",
+  "slug": "ticket-office",
+  "type": null
+ },
+ "13130000166": {
+  "en": "Titan Compensator",
+  "slug": "titan-compensator",
+  "type": null
+ },
+ "13130000183": {
+  "en": "Titan Suppressor",
+  "slug": "titan-suppressor",
+  "type": null
+ },
+ "11050006004": {
+  "en": "Titan Vest",
+  "slug": "titan-vest",
+  "type": null
+ },
+ "15020050006": {
+  "en": "Titanium Alloy",
+  "slug": "titanium-alloy",
+  "type": "Tool & Material"
+ },
+ "13130000160": {
+  "en": "Titanium Contest Muzzle Brake",
+  "slug": "titanium-contest-muzzle-brake",
+  "type": null
+ },
+ "15020040001": {
+  "en": "Tool Kit",
+  "slug": "tool-kit",
+  "type": "Tool & Material"
+ },
+ "15010010004": {
+  "en": "Toothpaste",
+  "slug": "toothpaste",
+  "type": "Medical Item"
+ },
+ "15080050044": {
+  "en": "Top Secret Server",
+  "slug": "top-secret-server",
+  "type": "Intel"
+ },
+ "15050300026": {
+  "en": "Town Diner",
+  "slug": "town-diner",
+  "type": null
+ },
+ "15090910019": {
+  "en": "Transaction Sheet",
+  "slug": "transaction-sheet",
+  "type": "Intel"
+ },
+ "11080001003": {
+  "en": "Travel Backpack",
+  "slug": "travel-backpack",
+  "type": null
+ },
+ "11050006003": {
+  "en": "Trek MAS2.0 Vest",
+  "slug": "trek-mas2-0-vest",
+  "type": null
+ },
+ "15030040011": {
+  "en": "UHF Card Reader",
+  "slug": "uhf-card-reader",
+  "type": "Electronic Product"
+ },
+ "13160000015": {
+  "en": "Underbarrel Pistol Light",
+  "slug": "underbarrel-pistol-light",
+  "type": null
+ },
+ "15050400001": {
+  "en": "Underground Vault Storage",
+  "slug": "underground-vault-storage",
+  "type": null
+ },
+ "13290000001": {
+  "en": "Universal Cheek Pad",
+  "slug": "universal-cheek-pad",
+  "type": null
+ },
+ "11070002004": {
+  "en": "Universal Tactical Chest Rig",
+  "slug": "universal-tactical-chest-rig",
+  "type": null
+ },
+ "11050002004": {
+  "en": "Universal Tactical Vest",
+  "slug": "universal-tactical-vest",
+  "type": null
+ },
+ "13040000110": {
+  "en": "UR Spec Ops Tactical Stock",
+  "slug": "ur-spec-ops-tactical-stock",
+  "type": null
+ },
+ "13120000279": {
+  "en": "UZI 35-Round Mag",
+  "slug": "uzi-35-round-mag",
+  "type": null
+ },
+ "13120000280": {
+  "en": "UZI 45-Round Mag",
+  "slug": "uzi-45-round-mag",
+  "type": null
+ },
+ "13020000433": {
+  "en": "UZI Assault Standard Barrel",
+  "slug": "uzi-assault-standard-barrel",
+  "type": null
+ },
+ "13040000197": {
+  "en": "UZI Bolt Cover",
+  "slug": "uzi-bolt-cover",
+  "type": null
+ },
+ "13020000432": {
+  "en": "UZI Competition Performance Long Barrel",
+  "slug": "uzi-competition-performance-long-barrel",
+  "type": null
+ },
+ "13050000280": {
+  "en": "UZI Performance Handguard",
+  "slug": "uzi-performance-handguard",
+  "type": null
+ },
+ "13020000434": {
+  "en": "UZI Quartermaster Long Barrel",
+  "slug": "uzi-quartermaster-long-barrel",
+  "type": null
+ },
+ "13050000281": {
+  "en": "UZI Rail Handguard",
+  "slug": "uzi-rail-handguard",
+  "type": null
+ },
+ "13040000130": {
+  "en": "UZI Stock",
+  "slug": "uzi-stock",
+  "type": null
+ },
+ "18020000004": {
+  "en": "UZI Submachine Gun",
+  "slug": "uzi-submachine-gun",
+  "type": null
+ },
+ "13120000271": {
+  "en": "Vector 30-Round Extended Mag",
+  "slug": "vector-30-round-extended-mag",
+  "type": null
+ },
+ "13120000272": {
+  "en": "Vector 40-Round Extended Mag",
+  "slug": "vector-40-round-extended-mag",
+  "type": null
+ },
+ "13120000273": {
+  "en": "Vector 70-Round Extended C-Mag",
+  "slug": "vector-70-round-extended-c-mag",
+  "type": null
+ },
+ "13020000420": {
+  "en": "Vector Bastion Heavy Barrel Combo",
+  "slug": "vector-bastion-heavy-barrel-combo",
+  "type": null
+ },
+ "13040000173": {
+  "en": "Vector Bolt Cover",
+  "slug": "vector-bolt-cover",
+  "type": null
+ },
+ "13020000421": {
+  "en": "Vector Longsword Ultra-Long Barrel Combo",
+  "slug": "vector-longsword-ultra-long-barrel-combo",
+  "type": null
+ },
+ "13020000419": {
+  "en": "Vector Rail Barrel Combo",
+  "slug": "vector-rail-barrel-combo",
+  "type": null
+ },
+ "13040000123": {
+  "en": "Vector Resonant Integral Stock",
+  "slug": "vector-resonant-integral-stock",
+  "type": null
+ },
+ "18020000003": {
+  "en": "Vector Submachine Gun",
+  "slug": "vector-submachine-gun",
+  "type": null
+ },
+ "14020000002": {
+  "en": "Vehicle First Aid Kit",
+  "slug": "vehicle-first-aid-kit",
+  "type": null
+ },
+ "15060040004": {
+  "en": "Ventilator",
+  "slug": "ventilator",
+  "type": "Medical Item"
+ },
+ "13140000025": {
+  "en": "VFG Knight Foregrip",
+  "slug": "vfg-knight-foregrip",
+  "type": null
+ },
+ "15030010012": {
+  "en": "Video Camera",
+  "slug": "video-camera",
+  "type": "Electronic Product"
+ },
+ "13110000073": {
+  "en": "Viewpoint 3x Scope",
+  "slug": "viewpoint-3x-scope",
+  "type": null
+ },
+ "15080050073": {
+  "en": "Vitamin Effervescent Tablets",
+  "slug": "vitamin-effervescent-tablets",
+  "type": "Household Item"
+ },
+ "13120000307": {
+  "en": "Vityaz 45-Round Extended Mag",
+  "slug": "vityaz-45-round-extended-mag",
+  "type": null
+ },
+ "13020000507": {
+  "en": "Vityaz Beaver Barrel",
+  "slug": "vityaz-beaver-barrel",
+  "type": null
+ },
+ "18020000009": {
+  "en": "Vityaz Submachine Gun",
+  "slug": "vityaz-submachine-gun",
+  "type": null
+ },
+ "13020000506": {
+  "en": "Vityaz Tactical Barrel",
+  "slug": "vityaz-tactical-barrel",
+  "type": null
+ },
+ "15020010020": {
+  "en": "Voltage Tester",
+  "slug": "voltage-tester",
+  "type": "Tool & Material"
+ },
+ "13130000180": {
+  "en": "Vortex Flash Hider",
+  "slug": "vortex-flash-hider",
+  "type": null
+ },
+ "13120000253": {
+  "en": "VSS 30-Round Mag",
+  "slug": "vss-30-round-mag",
+  "type": null
+ },
+ "13120000254": {
+  "en": "VSS 45-Round Mag",
+  "slug": "vss-45-round-mag",
+  "type": null
+ },
+ "13030000125": {
+  "en": "VSS Elite Integral Stock",
+  "slug": "vss-elite-integral-stock",
+  "type": null
+ },
+ "18050000003": {
+  "en": "VSS Marksman Rifle",
+  "slug": "vss-marksman-rifle",
+  "type": null
+ },
+ "13020000410": {
+  "en": "VSS Tsunami Long Barrel Combo",
+  "slug": "vss-tsunami-long-barrel-combo",
+  "type": null
+ },
+ "11050004001": {
+  "en": "Warrior Vest",
+  "slug": "warrior-vest",
+  "type": null
+ },
+ "15020010002": {
+  "en": "Waterproof Tape",
+  "slug": "waterproof-tape",
+  "type": "Tool & Material"
+ },
+ "15080050008": {
+  "en": "Weird Pirate Silver Coin",
+  "slug": "weird-pirate-silver-coin",
+  "type": "Craftwork"
+ },
+ "15050200007": {
+  "en": "West Gate",
+  "slug": "west-gate",
+  "type": null
+ },
+ "15050400008": {
+  "en": "West Town Residential Bedroom",
+  "slug": "west-town-residential-bedroom",
+  "type": null
+ },
+ "15050100013": {
+  "en": "West Wing Control Room",
+  "slug": "west-wing-control-room",
+  "type": null
+ },
+ "15050100011": {
+  "en": "West Wing Infirmary",
+  "slug": "west-wing-infirmary",
+  "type": null
+ },
+ "15050100014": {
+  "en": "West Wing Monitoring Room",
+  "slug": "west-wing-monitoring-room",
+  "type": null
+ },
+ "13130000164": {
+  "en": "Whisper Tactical Suppressor",
+  "slug": "whisper-tactical-suppressor",
+  "type": null
+ },
+ "15080050037": {
+  "en": "Wide-Angle Lens",
+  "slug": "wide-angle-lens",
+  "type": "Electronic Product"
+ },
+ "15020010012": {
+  "en": "Wire",
+  "slug": "wire",
+  "type": "Tool & Material"
+ },
+ "15020010008": {
+  "en": "Wood Plank",
+  "slug": "wood-plank",
+  "type": "Tool & Material"
+ },
+ "15080050075": {
+  "en": "Wooden Carved Pipe",
+  "slug": "wooden-carved-pipe",
+  "type": "Household Item"
+ },
+ "13140000035": {
+  "en": "X25U Angled Combat Grip",
+  "slug": "x25u-angled-combat-grip",
+  "type": null
+ },
+ "13110000053": {
+  "en": "XCOG Assault 3.5x Scope",
+  "slug": "xcog-assault-3-5x-scope",
+  "type": null
+ },
+ "13030000127": {
+  "en": "XK Anti-Slip Rear Grip",
+  "slug": "xk-anti-slip-rear-grip",
+  "type": null
+ },
+ "13030000129": {
+  "en": "XK Competition Rear Grip",
+  "slug": "xk-competition-rear-grip",
+  "type": null
+ },
+ "13030000128": {
+  "en": "XK Rubber Coated Rear Grip",
+  "slug": "xk-rubber-coated-rear-grip",
+  "type": null
+ },
+ "13110000044": {
+  "en": "XRO Quick Response Sight",
+  "slug": "xro-quick-response-sight",
+  "type": null
+ },
+ "15060080002": {
+  "en": "Yogurt",
+  "slug": "yogurt",
+  "type": "Household Item"
+ },
+ "13140000028": {
+  "en": "ZFSG Tactical Grip",
+  "slug": "zfsg-tactical-grip",
+  "type": null
+ }
+}

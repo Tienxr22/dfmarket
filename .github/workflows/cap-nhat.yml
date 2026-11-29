@@ -1,0 +1,99 @@
+# Mỗi giờ: lấy giá mới từ dfloadout.gg, dựng lại trang chỉ xem (GitHub Pages). Không cần bật máy ở nhà.
+# Dữ liệu (market.db) cất trong bản phát hành "du-lieu" của kho, đã mã hoá bằng mật khẩu DFMARKET_PASSWORD.
+# Máy nhà đẩy dữ liệu lên bằng deploy\github-day-du-lieu.bat (nhánh tu-may-nha): lần chạy kế tiếp sẽ dùng bản đó.
+name: Cap nhat gia
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # phút 23 mỗi giờ (đầu giờ GitHub hay quá tải, chạy trễ)
+  workflow_dispatch:       # bấm "Run workflow" để chạy ngay
+
+permissions:
+  contents: write   # cất dữ liệu vào bản phát hành
+  pages: write
+  id-token: write
+  actions: write    # giữ lịch chạy không bị GitHub tắt sau 60 ngày
+
+concurrency:
+  group: du-lieu
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Ho_Chi_Minh   # giá ghi theo giờ Việt Nam như trên máy nhà
+  DFMARKET_PASSWORD: ${{ secrets.DFMARKET_PASSWORD }}
+  GH_TOKEN: ${{ github.token }}
+  TAG: du-lieu
+
+jobs:
+  cap-nhat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Lay du lieu da cat
+        run: |
+          set -euo pipefail
+          if [ -z "$DFMARKET_PASSWORD" ]; then
+            echo "::error::Chưa đặt mật khẩu: Settings → Secrets and variables → Actions → DFMARKET_PASSWORD"; exit 1
+          fi
+          ingested=""; have_release=""
+          if gh release view "$TAG" --json body -q .body > notes.txt 2>/dev/null; then
+            have_release=1
+            ingested=$(grep -oE 'tu-may-nha: [0-9a-f]{40}' notes.txt | awk '{print $2}' || true)
+          fi
+          pc=$(git ls-remote origin refs/heads/tu-may-nha | cut -f1)
+          if [ -n "$pc" ] && [ "$pc" != "$ingested" ]; then
+            git fetch -q --depth=1 origin tu-may-nha
+            git show FETCH_HEAD:market.db.enc > market.db.enc
+            echo "Dùng dữ liệu máy nhà vừa đẩy lên ($pc)"
+          elif [ -n "$have_release" ]; then
+            name=$(gh release view "$TAG" --json assets -q '[.assets[] | select(.name | test("^market-.*\\.db\\.enc$"))] | sort_by(.createdAt) | last | .name')
+            gh release download "$TAG" -p "$name" -O market.db.enc
+            echo "Dùng dữ liệu đã cất: $name"
+          else
+            echo "::error::Chưa có dữ liệu. Chạy deploy\\github-day-du-lieu.bat trên máy nhà trước."; exit 1
+          fi
+          echo "PC_SHA=${pc:-$ingested}" >> "$GITHUB_ENV"
+          node deploy/web-tinh.mjs giai market.db.enc market.db
+
+      - name: Lay gia moi tu dfloadout.gg
+        run: |
+          timeout 30m python3 dfloadout.py --db market.db cap-nhat \
+            || echo "::warning::Lấy giá lỗi (xem nhật ký) — vẫn dựng trang từ số liệu đang có"
+
+      - name: Cat du lieu
+        run: |
+          set -euo pipefail
+          name="market-$(date -u +%Y%m%d-%H%M%S).db.enc"
+          node deploy/web-tinh.mjs khoa market.db "$name"
+          notes="tu-may-nha: ${PC_SHA}
+          cập nhật: $(date '+%Y-%m-%d %H:%M') (giờ Việt Nam)
+          File dữ liệu của trang Delta Force Market, đã mã hoá. Đừng xoá bản phát hành này."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$name"
+            gh release edit "$TAG" --notes "$notes"
+          else
+            gh release create "$TAG" "$name" --title "Dữ liệu (đã mã hoá)" --notes "$notes" --latest=false
+          fi
+          # giữ 3 bản gần nhất phòng khi bản mới bị hỏng
+          gh release view "$TAG" --json assets -q '[.assets[] | select(.name | test("^market-.*\\.db\\.enc$"))] | sort_by(.createdAt) | reverse | .[3:] | .[].name' \
+            | while read -r old; do gh release delete-asset "$TAG" "$old" -y; done
+
+      - name: Dung trang chi xem
+        run: |
+          python3 static_export.py --db market.db --out _data
+          node deploy/web-tinh.mjs trang _data _site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Giu lich chay
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/cap-nhat.yml/enable" || true

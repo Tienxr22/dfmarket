@@ -1,0 +1,7659 @@
+{
+ "source": "https://www.yunmaku.com/crafting",
+ "fetched_at": "2026-11-29 17:57:33",
+ "saved_at": "2026-11-29T16:58:16",
+ "recipes": [
+  {
+   "key": 748,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37260500001",
+    "cn": "4.6x30mm AP SX",
+    "category": "ammo"
+   },
+   "qty": 150,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    }
+   ]
+  },
+  {
+   "key": 744,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37280500001",
+    "cn": "金.300BLK",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 3,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 755,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37110500001",
+    "cn": "7.62x39mm AP",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 2,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 905,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11050005001",
+    "cn": "精英防弹背心（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 2,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    }
+   ]
+  },
+  {
+   "key": 749,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37120500001",
+    "cn": "5.45x39mm BS",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 2,
+     "cn_price": 4198
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    }
+   ]
+  },
+  {
+   "key": 908,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11050005004",
+    "cn": "重型突击背心（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020040002",
+     "cn": "芳纶纤维",
+     "qty": 3,
+     "cn_price": 24595
+    },
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 3,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    }
+   ]
+  },
+  {
+   "key": 752,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37130500001",
+    "cn": "5.8x42mm DVC12",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 2,
+     "cn_price": 21598
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 907,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11050005003",
+    "cn": "FS复合防弹衣（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 3,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    }
+   ]
+  },
+  {
+   "key": 728,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37120400001",
+    "cn": "5.45x39mm BT",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    }
+   ]
+  },
+  {
+   "key": 756,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37170500001",
+    "cn": "7.62x51mm M62",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 3,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 3,
+     "cn_price": 100057
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 910,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11010005002",
+    "cn": "H09 防暴头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 2,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020040002",
+     "cn": "芳纶纤维",
+     "qty": 1,
+     "cn_price": 24595
+    }
+   ]
+  },
+  {
+   "key": 1685,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37280500003",
+    "cn": ".300 BLK TTV",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 1,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050210",
+     "cn": "航天冷却剂",
+     "qty": 1,
+     "cn_price": 406420
+    }
+   ]
+  },
+  {
+   "key": 746,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37190500001",
+    "cn": ".45 ACP Super​",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 2,
+     "cn_price": 38760
+    },
+    {
+     "id": "15030010008",
+     "cn": "音频播放器",
+     "qty": 1,
+     "cn_price": 11123
+    }
+   ]
+  },
+  {
+   "key": 760,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37140500001",
+    "cn": "9x39mm BP",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 906,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11050005002",
+    "cn": "Hvk-2防弹衣（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 2,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    },
+    {
+     "id": "15020040002",
+     "cn": "芳纶纤维",
+     "qty": 1,
+     "cn_price": 24595
+    }
+   ]
+  },
+  {
+   "key": 751,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37210500001",
+    "cn": "5.7x28mm SS190",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 2,
+     "cn_price": 38760
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    }
+   ]
+  },
+  {
+   "key": 721,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37190400001",
+    "cn": ".45 ACP AP",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37190200001",
+     "cn": ".45 ACP JHP",
+     "qty": 20,
+     "cn_price": 114
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 740,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37210400002",
+    "cn": "5.7 x 28mm HT+",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    },
+    {
+     "id": "15070010002",
+     "cn": "存储卡",
+     "qty": 1,
+     "cn_price": 8361
+    }
+   ]
+  },
+  {
+   "key": 731,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37130400001",
+    "cn": "5.8x42mm DBP10",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37130200001",
+     "cn": "5.8x42mm DBP87",
+     "qty": 150,
+     "cn_price": 99
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    }
+   ]
+  },
+  {
+   "key": 724,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37250400003",
+    "cn": "12 Gauge 龙息弹",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 2,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 1661,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37100400003",
+    "cn": "5.56x45mm CINDER",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020040003",
+     "cn": "压力计",
+     "qty": 1,
+     "cn_price": 4304
+    }
+   ]
+  },
+  {
+   "key": 737,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37140400001",
+    "cn": "9x39mm SP6",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 719,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37280400001",
+    "cn": "紫.300BLK",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 1,
+     "cn_price": 32705
+    }
+   ]
+  },
+  {
+   "key": 750,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37100500001",
+    "cn": "5.56x45mm M995",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 2,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 730,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37210400001",
+    "cn": "5.7x28mm SS193",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37210200001",
+     "cn": "5.7x28mm SS197SR",
+     "qty": 60,
+     "cn_price": 97
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 912,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11010005003",
+    "cn": "DICH-1战术头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 2,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    }
+   ]
+  },
+  {
+   "key": 761,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37270500001",
+    "cn": "碳纤维穿甲箭矢",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 3,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 3,
+     "cn_price": 21598
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 2,
+     "cn_price": 32705
+    },
+    {
+     "id": "15020050001",
+     "cn": "自旋型手锯",
+     "qty": 1,
+     "cn_price": 52778
+    }
+   ]
+  },
+  {
+   "key": 1662,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37120400004",
+    "cn": "5.45x39mm SPALL",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020040003",
+     "cn": "压力计",
+     "qty": 2,
+     "cn_price": 4304
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 766,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37170500002",
+    "cn": "7.62 x 51mm LS",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 2,
+     "cn_price": 38760
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 1,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050210",
+     "cn": "航天冷却剂",
+     "qty": 1,
+     "cn_price": 406420
+    }
+   ]
+  },
+  {
+   "key": 1663,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37280400003",
+    "cn": ".300 BLK TIV",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 2,
+     "cn_price": 38760
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020040003",
+     "cn": "压力计",
+     "qty": 1,
+     "cn_price": 4304
+    }
+   ]
+  },
+  {
+   "key": 735,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37180400001",
+    "cn": "7.62x54R LPS",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 732,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37150400001",
+    "cn": "6.8x51mm FMJ",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 3,
+     "cn_price": 14912
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 2,
+     "cn_price": 4198
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    }
+   ]
+  },
+  {
+   "key": 736,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37200400001",
+    "cn": "9x19mm PBP",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37200200001",
+     "cn": "9x19mm Pst",
+     "qty": 30,
+     "cn_price": 85
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 3,
+     "cn_price": 4071
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 896,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 840,
+    "3": 840
+   },
+   "output": {
+    "id": "11010005010",
+    "cn": "GN 久战重型夜视头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    }
+   ]
+  },
+  {
+   "key": 727,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37260400001",
+    "cn": "4.6x30mm FMJ SX",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 726,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37160400002",
+    "cn": "12.7x55mm PD12双头弹",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 3,
+     "cn_price": 38760
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 3,
+     "cn_price": 21598
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    }
+   ]
+  },
+  {
+   "key": 911,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11010005004",
+    "cn": "GN 重型头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040003",
+     "cn": "压力计",
+     "qty": 2,
+     "cn_price": 4304
+    },
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 2,
+     "cn_price": 27760
+    },
+    {
+     "id": "15020040002",
+     "cn": "芳纶纤维",
+     "qty": 1,
+     "cn_price": 24595
+    }
+   ]
+  },
+  {
+   "key": 753,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37150500001",
+    "cn": "6.8x51mm Hybrid",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 3,
+     "cn_price": 38760
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 3,
+     "cn_price": 21598
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 2,
+     "cn_price": 100057
+    }
+   ]
+  },
+  {
+   "key": 904,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11080005004",
+    "cn": "GT5野战背包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 2,
+     "cn_price": 2861
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020050003",
+     "cn": "聚乙烯纤维",
+     "qty": 1,
+     "cn_price": 16077
+    }
+   ]
+  },
+  {
+   "key": 891,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1200,
+    "2": 960,
+    "3": 960
+   },
+   "output": {
+    "id": "11050004004",
+    "cn": "MK-2战术背心（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    },
+    {
+     "id": "15080050077",
+     "cn": "调料套组",
+     "qty": 1,
+     "cn_price": 6779
+    }
+   ]
+  },
+  {
+   "key": 733,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37110400001",
+    "cn": "7.62x39mm BP",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37110200001",
+     "cn": "7.62x39mm T45M",
+     "qty": 30,
+     "cn_price": 111
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 892,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 840,
+    "3": 840
+   },
+   "output": {
+    "id": "11010004003",
+    "cn": "DICH 训练头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 1,
+     "cn_price": 2861
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    }
+   ]
+  },
+  {
+   "key": 913,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11010005009",
+    "cn": "GN 重型夜视头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 2,
+     "cn_price": 33223
+    },
+    {
+     "id": "15020040002",
+     "cn": "芳纶纤维",
+     "qty": 1,
+     "cn_price": 24595
+    },
+    {
+     "id": "15030040001",
+     "cn": "镜头",
+     "qty": 1,
+     "cn_price": 415846
+    }
+   ]
+  },
+  {
+   "key": 729,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37100400001",
+    "cn": "5.56x45mm M855A1",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 2,
+     "cn_price": 25104
+    },
+    {
+     "id": "15030010011",
+     "cn": "电源",
+     "qty": 1,
+     "cn_price": 5741
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 890,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1200,
+    "2": 960,
+    "3": 960
+   },
+   "output": {
+    "id": "11050004003",
+    "cn": "DT-AVS防弹衣（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    },
+    {
+     "id": "15080050077",
+     "cn": "调料套组",
+     "qty": 1,
+     "cn_price": 6779
+    }
+   ]
+  },
+  {
+   "key": 758,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37180500001",
+    "cn": "7.62x54R BT",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 4,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 3,
+     "cn_price": 100057
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 3,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 889,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1200,
+    "2": 960,
+    "3": 960
+   },
+   "output": {
+    "id": "11050004002",
+    "cn": "突击手防弹背心（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    },
+    {
+     "id": "15080050077",
+     "cn": "调料套组",
+     "qty": 1,
+     "cn_price": 6779
+    }
+   ]
+  },
+  {
+   "key": 739,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37290400001",
+    "cn": "45-70 Govt FMJ",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 3,
+     "cn_price": 21598
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 1,
+     "cn_price": 32705
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 894,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 840,
+    "3": 840
+   },
+   "output": {
+    "id": "11010004004",
+    "cn": "GT1 战术头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 1,
+     "cn_price": 2861
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    }
+   ]
+  },
+  {
+   "key": 713,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 1350,
+    "2": 900,
+    "3": 900
+   },
+   "output": {
+    "id": "37200000001",
+    "cn": "9x19mm RIP",
+    "category": "ammo"
+   },
+   "qty": 150,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 888,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1200,
+    "2": 960,
+    "3": 960
+   },
+   "output": {
+    "id": "11050004007",
+    "cn": "HMP特勤防弹衣（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    }
+   ]
+  },
+  {
+   "key": 718,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37210300002",
+    "cn": "5.7x28mm HT",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020040003",
+     "cn": "压力计",
+     "qty": 1,
+     "cn_price": 4304
+    }
+   ]
+  },
+  {
+   "key": 895,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 840,
+    "3": 840
+   },
+   "output": {
+    "id": "11010004002",
+    "cn": "MHS 战术头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    }
+   ]
+  },
+  {
+   "key": 900,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 720,
+    "2": 480,
+    "3": 480
+   },
+   "output": {
+    "id": "11070004004",
+    "cn": "GIR野战胸挂",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 2,
+     "cn_price": 2861
+    },
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 903,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11080005003",
+    "cn": "D3战术登山包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 2,
+     "cn_price": 2861
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050003",
+     "cn": "聚乙烯纤维",
+     "qty": 1,
+     "cn_price": 16077
+    }
+   ]
+  },
+  {
+   "key": 1721,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 1800,
+    "2": 1440,
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000052",
+    "cn": "AN94突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 698,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 1350,
+    "2": 900,
+    "3": 900
+   },
+   "output": {
+    "id": "37190000001",
+    "cn": ".45 ACP RIP",
+    "category": "ammo"
+   },
+   "qty": 150,
+   "materials": [
+    {
+     "id": "37190200001",
+     "cn": ".45 ACP JHP",
+     "qty": 10,
+     "cn_price": 114
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 899,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 720,
+    "2": 480,
+    "3": 480
+   },
+   "output": {
+    "id": "11070004003",
+    "cn": "DRC先进侦察胸挂",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 701,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37250300001",
+    "cn": "12 Gauge 箭形弹",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37250200002",
+     "cn": "12 Gauge独头 GT",
+     "qty": 50,
+     "cn_price": 65
+    },
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 1,
+     "cn_price": 4198
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 881,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "14060000003",
+    "cn": "高级头盔维修组合",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040002",
+     "cn": "芳纶纤维",
+     "qty": 1,
+     "cn_price": 24595
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 1,
+     "cn_price": 32705
+    },
+    {
+     "id": "15040010023",
+     "cn": "移动电缆",
+     "qty": 1,
+     "cn_price": 280251
+    }
+   ]
+  },
+  {
+   "key": 878,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "14020000006",
+    "cn": "战地医疗箱",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15080050057",
+     "cn": "无菌敷料包",
+     "qty": 2,
+     "cn_price": 43168
+    },
+    {
+     "id": "15060010006",
+     "cn": "听诊器",
+     "qty": 1,
+     "cn_price": 17816
+    },
+    {
+     "id": "15060080006",
+     "cn": "纯净水",
+     "qty": 1,
+     "cn_price": 2103
+    }
+   ]
+  },
+  {
+   "key": 880,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "14060000002",
+    "cn": "精密护甲维修包",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020050005",
+     "cn": "特种钢",
+     "qty": 3,
+     "cn_price": 36787
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 1,
+     "cn_price": 32705
+    }
+   ]
+  },
+  {
+   "key": 865,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000015",
+    "cn": "AUG突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 909,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11010005001",
+    "cn": "Mask-1铁壁头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050006",
+     "cn": "钛合金",
+     "qty": 2,
+     "cn_price": 27760
+    }
+   ]
+  },
+  {
+   "key": 837,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 1200,
+    "3": 960
+   },
+   "output": {
+    "id": "18050000004",
+    "cn": "SVD狙击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 866,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000001",
+    "cn": "M4A1突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 861,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 2880
+   },
+   "output": {
+    "id": "18020000011",
+    "cn": "QCQ171冲锋枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 707,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 1350,
+    "2": 900,
+    "3": 900
+   },
+   "output": {
+    "id": "37210000001",
+    "cn": "5.7x28mm R37.F",
+    "category": "ammo"
+   },
+   "qty": 150,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 704,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37260300001",
+    "cn": "4.6x30mm Subsonic SX",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 902,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11080005002",
+    "cn": "HLS-2重型背包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050003",
+     "cn": "聚乙烯纤维",
+     "qty": 1,
+     "cn_price": 16077
+    }
+   ]
+  },
+  {
+   "key": 795,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 1800,
+    "2": 1440,
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000049",
+    "cn": "RM277突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 734,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37170400001",
+    "cn": "7.62x51mm M80",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 839,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 1800,
+    "3": 1440
+   },
+   "output": {
+    "id": "18060000009",
+    "cn": "M700狙击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 715,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37140300001",
+    "cn": "9x39mm SP5",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 711,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37170300001",
+    "cn": "7.62x51mm BPZ",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020040003",
+     "cn": "压力计",
+     "qty": 1,
+     "cn_price": 4304
+    }
+   ]
+  },
+  {
+   "key": 710,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37110300001",
+    "cn": "7.62x39mm PS",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 708,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37210300001",
+    "cn": "5.7x28mm L191",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37210200001",
+     "cn": "5.7x28mm SS197SR",
+     "qty": 40,
+     "cn_price": 97
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 706,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37100300001",
+    "cn": "5.56x45mm M855",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37100200001",
+     "cn": "5.56x45mm FMJ",
+     "qty": 30,
+     "cn_price": 79
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 836,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 900,
+    "3": 720
+   },
+   "output": {
+    "id": "18150000001",
+    "cn": "复合弓",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 702,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37250300002",
+    "cn": "12 Gauge独头 FTX",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37250200002",
+     "cn": "12 Gauge独头 GT",
+     "qty": 30,
+     "cn_price": 65
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 864,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1800
+   },
+   "output": {
+    "id": "18010000021",
+    "cn": "SCARH战斗步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 859,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1920
+   },
+   "output": {
+    "id": "18050000006",
+    "cn": "SKS射手步枪",
+    "category": "gun"
+   },
+   "qty": 2,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 2,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 838,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 1200,
+    "3": 960
+   },
+   "output": {
+    "id": "18050000031",
+    "cn": "PSG-1射手步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 697,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37220300001",
+    "cn": ".357 Magnum JHP",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37220200001",
+     "cn": ".357 Magnum HP",
+     "qty": 100,
+     "cn_price": 162
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 700,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37230300001",
+    "cn": ".50 AE JHP",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37230200001",
+     "cn": ".50 AE HP",
+     "qty": 30,
+     "cn_price": 164
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 797,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 1800,
+    "2": 1440,
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000038",
+    "cn": "腾龙突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 712,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37180300001",
+    "cn": "7.62x54R T46M",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 1,
+     "cn_price": 14912
+    }
+   ]
+  },
+  {
+   "key": 898,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 720,
+    "2": 480,
+    "3": 480
+   },
+   "output": {
+    "id": "11070004002",
+    "cn": "突击者战术背心",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 709,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37130300001",
+    "cn": "5.8x42mm DVP88",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37130200001",
+     "cn": "5.8x42mm DBP87",
+     "qty": 80,
+     "cn_price": 99
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 840,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 1800,
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000006",
+    "cn": "AKM突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 699,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37190300001",
+    "cn": ".45 ACP FMJ",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37190200001",
+     "cn": ".45 ACP JHP",
+     "qty": 40,
+     "cn_price": 114
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 882,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "14060000004",
+    "cn": "高级护甲维修组合",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 1,
+     "cn_price": 32705
+    },
+    {
+     "id": "15040010023",
+     "cn": "移动电缆",
+     "qty": 1,
+     "cn_price": 280251
+    }
+   ]
+  },
+  {
+   "key": 885,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "11080004003",
+    "cn": "D2战术登山包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 860,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 2880
+   },
+   "output": {
+    "id": "18020000008",
+    "cn": "SR-3M紧凑突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 2,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 877,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "14070000007",
+    "cn": "体能强化剂",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 3,
+     "cn_price": 2712
+    },
+    {
+     "id": "15010010004",
+     "cn": "含氟牙膏",
+     "qty": 2,
+     "cn_price": 2264
+    },
+    {
+     "id": "15080050074",
+     "cn": "英式袋泡茶",
+     "qty": 1,
+     "cn_price": 14893
+    }
+   ]
+  },
+  {
+   "key": 875,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "14070000003",
+    "cn": "M2肌肉注射剂",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 3,
+     "cn_price": 2712
+    },
+    {
+     "id": "15060080002",
+     "cn": "酸奶",
+     "qty": 1,
+     "cn_price": 945
+    },
+    {
+     "id": "15060080006",
+     "cn": "纯净水",
+     "qty": 1,
+     "cn_price": 2103
+    }
+   ]
+  },
+  {
+   "key": 886,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "11080004004",
+    "cn": "GT1户外登山包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 867,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1200
+   },
+   "output": {
+    "id": "18040000001",
+    "cn": "PKM通用机枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 714,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37200300001",
+    "cn": "9x19mm AP6.3",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15020040004",
+     "cn": "水平仪",
+     "qty": 1,
+     "cn_price": 4236
+    }
+   ]
+  },
+  {
+   "key": 901,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "11080005001",
+    "cn": "ALS背负系统",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050003",
+     "cn": "聚乙烯纤维",
+     "qty": 1,
+     "cn_price": 16077
+    }
+   ]
+  },
+  {
+   "key": 798,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 1800,
+    "2": 1440,
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000044",
+    "cn": "MCX LT突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 876,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "14070000005",
+    "cn": "感知强化剂",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 3,
+     "cn_price": 2712
+    },
+    {
+     "id": "15010010004",
+     "cn": "含氟牙膏",
+     "qty": 2,
+     "cn_price": 2264
+    },
+    {
+     "id": "15060080002",
+     "cn": "酸奶",
+     "qty": 1,
+     "cn_price": 945
+    }
+   ]
+  },
+  {
+   "key": 887,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "11080004005",
+    "cn": "生存战术背包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 2,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 738,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37270400001",
+    "cn": "碳纤维刺骨箭矢",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 3,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 3,
+     "cn_price": 38760
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 2,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 868,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1200
+   },
+   "output": {
+    "id": "18040000004",
+    "cn": "QJB201轻机枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 794,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 1800,
+    "2": 1440,
+    "3": 1440
+   },
+   "output": {
+    "id": "18010000018",
+    "cn": "AK-12突击步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 803,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 405,
+    "3": 270
+   },
+   "output": {
+    "id": "13560000002",
+    "cn": "HVK旋风强化导气",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 799,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 1800,
+    "2": 1440,
+    "3": 1440
+   },
+   "output": {
+    "id": "18030000006",
+    "cn": "FS-12霰弹枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 873,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "14070000008",
+    "cn": "OE2战斗兴奋剂",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 2,
+     "cn_price": 2712
+    },
+    {
+     "id": "15060080002",
+     "cn": "酸奶",
+     "qty": 1,
+     "cn_price": 945
+    },
+    {
+     "id": "15060080006",
+     "cn": "纯净水",
+     "qty": 1,
+     "cn_price": 2103
+    }
+   ]
+  },
+  {
+   "key": 705,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37120300001",
+    "cn": "5.45x39mm PS",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37120200001",
+     "cn": "5.45x39mm T",
+     "qty": 15,
+     "cn_price": 100
+    },
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 1,
+     "cn_price": 4198
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 696,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37220000001",
+    "cn": ".357 Magnum 9号霰射\"鼠弹\"",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    }
+   ]
+  },
+  {
+   "key": 781,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000043",
+    "cn": "全景红点瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050086",
+     "cn": "一盒钉子",
+     "qty": 1,
+     "cn_price": 2794
+    }
+   ]
+  },
+  {
+   "key": 844,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13110000073",
+    "cn": "视点3倍瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 3,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 862,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 2880
+   },
+   "output": {
+    "id": "18020000012",
+    "cn": "MK4冲锋枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 3,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 716,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37270300001",
+    "cn": "玻纤柳叶箭矢",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 3,
+     "cn_price": 4198
+    },
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 843,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13110000053",
+    "cn": "XCOG突击3.5倍瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 2,
+     "cn_price": 2938
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 884,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "11080004002",
+    "cn": "野战徒步背包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 784,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000091",
+    "cn": "灵眼3/7测距狙击瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 776,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13210000013",
+    "cn": "多用途战术增高架",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 1,
+     "cn_price": 2373
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    }
+   ]
+  },
+  {
+   "key": 768,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 405,
+    "2": 270,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000018",
+    "cn": "OLIGHT WARRIOR 3S战术手电",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 3,
+     "cn_price": 2861
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15200000044",
+     "cn": "OLIGHT WARRIOR 3S联名手电",
+     "qty": 1,
+     "cn_price": 46892
+    }
+   ]
+  },
+  {
+   "key": 805,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13210000012",
+    "cn": "微型瞄具增高架",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 1,
+     "cn_price": 2373
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    }
+   ]
+  },
+  {
+   "key": 879,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "14060000001",
+    "cn": "精密头盔维修包",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010030",
+     "cn": "喷漆",
+     "qty": 3,
+     "cn_price": 3739
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050005",
+     "cn": "特种钢",
+     "qty": 2,
+     "cn_price": 36787
+    }
+   ]
+  },
+  {
+   "key": 791,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13040000185",
+    "cn": "骨架狙击枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 854,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 420
+   },
+   "output": {
+    "id": "13130000164",
+    "cn": "轻语战术消音器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 874,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "14070000006",
+    "cn": "体能激活针",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 3,
+     "cn_price": 2712
+    },
+    {
+     "id": "15060010002",
+     "cn": "手术镊子",
+     "qty": 1,
+     "cn_price": 2184
+    }
+   ]
+  },
+  {
+   "key": 695,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37280300001",
+    "cn": "蓝.300BLK",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 796,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 2250,
+    "2": 1800,
+    "3": 1800
+   },
+   "output": {
+    "id": "18050000005",
+    "cn": "M14射手步枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 3,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 863,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 2880
+   },
+   "output": {
+    "id": "18020000002",
+    "cn": "P90冲锋枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 779,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000087",
+    "cn": "Osight微型瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 2,
+     "cn_price": 2938
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050056",
+     "cn": "资料残页",
+     "qty": 1,
+     "cn_price": 904
+    }
+   ]
+  },
+  {
+   "key": 883,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "11080004001",
+    "cn": "MAP侦察背包",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 775,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000042",
+    "cn": "俄式准直二倍瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050056",
+     "cn": "资料残页",
+     "qty": 1,
+     "cn_price": 904
+    }
+   ]
+  },
+  {
+   "key": 872,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "14070000004",
+    "cn": "感知激活针",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 2,
+     "cn_price": 2712
+    },
+    {
+     "id": "15010010004",
+     "cn": "含氟牙膏",
+     "qty": 1,
+     "cn_price": 2264
+    }
+   ]
+  },
+  {
+   "key": 817,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000057",
+    "cn": "3/7可调倍率狙击镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 3,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 848,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13110000093",
+    "cn": "棱镜通用二倍光学瞄具",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 789,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 630,
+    "2": 420,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000196",
+    "cn": "M7实用消音器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050085",
+     "cn": "羊角锤",
+     "qty": 1,
+     "cn_price": 3633
+    }
+   ]
+  },
+  {
+   "key": 871,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "14070000001",
+    "cn": "M1肌肉强化针",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 2,
+     "cn_price": 2712
+    },
+    {
+     "id": "15060080002",
+     "cn": "酸奶",
+     "qty": 1,
+     "cn_price": 945
+    }
+   ]
+  },
+  {
+   "key": 822,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000035",
+    "cn": "X25U斜侧战斗握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 2,
+     "cn_price": 2938
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 834,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13040000006",
+    "cn": "闪电导轨枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010006",
+     "cn": "工具刀",
+     "qty": 1,
+     "cn_price": 2293
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050086",
+     "cn": "一盒钉子",
+     "qty": 1,
+     "cn_price": 2794
+    }
+   ]
+  },
+  {
+   "key": 725,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37160400001",
+    "cn": "12.7x55mm PS12",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 4,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 2,
+     "cn_price": 4198
+    },
+    {
+     "id": "15030010008",
+     "cn": "音频播放器",
+     "qty": 1,
+     "cn_price": 11123
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 870,
+   "workshop": "med",
+   "place_cn": "制药台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 720,
+    "3": 720
+   },
+   "output": {
+    "id": "14070000009",
+    "cn": "去甲肾上腺素",
+    "category": "props"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15060010003",
+     "cn": "小药瓶",
+     "qty": 1,
+     "cn_price": 2712
+    },
+    {
+     "id": "15060080002",
+     "cn": "酸奶",
+     "qty": 1,
+     "cn_price": 945
+    }
+   ]
+  },
+  {
+   "key": 897,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 720,
+    "2": 480,
+    "3": 480
+   },
+   "output": {
+    "id": "11070004001",
+    "cn": "强袭战术背心",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010025",
+     "cn": "高分子布料",
+     "qty": 1,
+     "cn_price": 16369
+    }
+   ]
+  },
+  {
+   "key": 777,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000064",
+    "cn": "Cobra准直式瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 800,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 405,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000010",
+    "cn": "DBAL-X2紫色激光镭指",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 4,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 832,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000208",
+    "cn": "先进多口径消音器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 723,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37250400002",
+    "cn": "12 Gauge独头 AP-20",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "37250200002",
+     "cn": "12 Gauge独头 GT",
+     "qty": 30,
+     "cn_price": 65
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 2,
+     "cn_price": 4198
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 812,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000088",
+    "cn": "侧置Osight微型瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010030",
+     "cn": "喷漆",
+     "qty": 2,
+     "cn_price": 3739
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 1,
+     "cn_price": 2373
+    }
+   ]
+  },
+  {
+   "key": 808,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000076",
+    "cn": "侧置全景红点瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 2,
+     "cn_price": 2373
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    }
+   ]
+  },
+  {
+   "key": 893,
+   "workshop": "armor",
+   "place_cn": "防具台",
+   "required_level": 1,
+   "durations": {
+    "1": 1080,
+    "2": 840,
+    "3": 840
+   },
+   "output": {
+    "id": "11010004001",
+    "cn": "D6 战术头盔（全新）",
+    "category": "protect"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020050004",
+     "cn": "防弹陶瓷",
+     "qty": 1,
+     "cn_price": 36603
+    }
+   ]
+  },
+  {
+   "key": 841,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "13330000002",
+    "cn": "平衡握把底座",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010006",
+     "cn": "工具刀",
+     "qty": 1,
+     "cn_price": 2293
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 703,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37160300001",
+    "cn": "12.7x55mm PS12A",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 3,
+     "cn_price": 4198
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 858,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13040000007",
+    "cn": "影袭导轨枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050085",
+     "cn": "羊角锤",
+     "qty": 1,
+     "cn_price": 3633
+    },
+    {
+     "id": "15080050087",
+     "cn": "手锯",
+     "qty": 1,
+     "cn_price": 12136
+    }
+   ]
+  },
+  {
+   "key": 856,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13040000184",
+    "cn": "影袭托芯枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 782,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000069",
+    "cn": "LPVO多倍率战斗瞄具",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050086",
+     "cn": "一盒钉子",
+     "qty": 2,
+     "cn_price": 2794
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050056",
+     "cn": "资料残页",
+     "qty": 1,
+     "cn_price": 904
+    }
+   ]
+  },
+  {
+   "key": 831,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000168",
+    "cn": "沙暴垂直补偿器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050087",
+     "cn": "手锯",
+     "qty": 1,
+     "cn_price": 12136
+    }
+   ]
+  },
+  {
+   "key": 830,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000167",
+    "cn": "堡垒水平补偿器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050087",
+     "cn": "手锯",
+     "qty": 1,
+     "cn_price": 12136
+    }
+   ]
+  },
+  {
+   "key": 829,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000169",
+    "cn": "死寂消音器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 780,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000063",
+    "cn": "战斗红点瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050086",
+     "cn": "一盒钉子",
+     "qty": 1,
+     "cn_price": 2794
+    }
+   ]
+  },
+  {
+   "key": 783,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000082",
+    "cn": "M157火控光学系统",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 778,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000062",
+    "cn": "微型红点瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 806,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000044",
+    "cn": "XRO快速反应瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 869,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 1200
+   },
+   "output": {
+    "id": "18040000002",
+    "cn": "M249轻机枪",
+    "category": "gun"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020040001",
+     "cn": "工具箱",
+     "qty": 1,
+     "cn_price": 25614
+    }
+   ]
+  },
+  {
+   "key": 857,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13040000110",
+    "cn": "UR特种战术枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 855,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13040000183",
+    "cn": "MRGS镂空枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15080050085",
+     "cn": "羊角锤",
+     "qty": 2,
+     "cn_price": 3633
+    },
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 813,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000089",
+    "cn": "ACOG精准六倍镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15070050003",
+     "cn": "情报文件",
+     "qty": 1,
+     "cn_price": 16045
+    }
+   ]
+  },
+  {
+   "key": 773,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 405,
+    "2": 270,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000006",
+    "cn": "LA-3C绿色激光镭指",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 4,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 809,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000077",
+    "cn": "侧置XRO快速反应瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 2,
+     "cn_price": 2373
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    }
+   ]
+  },
+  {
+   "key": 811,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000079",
+    "cn": "侧置战斗红点瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 2,
+     "cn_price": 2373
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    }
+   ]
+  },
+  {
+   "key": 810,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000078",
+    "cn": "侧置微型红点瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 2,
+     "cn_price": 2373
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    }
+   ]
+  },
+  {
+   "key": 801,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 405,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000009",
+    "cn": "PERST-7蓝色激光镭指",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 4,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 774,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 720,
+    "2": 480,
+    "3": 480
+   },
+   "output": {
+    "id": "13030000169",
+    "cn": "RK3后握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15020010026",
+     "cn": "波纹软管",
+     "qty": 1,
+     "cn_price": 2373
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 804,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 720,
+    "3": 480
+   },
+   "output": {
+    "id": "13030000112",
+    "cn": "侵袭后握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010005",
+     "cn": "螺丝刀",
+     "qty": 1,
+     "cn_price": 2861
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 835,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13040000112",
+    "cn": "416轻型枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010006",
+     "cn": "工具刀",
+     "qty": 1,
+     "cn_price": 2293
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050086",
+     "cn": "一盒钉子",
+     "qty": 1,
+     "cn_price": 2794
+    }
+   ]
+  },
+  {
+   "key": 788,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 630,
+    "2": 420,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000159",
+    "cn": "炽火抑制器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 833,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13040000113",
+    "cn": "416稳固枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010006",
+     "cn": "工具刀",
+     "qty": 1,
+     "cn_price": 2293
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050086",
+     "cn": "一盒钉子",
+     "qty": 1,
+     "cn_price": 2794
+    }
+   ]
+  },
+  {
+   "key": 849,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 240
+   },
+   "output": {
+    "id": "13140000033",
+    "cn": "幻影垂直握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 787,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 360,
+    "2": 240,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000027",
+    "cn": "战术三角握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010012",
+     "cn": "电线",
+     "qty": 1,
+     "cn_price": 2272
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 820,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000036",
+    "cn": "K1精英斜角握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010012",
+     "cn": "电线",
+     "qty": 1,
+     "cn_price": 2272
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 850,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 240
+   },
+   "output": {
+    "id": "13140000022",
+    "cn": "相位战斗前握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15070050003",
+     "cn": "情报文件",
+     "qty": 1,
+     "cn_price": 16045
+    }
+   ]
+  },
+  {
+   "key": 821,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000024",
+    "cn": "竞赛阻手器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 785,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 360,
+    "2": 240,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000029",
+    "cn": "RK-0前握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 793,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13040000107",
+    "cn": "枢机稳固枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 786,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 360,
+    "2": 240,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000032",
+    "cn": "战术垂直握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 819,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000026",
+    "cn": "斜角阻手器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010003",
+     "cn": "布基胶带",
+     "qty": 1,
+     "cn_price": 1276
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 792,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 540,
+    "2": 360,
+    "3": 360
+   },
+   "output": {
+    "id": "13040000108",
+    "cn": "侵掠核心枪托",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 823,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000040",
+    "cn": "CR棱镜阻手器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 2,
+     "cn_price": 2938
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 816,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000056",
+    "cn": "光学狙击8倍瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 2,
+     "cn_price": 2482
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 790,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 630,
+    "2": 420,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000209",
+    "cn": "薪火螺旋消焰器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 807,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000061",
+    "cn": "okp-7反射瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 1,
+     "cn_price": 3329
+    },
+    {
+     "id": "15080050080",
+     "cn": "强力胶",
+     "qty": 1,
+     "cn_price": 2938
+    }
+   ]
+  },
+  {
+   "key": 842,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "13330000001",
+    "cn": "稳固握把底座",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010006",
+     "cn": "工具刀",
+     "qty": 1,
+     "cn_price": 2293
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 814,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000051",
+    "cn": "HAMR组合瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 815,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000052",
+    "cn": "侦察1.5/5可调瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010006",
+     "cn": "工具刀",
+     "qty": 2,
+     "cn_price": 2293
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 827,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000039",
+    "cn": "共振二代前握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 845,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13110000072",
+    "cn": "1p-29俄制3倍瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 3,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 1,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 828,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "13130000165",
+    "cn": "海神消焰器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 802,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 405,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000014",
+    "cn": "OLIGHT Baldr Pro R多功能手电",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 5,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 4,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 3,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 3,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 852,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 240
+   },
+   "output": {
+    "id": "13140000030",
+    "cn": "密令斜角握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 851,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 240
+   },
+   "output": {
+    "id": "13140000034",
+    "cn": "共振人体工程握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15070050003",
+     "cn": "情报文件",
+     "qty": 1,
+     "cn_price": 16045
+    }
+   ]
+  },
+  {
+   "key": 772,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 405,
+    "2": 270,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000005",
+    "cn": "PEQ-2红色激光镭指",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 4,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 4,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 769,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 405,
+    "2": 270,
+    "3": 270
+   },
+   "output": {
+    "id": "13370000001",
+    "cn": "蜂网遮光罩",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15080050087",
+     "cn": "手锯",
+     "qty": 1,
+     "cn_price": 12136
+    }
+   ]
+  },
+  {
+   "key": 722,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37230400001",
+    "cn": ".50 AE FMJ",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 3,
+     "cn_price": 4071
+    },
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15020010007",
+     "cn": "电动爆破锤",
+     "qty": 2,
+     "cn_price": 4198
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 853,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 420
+   },
+   "output": {
+    "id": "13130000160",
+    "cn": "钛金竞赛制退器",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 2,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010019",
+     "cn": "尖嘴钳",
+     "qty": 1,
+     "cn_price": 2482
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15080050084",
+     "cn": "石工锤",
+     "qty": 1,
+     "cn_price": 13514
+    }
+   ]
+  },
+  {
+   "key": 818,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 540,
+    "3": 360
+   },
+   "output": {
+    "id": "13110000070",
+    "cn": "6/12神射手变倍狙击镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 3,
+     "cn_price": 3329
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 825,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000042",
+    "cn": "黎明三角手电握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 717,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 1,
+   "durations": {
+    "1": 450,
+    "2": 300,
+    "3": 300
+   },
+   "output": {
+    "id": "37290300001",
+    "cn": "45-70 Govt RN",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 2,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15020010028",
+     "cn": "燃油",
+     "qty": 1,
+     "cn_price": 22975
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 1,
+     "cn_price": 38760
+    }
+   ]
+  },
+  {
+   "key": 826,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000038",
+    "cn": "伸缩脚架握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 1,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    }
+   ]
+  },
+  {
+   "key": 720,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 2,
+   "durations": {
+    "2": 630,
+    "3": 420
+   },
+   "output": {
+    "id": "37220400001",
+    "cn": ".357 Magnum FMJ",
+    "category": "ammo"
+   },
+   "qty": 180,
+   "materials": [
+    {
+     "id": "15080050024",
+     "cn": "中级子弹生产零件",
+     "qty": 3,
+     "cn_price": 25104
+    },
+    {
+     "id": "15070010002",
+     "cn": "存储卡",
+     "qty": 2,
+     "cn_price": 8361
+    },
+    {
+     "id": "15020010021",
+     "cn": "角磨机",
+     "qty": 1,
+     "cn_price": 4071
+    },
+    {
+     "id": "15080050023",
+     "cn": "初级子弹生产零件",
+     "qty": 1,
+     "cn_price": 21598
+    }
+   ]
+  },
+  {
+   "key": 824,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 2,
+   "durations": {
+    "2": 360,
+    "3": 240
+   },
+   "output": {
+    "id": "13140000041",
+    "cn": "破晓垂直手电握把",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15070050003",
+     "cn": "情报文件",
+     "qty": 1,
+     "cn_price": 16045
+    }
+   ]
+  },
+  {
+   "key": 846,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13110000066",
+    "cn": "先进热融合全息瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010008",
+     "cn": "原木木板",
+     "qty": 3,
+     "cn_price": 4200
+    },
+    {
+     "id": "15020010032",
+     "cn": "LED灯管",
+     "qty": 2,
+     "cn_price": 3329
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 1,
+     "cn_price": 18309
+    },
+    {
+     "id": "15040050003",
+     "cn": "已损坏的热像仪",
+     "qty": 1,
+     "cn_price": 47704
+    }
+   ]
+  },
+  {
+   "key": 770,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 405,
+    "2": 270,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000016",
+    "cn": "OLIGHT Odin S战术手电",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 3,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    },
+    {
+     "id": "15070040001",
+     "cn": "资料：设计图纸",
+     "qty": 1,
+     "cn_price": 71027
+    }
+   ]
+  },
+  {
+   "key": 771,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 1,
+   "durations": {
+    "1": 405,
+    "2": 270,
+    "3": 270
+   },
+   "output": {
+    "id": "13160000007",
+    "cn": "耀斑战术手电",
+    "category": "acc"
+   },
+   "qty": 4,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 3,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 2,
+     "cn_price": 18309
+    },
+    {
+     "id": "15020010024",
+     "cn": "高出力粉碎钳",
+     "qty": 1,
+     "cn_price": 33223
+    },
+    {
+     "id": "15070040001",
+     "cn": "资料：设计图纸",
+     "qty": 1,
+     "cn_price": 71027
+    }
+   ]
+  },
+  {
+   "key": 847,
+   "workshop": "gear",
+   "place_cn": "技术中心",
+   "required_level": 3,
+   "durations": {
+    "3": 360
+   },
+   "output": {
+    "id": "13110000067",
+    "cn": "先进白热成像战斗瞄准镜",
+    "category": "acc"
+   },
+   "qty": 1,
+   "materials": [
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 4,
+     "cn_price": 15768
+    },
+    {
+     "id": "15040010021",
+     "cn": "枪械零件",
+     "qty": 3,
+     "cn_price": 18309
+    },
+    {
+     "id": "15040050003",
+     "cn": "已损坏的热像仪",
+     "qty": 2,
+     "cn_price": 47704
+    }
+   ]
+  },
+  {
+   "key": 762,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37290500001",
+    "cn": "45-70 Govt FTX",
+    "category": "ammo"
+   },
+   "qty": 120,
+   "materials": [
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 3,
+     "cn_price": 100057
+    },
+    {
+     "id": "15020050002",
+     "cn": "无线便携电钻",
+     "qty": 2,
+     "cn_price": 32705
+    },
+    {
+     "id": "15040010017",
+     "cn": "火药",
+     "qty": 2,
+     "cn_price": 38760
+    },
+    {
+     "id": "15020050001",
+     "cn": "自旋型手锯",
+     "qty": 1,
+     "cn_price": 52778
+    }
+   ]
+  },
+  {
+   "key": 747,
+   "workshop": "ammo",
+   "place_cn": "工作台",
+   "required_level": 3,
+   "durations": {
+    "3": 480
+   },
+   "output": {
+    "id": "37160500001",
+    "cn": "12.7x55mm PS12B",
+    "category": "ammo"
+   },
+   "qty": 90,
+   "materials": [
+    {
+     "id": "15020010034",
+     "cn": "低级燃料",
+     "qty": 5,
+     "cn_price": 14912
+    },
+    {
+     "id": "15020010035",
+     "cn": "高级燃料",
+     "qty": 4,
+     "cn_price": 100057
+    },
+    {
+     "id": "15020010023",
+     "cn": "高精数显卡尺",
+     "qty": 2,
+     "cn_price": 15768
+    }
+   ]
+  }
+ ]
+}

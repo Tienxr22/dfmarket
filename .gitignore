@@ -1,0 +1,14 @@
+# dữ liệu cá nhân: KHÔNG đưa lên GitHub (kho công khai). Dữ liệu chỉ lên GitHub dạng đã mã hoá qua deploy\github-day-du-lieu.bat
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.db.enc
+*.db.tmp
+backups/
+*.log
+__pycache__/
+_data/
+_site/
+_site_data/
+.playwright-cli/
