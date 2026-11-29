@@ -13,6 +13,7 @@ dfloadout.gg là trang cộng đồng độc lập; giá được họ lấy t�
 """
 import argparse
 import html
+import json
 import os
 import re
 import sys
@@ -40,9 +41,22 @@ CREATE TABLE IF NOT EXISTS ext_items (
 CREATE TABLE IF NOT EXISTS watchlist (ext_id TEXT PRIMARY KEY, added_at TEXT NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_prices_ext_dedupe
     ON prices(item_id, observed_at, source) WHERE source = '{SOURCE}';
+-- sổ lệnh gần nhất của mỗi món: levels = JSON [[giá, số đang rao], ...] 8 mức rẻ nhất
+CREATE TABLE IF NOT EXISTS orderbooks (
+    item_id INTEGER PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+    observed_at TEXT NOT NULL,
+    levels TEXT NOT NULL
+);
 """
+# món cần sổ lệnh mỗi giờ (cho trang chỉ xem / ảnh Messenger): món yêu thích, đạn đang bắn, đồ trong công thức yêu thích
+_ORDERBOOK_SQL = """SELECT DISTINCT e.ext_id FROM ext_items e WHERE e.item_id IN (
+    SELECT ref_id FROM favorites WHERE kind = 'item'
+    UNION SELECT output_item_id FROM recipes WHERE id IN (SELECT ref_id FROM favorites WHERE kind = 'recipe')
+    UNION SELECT item_id FROM recipe_materials WHERE recipe_id IN (SELECT ref_id FROM favorites WHERE kind = 'recipe')
+    UNION SELECT id FROM items WHERE name = (SELECT value FROM settings WHERE key = 'target_item'))"""
 # cột thêm sau, cho file dữ liệu tạo từ bản cũ
-EXTRA_COLUMNS = {"category": "TEXT", "guide_price": "INTEGER", "no_history": "INTEGER", "no_history_at": "TEXT"}
+EXTRA_COLUMNS = {"category": "TEXT", "guide_price": "INTEGER", "no_history": "INTEGER", "no_history_at": "TEXT",
+                 "icon": "TEXT"}  # icon: ảnh vật phẩm (trên assets.dfloadout.gg)
 # món luôn phải có giá mới: mọi loại đạn + nguyên liệu/thành phẩm trong công thức chế tạo + món yêu thích
 _RELEVANT_SQL = """(e.category LIKE 'Đạn%' OR e.item_id IN (SELECT output_item_id FROM recipes UNION SELECT item_id FROM recipe_materials
                     UNION SELECT ref_id FROM favorites WHERE kind = 'item'))"""
@@ -63,6 +77,7 @@ _CARD_ID_RE = re.compile(r'<a href="/cho-dau-gia/(\d+)"')
 _CARD_NAME_RE = re.compile(r'<span class="au-name">([^<]*)</span>')
 _CARD_PRICE_RE = re.compile(r'<span class="au-price">(?:<i[^>]*></i>)?<b>([\d.]+)</b>')
 _CARD_STOCK_RE = re.compile(r'<span class="au-stock">([\d.]+) đang rao</span>')
+_CARD_IMG_RE = re.compile(r'<span class="au-thumb">\s*<img[^>]*?\bsrc="([^"]+)"')
 _ROW_RE = re.compile(r"<tr><td>(\d\d:\d\d \d\d/\d\d/\d\d)</td><td>([\d.]+)</td><td>([\d.]+)</td></tr>")  # bảng cũ (trước 11/2026)
 # biểu đồ trang chi tiết (từ 11/2026): mỗi khung giờ một <span class="ai-hit" data-t="CN, 29/11 18:00–19:00" data-p=giá data-n=đang rao>
 _HIT_RE = re.compile(r'<span\b[^>]*\bclass="ai-hit"[^>]*>')
@@ -71,6 +86,13 @@ _HIT_TIME_RE = re.compile(r"(\d\d)/(\d\d) (\d\d):(\d\d)\s*[–-]\s*(\d\d):(\d\d)
 SITE_TZ = timezone(timedelta(hours=7))  # dfloadout ghi giờ Việt Nam
 HISTORY_RANGE = "24h"  # khung 24h chia từng giờ; 7d / 30d chỉ còn khối 3 / 12 tiếng
 HISTORY_FULL_HOURS = 24  # món đã có giá ở ngần này giờ trong 24 giờ qua thì khỏi tải lại biểu đồ
+# sổ lệnh: 8 mức giá rẻ nhất đang rao + số lượng, dfloadout lấy trực tiếp từ game mỗi lần hỏi. Không phải API công khai:
+# tên endpoint có đuôi băm (vd loadOrderBook_630c) đổi khi dfloadout cập nhật trang -> đọc lại từ file JS của trang chi tiết.
+ORDERBOOK_ACTION = "loadOrderBook_630c"
+_ORDERBOOK_ACTION_RE = re.compile(r"/_l5e/action/(loadOrderBook_[A-Za-z0-9]+)")
+_BUNDLE_RE = re.compile(r'src="(/bundle-[A-Za-z0-9_-]+\.js)"')
+_ORDER_RE = re.compile(r'class="[^"]*\bai-order\b[^"]*">.*?ai-order-price">(?:<i[^>]*></i>)?\s*([\d.]+)\s*</span>'
+                       r'.*?ai-order-qty">\s*([\d.]+)\s*</span>', re.S)
 _UPDATED_RE = re.compile(r"Cập nhật (\d+) (giây|phút|giờ|ngày) trước")
 _UPDATED_ISO_RE = re.compile(r'<time datetime="(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z)">Cập nhật')
 _TITLE_RE = re.compile(r"<title>Giá (.*?) trên chợ đấu giá", re.S)
@@ -135,12 +157,27 @@ def _hit_rows(page, now):
     return rows
 
 
+def parse_icons(page):
+    """Trang danh sách -> {ID: link ảnh vật phẩm}."""
+    out = {}
+    for chunk in re.split(r'<li class="[^"]*au-card', page)[1:]:
+        ext_id, img = _CARD_ID_RE.search(chunk), _CARD_IMG_RE.search(chunk)
+        if ext_id and img:
+            out[ext_id.group(1)] = html.unescape(img.group(1))
+    return out
+
+
 def parse_item(page, now=None):
     """Trang chi tiết -> (tên, [(thời điểm, giá thấp nhất, số đang rao)]) từ biểu đồ từng giờ (hoặc bảng của giao diện cũ)."""
     m = _TITLE_RE.search(page)
     name = _clean(m.group(1)) if m else None
     rows = [(datetime.strptime(t, "%H:%M %d/%m/%y"), _int(p), _int(s)) for t, p, s in _ROW_RE.findall(page)]
     return name, rows + _hit_rows(page, now or datetime.now())
+
+
+def parse_orderbook(page):
+    """Sổ lệnh -> [(giá, số đang rao)] từ rẻ tới đắt."""
+    return [(_int(p), _int(q)) for p, q in _ORDER_RE.findall(page)]
 
 
 def parse_item_meta(page):
@@ -257,6 +294,11 @@ class Sync:
                 with self.store.lock, self.store.conn:
                     self.store.conn.executemany("UPDATE ext_items SET category = COALESCE(category, ?) WHERE ext_id = ?",
                                                 [(label, c[0]) for c in cards])
+            icons = parse_icons(page)
+            if icons:  # ảnh vật phẩm: lấy luôn từ trang danh sách, không tốn thêm lượt tải
+                with self.store.lock, self.store.conn:
+                    self.store.conn.executemany("UPDATE ext_items SET icon = ? WHERE ext_id = ? AND COALESCE(icon, '') != ?",
+                                                [(u, e, u) for e, u in icons.items()])
             # không ai rao bán thì không có giá
             added += self.save([(i, when, p, s) for i, (_, _, p, s) in zip(ids, cards) if p])
             self.log(f"  trang {page_no}/{pages}: {len(cards)} vật phẩm")
@@ -316,6 +358,54 @@ class Sync:
         if total - failed >= 10 and not parsed:  # trang tải được mà không món nào có điểm giá: giao diện đã đổi
             self.log("CẢNH BÁO: không đọc được giá từng giờ của món nào — có thể dfloadout.gg đã đổi giao diện trang chi tiết")
         return added, failed
+
+    orderbook_action = ORDERBOOK_ACTION
+
+    def discover_orderbook_action(self, ext_id):
+        """Đọc tên endpoint sổ lệnh hiện tại từ file JS mà trang chi tiết vật phẩm nạp."""
+        page = self.get(f"/cho-dau-gia/{ext_id}")
+        for src in _BUNDLE_RE.findall(page):
+            m = _ORDERBOOK_ACTION_RE.search(self.get(src))
+            if m:
+                return m.group(1)
+        raise ValueError("Không tìm thấy sổ lệnh trên dfloadout.gg - có thể trang đã đổi giao diện")
+
+    def orderbook(self, ext_id, save=True):
+        """8 mức giá rẻ nhất đang rao + số lượng của một món, lấy trực tiếp từ game qua dfloadout.gg.
+        Trả về {"at", "levels": [[giá, số lượng], ...]}; save=True thì lưu làm sổ lệnh gần nhất của món."""
+        for attempt in (0, 1):
+            try:
+                page = self.get(f"/_l5e/action/{self.orderbook_action}?id={ext_id}&condition=0")
+                break
+            except (NotFound, urllib.error.HTTPError) as e:  # tên endpoint đổi sau khi dfloadout cập nhật trang (400/404): dò lại
+                if isinstance(e, urllib.error.HTTPError) and e.code not in (400, 404):
+                    raise
+                found = self.discover_orderbook_action(ext_id)
+                if attempt or found == self.orderbook_action:
+                    raise
+                Sync.orderbook_action = found
+        levels = [list(x) for x in parse_orderbook(page)]
+        at = app.now_iso()
+        if save:
+            row = self.store.query("SELECT item_id FROM ext_items WHERE ext_id = ?", (ext_id,))
+            if row:
+                self.store.execute("INSERT OR REPLACE INTO orderbooks(item_id, observed_at, levels) VALUES (?, ?, ?)",
+                                   (row[0]["item_id"], at, json.dumps(levels)))
+        return {"at": at, "levels": levels}
+
+    def orderbook_ids(self):
+        return [r["ext_id"] for r in self.store.query(_ORDERBOOK_SQL)]
+
+    def update_orderbooks(self, ext_ids):
+        """Sổ lệnh cho nhiều món; món lỗi thì bỏ qua. Trả về (số món có sổ lệnh, số món lỗi)."""
+        ok = failed = 0
+        for ext_id in ext_ids:
+            try:
+                ok += bool(self.orderbook(ext_id)["levels"])
+            except (ValueError, OSError) as e:
+                failed += 1
+                self.log(f"  sổ lệnh {ext_id}: {e}")
+        return ok, failed
 
     def needs_history(self, ext_ids, now=None):
         """Món còn thiếu giá ở giờ nào đó trong 24 giờ qua — chỉ những món này mới cần tải biểu đồ 24h để bù.
@@ -428,6 +518,10 @@ def main():
                 log(f"Lấy lịch sử theo giờ của {len(need)}/{len(watch)} món đang theo dõi còn thiếu giờ...")
                 added, failed = sync.update_histories(need)
                 log(f"Xong lịch sử: {added} giá mới" + (f", {failed} món lỗi" if failed else "") + ".")
+            books = sync.orderbook_ids()  # món yêu thích, đạn đang bắn, đồ trong công thức yêu thích
+            if books:
+                ok, failed = sync.update_orderbooks(books)
+                log(f"Sổ lệnh (8 mức giá rẻ nhất đang rao): {ok}/{len(books)} món" + (f", {failed} lỗi" if failed else "") + ".")
             else:
                 log("Chưa theo dõi món nào. Thêm bằng: py dfloadout.py theo-doi <ID hoặc link dfloadout>")
         elif cmd == "theo-doi":

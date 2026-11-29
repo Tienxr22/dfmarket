@@ -100,9 +100,25 @@ muốn đưa vào. App vẽ một ảnh dọc khổ điện thoại (rộng 1080
 Nút **Sao chép ảnh** rồi dán (Ctrl+V) vào Messenger trên máy tính, hoặc **Tải ảnh (PNG)** về thư mục Downloads.
 Chọn **Nền tối / Nền sáng** cho ảnh.
 
+## Sổ lệnh, ảnh vật phẩm, tên tiếng Anh
+
+- **Sổ lệnh** (trang Chi tiết): 8 mức giá rẻ nhất đang rao + số lượng, dfloadout.gg lấy trực tiếp từ game. Gõ số lượng muốn
+  mua để xem giá trung bình thật phải trả (ăn qua nhiều mức giá). Trên máy tính có nút **Xem ngay (trực tiếp)**; mỗi giờ app lưu
+  sổ lệnh của món yêu thích, đạn đang bắn và đồ trong công thức yêu thích (trang chỉ xem và ảnh Messenger dùng bản lưu này).
+  Đây không phải API công khai: tên endpoint đổi khi dfloadout cập nhật trang, app tự dò lại từ mã trang.
+- **Ảnh vật phẩm**: lấy kèm trang danh sách của dfloadout.gg (không tốn thêm lượt tải), hiện cạnh tên món ở các bảng.
+- **Tên tiếng Anh**: nút **EN / VI** trên thanh trên cùng đổi tên vật phẩm ở mọi trang (kể cả ảnh Messenger). Tên tiếng Anh theo
+  mã game (`data/ten-tieng-anh.json`, khoảng 70% số món); món không có tên Anh thì giữ tên Việt.
+
 ## Tab Chế tạo (Black Site)
 
-Không có nguồn công thức Black Site công khai cho server Garena, nên bạn **nhập công thức đúng như trong game** một lần:
+**Nhập sẵn mọi công thức web**: `py nhap_cong_thuc.py` (hoặc tích ô *Nhap cong thuc web* khi bấm Run workflow trên GitHub)
+nhập mọi công thức của yunmaku.com tính được lời — 190 công thức, bỏ 23 súng chưa có giá chợ VN. Nguyên liệu **không bán trên chợ**
+(Fuel, Premium Fuel, Intermediate Ammo Production Part, Titanium Alloy, Ceramic Armor) tính theo cách **đổi ở Quân Nhu**
+(`data/doi-quan-nhu.json`, nguồn orzice.com): giá mỗi cái = giá chợ VN của đồ đem đổi / số nhận được, tự tính lại mỗi lần lấy giá.
+Vd Premium Fuel ×4 = 1 Dao Găm + 1 Cà Phê Túi Lọc. Polymer Fabric chưa rõ cách đổi nên tạm theo giá server Trung Quốc.
+
+Không có nguồn công thức Black Site công khai cho server Garena, nên bạn cũng có thể **nhập công thức đúng như trong game**:
 xưởng (Đạn / Phụ kiện, súng / Vật phẩm máu / Giáp), thành phẩm, số lượng ra, thời gian chế, và từng nguyên liệu + số lượng.
 Chọn tên từ danh sách gợi ý để khớp với chợ. Nguyên liệu không mua được trên chợ thì nhập **giá tự nhập**.
 

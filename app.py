@@ -456,6 +456,9 @@ class SyncRunner:
             self.phase, self.total = "history", len(watch)
             sync.progress = lambda k, total: setattr(self, "done", k)
             hist_added, failed = sync.update_histories(watch)
+            books = sync.orderbook_ids()  # sổ lệnh của món yêu thích / đạn đang bắn / đồ trong công thức yêu thích
+            self.phase, self.done, self.total = "orderbook", 0, len(books)
+            sync.update_orderbooks(books)
             self.message = (f"Đã cập nhật {seen} vật phẩm, {added + hist_added} giá mới"
                             + (f" ({failed} món theo dõi bị lỗi)" if failed else ""))
         except Exception as e:  # mất mạng, trang đổi giao diện...: báo lên giao diện
@@ -660,6 +663,52 @@ def build_weekday(store, days):
     return {"weekdays": analysis.WEEKDAYS, "market": mk, "items": items, "from": dates["a"], "to": dates["b"]}
 
 
+ICON_BASE = "https://assets.dfloadout.gg/"
+
+
+def icon_map(store):
+    """{tên vật phẩm: ảnh} — ảnh dfloadout.gg lấy kèm trang danh sách; bỏ phần đầu ICON_BASE cho nhẹ."""
+    try:
+        rows = store.query("SELECT i.name, e.icon FROM ext_items e JOIN items i ON i.id = e.item_id WHERE e.icon IS NOT NULL")
+    except sqlite3.OperationalError:  # dữ liệu chưa có bảng / cột của dfloadout
+        return {}
+    return {r["name"]: r["icon"][len(ICON_BASE):] if r["icon"].startswith(ICON_BASE) else r["icon"] for r in rows}
+
+
+def names_en(store):
+    """{tên tiếng Việt: tên tiếng Anh} theo mã game (data/ten-tieng-anh.json). Đạn chưa có tên Anh: tên Việt vốn đã
+    là tiếng Anh, chỉ đổi dấu phẩy thập phân (7,62x51mm -> 7.62x51mm). Món không có tên Anh thì không có trong bảng."""
+    import recipes_web
+
+    try:
+        rows = store.query("SELECT e.ext_id, e.category, i.name FROM ext_items e JOIN items i ON i.id = e.item_id")
+    except sqlite3.OperationalError:
+        return {}
+    en = recipes_web.english_names()
+    out = {}
+    for r in rows:
+        name = en.get(r["ext_id"])
+        if not name and (r["category"] or "").startswith("Đạn"):
+            name = re.sub(r"(\d),(\d)", r"\1.\2", r["name"])
+        if name and name != r["name"]:
+            out[r["name"]] = name
+    return out
+
+
+def orderbook_for(store, item_id):
+    """Sổ lệnh gần nhất đã lưu của một món: {"at", "levels": [[giá, số lượng], ...]} hoặc None."""
+    try:
+        rows = store.query("SELECT observed_at, levels FROM orderbooks WHERE item_id = ?", (item_id,))
+    except sqlite3.OperationalError:  # dữ liệu cũ chưa có bảng sổ lệnh
+        return None
+    return {"at": rows[0]["observed_at"], "levels": json.loads(rows[0]["levels"])} if rows else None
+
+
+def ext_id_of(store, item_id):
+    rows = store.query("SELECT ext_id FROM ext_items WHERE item_id = ?", (item_id,))
+    return rows[0]["ext_id"] if rows else None
+
+
 EXCHANGE_FILE = os.path.join(BASE, "data", "doi-quan-nhu.json")
 
 
@@ -836,7 +885,8 @@ def build_share(store, days, fee_rate, min_samples):
                       "hour_profile": a.get("hour_profile") or {},  # cho biểu đồ giá theo giờ trong ảnh
                       "window": analysis.best_in_window(clean, fee_rate, b0, b1, su) if clean else None,
                       "list24": analysis.list_24h(clean, fee_rate, dep, hours, max_buy=a.get("low"))
-                                if clean and a.get("low") else None})
+                                if clean and a.get("low") else None,
+                      "orderbook": orderbook_for(store, row["id"])})
     fav_recipes = {f["ref_id"] for f in favs if f["kind"] == "recipe"}
     all_recipes = build_recipes(store, days, fee_rate, b0, b1, su)
     recipes = [r for r in all_recipes if r["id"] in fav_recipes]
@@ -1024,7 +1074,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, f.read(), "image/png")
         elif u.path == "/api/state":
             self.json({"settings": st.settings(), "items": st.items(), "recent": st.recent(40),
-                       "demo": DEMO_MODE, "sync": self.sync.status() if self.sync else None,
+                       "demo": DEMO_MODE, "sync": self.sync.status() if self.sync else None, "icons": icon_map(st),
+                       "names_en": names_en(st),
                        "storage": {**(backup_info(DB_PATH) if DB_PATH else {}),
                                    **st.query("""SELECT COUNT(*) AS prices, MIN(observed_at) AS first FROM prices""")[0]}})
         elif u.path == "/api/analysis":
@@ -1098,7 +1149,18 @@ class Handler(BaseHTTPRequestHandler):
                        "list24": analysis.list_24h(clean, fee, list24_params(st)[1], list24_params(st)[0], max_buy=a.get("low"))
                        if ammo and a.get("low") else None,
                        "peak": analysis.cheapest_to_priciest(clean, fee) if ammo else None,
-                       "weekday": {str(k): v for k, v in analysis.weekday_profile(clean).items()}})
+                       "weekday": {str(k): v for k, v in analysis.weekday_profile(clean).items()},
+                       "orderbook": orderbook_for(st, item_id), "ext_id": ext_id_of(st, item_id)})
+        elif m := re.fullmatch(r"/api/orderbook/(\d+)", u.path):
+            # sổ lệnh xem ngay (chỉ app trên máy tính; trang chỉ xem dùng sổ lệnh lưu mỗi giờ)
+            item_id = int(m.group(1))
+            ext_id = ext_id_of(st, item_id)
+            if not ext_id:
+                raise ValueError("Món này không có trên dfloadout.gg nên không có sổ lệnh")
+            import dfloadout
+
+            book = dfloadout.Sync(st, log=lambda *_: None).orderbook(ext_id)
+            self.json({**book, "live": True})
         elif u.path == "/api/export.csv":
             buf = io.StringIO()
             w = csv.DictWriter(buf, fieldnames=["item", "price", "observed_at", "qty", "note"])

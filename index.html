@@ -65,7 +65,8 @@ body.static [data-del-price], body.static [data-del-trade], body.static [data-fa
 body.static [data-office-trade], body.static [data-unfav-item], body.static [data-wr-import],
 body.static [data-watch-ammo-craft] { display: none !important; }
 body.static [data-fav-recipe] { pointer-events: none; opacity: .6; }
-.sync-bar [hidden] { display: none !important; }
+.sync-bar[hidden], .sync-bar [hidden] { display: none !important; }
+.ic { object-fit: contain; vertical-align: middle; margin: -4px 8px -4px 0; border-radius: 6px; background: var(--panel-2); }
 #staticText::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
   background: var(--accent); margin-right: 7px; vertical-align: 1px; }
 .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
@@ -292,6 +293,7 @@ details.explain p { margin: 10px 0 0; }
     <label title="Handling Fee trong game (10,2%)">Phí % <input id="setFee" type="number" min="0" max="90" step="0.1" style="width:52px"></label>
     <label title="Upfront Deposit trong game (3%). Game trừ cả khoản này trong Expected Profit; nếu cọc được hoàn lại thì đặt 0">Cọc % <input id="setDep" type="number" min="0" max="50" step="0.1" style="width:44px"></label>
     <label>Mẫu tối thiểu <input id="setMin" type="number" min="1" max="100" style="width:44px"></label>
+    <button class="icon-btn" id="langBtn" type="button" title="Tên vật phẩm: tiếng Việt / tiếng Anh" aria-label="Đổi tên vật phẩm Việt / Anh">EN</button>
     <button class="icon-btn" id="themeBtn" type="button" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện sáng / tối">☀</button>
   </div>
 </header>
@@ -1003,7 +1005,37 @@ if (STATIC) {
   });
 }
 
+// --- Tên vật phẩm tiếng Việt / tiếng Anh: đổi mọi chuỗi đúng bằng tên một món trong số liệu (máy chủ gửi bảng names_en) ---
+let LANG = (() => { try { return localStorage.getItem("dfm-lang") === "en" ? "en" : "vi"; } catch { return "vi"; } })();
+let NAME_EN = null, NAME_VI = null;
+function trNames(x, map) {
+  if (typeof x === "string") return map.get(x) ?? x;
+  if (Array.isArray(x)) return x.map((v) => trNames(v, map));
+  if (x && typeof x === "object") {
+    const o = {};
+    for (const k in x) o[k] = k === "names_en" || k === "icons" ? x[k] : trNames(x[k], map);
+    return o;
+  }
+  return x;
+}
+$("#langBtn").textContent = LANG === "en" ? "VI" : "EN";
+$("#langBtn").title = LANG === "en" ? "Đang hiện tên tiếng Anh — bấm để về tiếng Việt" : "Đang hiện tên tiếng Việt — bấm để đổi sang tiếng Anh";
+$("#langBtn").addEventListener("click", () => {
+  try { localStorage.setItem("dfm-lang", LANG === "en" ? "vi" : "en"); } catch { /* không lưu được thì thôi */ }
+  location.reload();
+});
+
 async function api(path, opts = {}) {
+  // gửi lên máy chủ: đổi tên tiếng Anh về tên tiếng Việt
+  if (LANG === "en" && NAME_VI && opts.body) opts = { ...opts, body: trNames(opts.body, NAME_VI) };
+  const data = await apiRaw(path, opts);
+  if (data && data.names_en) {
+    NAME_EN = new Map(Object.entries(data.names_en));
+    NAME_VI = new Map(Object.entries(data.names_en).map(([vi, en]) => [en, vi]));
+  }
+  return LANG === "en" && NAME_EN ? trNames(data, NAME_EN) : data;
+}
+async function apiRaw(path, opts = {}) {
   if (STATIC) return staticApi(path, opts);
   const res = await fetch(path, {
     ...opts,
@@ -1030,6 +1062,7 @@ function paramQuery() {
 
 async function loadState() {
   state = await api("/api/state");
+  ICONS = state.icons || {};
   $("#demoBanner").hidden = !state.demo;
   renderSync(state.sync);
   $("#setDays").value = String(parseFloat(state.settings.days));
@@ -1294,7 +1327,7 @@ function renderOpps() {
     const profitCls = r.profit_per_unit > 0 ? "pos" : "neg";
     const trendCls = r.trend_pct_per_day > 0 ? "pos" : r.trend_pct_per_day < 0 ? "neg" : "";
     return `<tr class="click" data-open="${r.id}">
-      <td class="name">${esc(r.name)}<div class="hint" style="margin:0;font-weight:400">xu hướng
+      <td class="name">${icn(r.name)}${esc(r.name)}<div class="hint" style="margin:0;font-weight:400">xu hướng
         <span class="${trendCls}">${pct(r.trend_pct_per_day, 2)}</span>/ngày · ${r.samples} mẫu${r.outliers ? ` (−${r.outliers} giá ảo)` : ""}</div></td>
       <td>${badge(r.signal)}</td>
       <td class="num"><b>${fmt(r.last_price)}</b></td>
@@ -1378,7 +1411,14 @@ const card = (k, v, s, cls = "") => `<div class="card ${cls}"><div class="k">${k
 let detailBack = null;  // vào trang Chi tiết từ trang Chế tạo / Lệnh của tôi thì hiện nút quay lại
 const BACK_LABEL = { craft: "Chế tạo", trades: "Lệnh của tôi", weekday: "Thứ trong tuần" };
 // tên vật phẩm bấm được -> trang Chi tiết (chỉ món đã có giá mới nằm trong danh sách chọn)
-const itemLink = (id, name) => `<a href="#" class="item-link" data-open-item="${id}" title="Xem chi tiết giá của ${esc(name)}">${esc(name)} <span class="hint" style="font-weight:400">↗</span></a>`;
+// ảnh vật phẩm (dfloadout.gg lấy kèm trang danh sách); không có ảnh / tải lỗi thì thôi
+const ICON_BASE = "https://assets.dfloadout.gg/";
+let ICONS = {};
+const icn = (name, size = 28) => {
+  const p = ICONS[name] || (NAME_VI && ICONS[NAME_VI.get(name)]);
+  return p ? `<img class="ic" src="${esc(p.startsWith("http") ? p : ICON_BASE + p)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+};
+const itemLink = (id, name) => `<a href="#" class="item-link" data-open-item="${id}" title="Xem chi tiết giá của ${esc(name)}">${icn(name)}${esc(name)} <span class="hint" style="font-weight:400">↗</span></a>`;
 function openItemDetail(id, back) {
   const sel = $("#detailSelect");
   if (![...sel.options].some((o) => o.value === String(id))) { alert("Món này chưa có giá nào trên chợ."); return; }
@@ -1391,9 +1431,10 @@ async function loadDetail() {
   if (!id) { $("#detailTitle").textContent = "Chi tiết vật phẩm"; box.innerHTML = empty("Chọn một vật phẩm."); return; }
   const d = await api(`/api/item/${id}?${paramQuery()}`);
   const a = d.analysis;
+  bookLevels = (d.orderbook && d.orderbook.levels) || [];
   $("#detailTitle").innerHTML = (BACK_LABEL[detailBack]
       ? `<button class="btn ghost" id="detailBackBtn" type="button" style="padding:4px 12px;font-size:13px;vertical-align:3px">← Quay lại ${BACK_LABEL[detailBack]}</button> ` : "")
-    + `${esc(d.name)} ${badge(a.signal)} ${favBtn("item", d.id)}`
+    + `${icn(d.name, 44)}${esc(d.name)} ${badge(a.signal)} ${favBtn("item", d.id)}`
     + (d.is_ammo ? ` <button class="btn ghost" id="quickTrade" type="button" style="padding:4px 12px;font-size:13px;vertical-align:3px">+ Ghi lệnh mua</button>` : "");
   $("#detailBackBtn")?.addEventListener("click", () => { const back = detailBack; detailBack = null; switchTab(back); });
   if (d.is_ammo) $("#quickTrade").addEventListener("click", () => {
@@ -1416,6 +1457,7 @@ async function loadDetail() {
       ${card("Cao — vùng bán", short(a.high), levelSub(a.high_all, a.high_recent, "≥"), "sell")}
       ${card("Cao nhất", short(a.max), fmt(a.max))}
     </div>
+    <div id="bookBox">${bookPanel(d.orderbook, d.ext_id, unit)}</div>
     ${d.is_ammo ? panel("Kế hoạch lướt sóng", `Phí + cọc ${fee}% giá bán · tính trên mỗi ${unit}`, `<div class="panel-body"><div class="cards">
       ${card("Treo mua ở", short(a.buy_target), fmt(a.buy_target))}
       ${card("Treo bán ở", short(a.sell_target), fmt(a.sell_target))}
@@ -1456,8 +1498,75 @@ async function loadDetail() {
   wirePriceChart();
   wireHourChart();
   wireHourChart("wdItem");
+  wireBook(d.id, d.ext_id, unit);
 }
 $("#detailSelect").addEventListener("change", () => { detailBack = null; loadDetail(); });
+
+// --- Sổ lệnh: 8 mức giá rẻ nhất đang rao + số lượng (dfloadout.gg lấy trực tiếp từ game) ---
+// mua want cái thì phải ăn từ mức rẻ nhất lên: trung bình bao nhiêu, mức cao nhất phải trả, có đủ hàng trong 8 mức không
+function bookFill(levels, want) {
+  let left = want, cost = 0, top = null;
+  for (const [p, q] of levels) {
+    if (left <= 0) break;
+    const take = Math.min(left, q);
+    cost += take * p; left -= take; top = p;
+  }
+  const got = want - Math.max(left, 0);
+  return { got, cost, avg: got ? cost / got : null, top, short: Math.max(left, 0) };
+}
+function bookPanel(book, extId, unit) {
+  const liveBtn = !STATIC && extId
+    ? `<button class="btn ghost" id="bookLive" type="button" style="padding:4px 12px;font-size:13px">Xem ngay (trực tiếp)</button>` : "";
+  if (!book || !book.levels || !book.levels.length) {
+    return panel("Sổ lệnh — đang rao bán", "8 mức giá rẻ nhất và số lượng, dfloadout.gg lấy trực tiếp từ game",
+      `<div class="panel-body"><p class="hint" style="margin:0 0 8px">${STATIC
+        ? "Chưa có sổ lệnh của món này. Mỗi giờ app chỉ lưu sổ lệnh của món yêu thích, đạn đang bắn và đồ trong công thức yêu thích."
+        : extId ? "Chưa có sổ lệnh đã lưu — bấm để xem ngay." : "Món này không có trên dfloadout.gg nên không có sổ lệnh."}</p>${liveBtn}</div>`);
+  }
+  let cum = 0, cost = 0;
+  const rows = book.levels.map(([p, q], i) => {
+    cum += q; cost += p * q;
+    return `<tr><td class="num">${fmt(p)}${i === 0 ? ` <span class="hint">rẻ nhất</span>` : ""}</td><td class="num">${fmt(q)}</td>
+      <td class="num">${fmt(cum)}</td><td class="num">${fmt(Math.round(cost / cum))}</td></tr>`;
+  }).join("");
+  return panel("Sổ lệnh — đang rao bán",
+    `${book.live ? "Vừa lấy" : "Lấy"} lúc ${when(book.at)} · 8 mức giá rẻ nhất, dfloadout.gg lấy trực tiếp từ game (thay đổi từng phút)`,
+    `<div class="panel-body">
+      <div class="row" style="align-items:center;margin-bottom:10px">
+        <label class="field" style="width:170px"><span>Muốn mua bao nhiêu ${unit}</span>
+          <input id="bookWant" type="number" min="1" placeholder="vd 150"></label>
+        <div id="bookCalc" class="hint" style="flex:1;min-width:220px;margin:16px 0 0">Gõ số lượng để xem giá trung bình thật phải trả.</div>
+        ${liveBtn}
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Giá</th><th>Đang rao</th><th>Cộng dồn</th><th>Mua hết tới mức này: TB/${unit}</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+    </div>`);
+}
+function wireBook(itemId, extId, unit) {
+  const want = $("#bookWant");
+  if (want) want.addEventListener("input", () => {
+    const n = parseInt(want.value, 10), box = $("#bookCalc");
+    if (!(n > 0)) { box.textContent = "Gõ số lượng để xem giá trung bình thật phải trả."; return; }
+    const r = bookFill(bookLevels, n);
+    box.innerHTML = r.short
+      ? `8 mức rẻ nhất chỉ có <b>${fmt(r.got)}</b> ${unit} (thiếu ${fmt(r.short)}) — mua hết chỗ đó: TB <b>${fmt(Math.round(r.avg))}</b>/${unit}, giá cao nhất ${fmt(r.top)}.`
+      : `Mua ${fmt(n)} ${unit}: trung bình <b>${fmt(Math.round(r.avg))}</b>/${unit}, tổng <b>${fmt(Math.round(r.cost))}</b>, mức cao nhất phải trả ${fmt(r.top)}.`;
+  });
+  $("#bookLive")?.addEventListener("click", async (e) => {
+    e.target.disabled = true; e.target.textContent = "Đang lấy…";
+    try {
+      const book = await api(`/api/orderbook/${itemId}`);
+      bookLevels = book.levels;
+      $("#bookBox").innerHTML = bookPanel(book, extId, unit);
+      wireBook(itemId, extId, unit);
+    } catch (err) {
+      e.target.disabled = false; e.target.textContent = "Xem ngay (trực tiếp)";
+      $("#bookBox").insertAdjacentHTML("beforeend", `<div class="msg err">${esc(err.message)}</div>`);
+    }
+  });
+}
+let bookLevels = [];
 
 // Dữ liệu + toạ độ của biểu đồ đang hiện, để lớp rê chuột dùng (gắn sau khi HTML đã vào trang)
 let priceGeo = null;
@@ -1786,7 +1895,7 @@ function renderDash() {
   const buy = rows.filter((r) => r.verdict === "buy" || r.verdict === "consider")
     .sort((a, b) => (b.verdict === "buy") - (a.verdict === "buy") || (b.score ?? -99) - (a.score ?? -99)).slice(0, 25);
   $("#dashBuy").innerHTML = buy.length ? buy.map((r) => `<tr class="click" data-open="${r.id}">
-      <td class="name">${esc(r.name)}</td><td style="white-space:normal;min-width:110px">${dashBadge(r)}</td>
+      <td class="name">${icn(r.name)}${esc(r.name)}</td><td style="white-space:normal;min-width:110px">${dashBadge(r)}</td>
       <td class="num"><b>${fmt(r.last_price)}</b></td>
       <td class="num pos" style="white-space:normal;min-width:90px">${fmt(r.buy_target)}<div class="hint" style="margin:0;color:var(--muted)">mua quá ${fmt(Math.floor(netPerUnit(r.sell_target)))} là lỗ</div></td>
       <td class="num" style="color:var(--sell)">${fmt(r.sell_target)}</td>
@@ -1800,7 +1909,7 @@ function renderDash() {
   const sell = rows.filter((r) => r.verdict === "wait")
     .sort((a, b) => b.last_price / b.normal - a.last_price / a.normal).slice(0, 15);
   $("#dashSell").innerHTML = sell.length ? sell.map((r) => `<tr class="click" data-open="${r.id}">
-      <td class="name">${esc(r.name)}</td><td class="num"><b>${fmt(r.last_price)}</b></td><td class="num">${fmt(r.normal)}</td>
+      <td class="name">${icn(r.name)}${esc(r.name)}</td><td class="num"><b>${fmt(r.last_price)}</b></td><td class="num">${fmt(r.normal)}</td>
       <td class="num" style="color:var(--sell)">${pct((r.last_price / r.normal - 1) * 100)}</td>
       <td class="num">${fmt(r.last_price * (1 - fee / 100))}</td></tr>`).join("")
     : `<tr><td colspan="5" class="empty">Không có loại đạn nào đang đắt.</td></tr>`;
@@ -1828,7 +1937,7 @@ function renderPeak(rows) {
   $("#dashPeak").innerHTML = list.length ? list.map((r) => {
     const p = r.peak;
     return `<tr class="click" data-open="${r.id}">
-      <td class="name">${esc(r.name)}</td><td>${peakBadge(p.verdict)}</td>
+      <td class="name">${icn(r.name)}${esc(r.name)}</td><td>${peakBadge(p.verdict)}</td>
       <td class="num">${timePill(p.buy_hour, "buy")}</td>
       <td class="num">${timePill(p.sell_hour, "sell", p.next_day)}</td>
       <td class="num">${fmt(p.typical_buy)} → ${fmt(p.typical_sell)}</td>
@@ -1875,7 +1984,7 @@ function renderHours(rows) {
   $("#dashHours").innerHTML = list.length ? list.map((r) => {
     const h = r.hours;
     return `<tr class="click" data-open="${r.id}">
-      <td class="name">${esc(r.name)}</td>
+      <td class="name">${icn(r.name)}${esc(r.name)}</td>
       <td class="num">${timePill(h.buy_hour, "buy")}</td>
       <td class="num">${timePill(h.sell_hour, "sell", h.next_day)}</td>
       <td class="num">${fmt(h.buy_price)}</td><td class="num">${fmt(h.sell_price)}</td>
@@ -1897,7 +2006,7 @@ function renderLoot(items) {
   const rows = items.filter((r) => (q ? r.name.toLowerCase().includes(q) : lootAdvice(r) === "sell"))
     .sort((a, b) => vsNormal(b) - vsNormal(a)).slice(0, q ? 50 : 20);
   $("#dashLoot").innerHTML = rows.length ? rows.map((r) => `<tr class="click" data-open="${r.id}">
-      <td class="name">${esc(r.name)}</td><td>${lootBadge(lootAdvice(r))}${lootAdvice(r) !== "unknown" || !r.ext_id ? ""
+      <td class="name">${icn(r.name)}${esc(r.name)}</td><td>${lootBadge(lootAdvice(r))}${lootAdvice(r) !== "unknown" || !r.ext_id ? ""
         : r.no_history ? `<div class="hint" style="margin:2px 0 0;white-space:normal">dfloadout không có lịch sử món này, app đang tự tích luỹ giá</div>`
         : ` <button class="btn ghost" style="padding:2px 8px;font-size:12px" data-fetch-hist="${r.id}">Lấy lịch sử</button>`}</td>
       <td class="num"><b>${fmt(r.last_price)}</b></td><td class="num">${fmt(r.normal)}</td>
@@ -2173,7 +2282,7 @@ function renderOffice() {
       <td class="num">${fmt(t.buy)}</td><td class="num">${fmt(t.sell)}</td>
       <td class="num"><b>${money(t.profit)}</b></td><td class="num ${t.ret > 0 ? "pos" : "neg"}">${pct(t.ret)}</td></tr>`).join("");
     return `<tr class="click" data-office="${r.id}">
-        <td class="name">${open ? "▾" : "▸"} ${esc(r.name)}</td><td>${peakBadge(w.verdict)}</td>
+        <td class="name">${open ? "▾" : "▸"} ${icn(r.name)}${esc(r.name)}</td><td>${peakBadge(w.verdict)}</td>
         <td class="num">${timePill(w.buy_hour, "buy")} → ${timePill(w.sell_hour, "sell")}
           <div class="hint" style="margin:2px 0 0">${fmt(w.typical_buy)} → ${fmt(w.typical_sell)}</div></td>
         <td class="num"><b>${money(w.median_profit)}</b></td>
@@ -2349,7 +2458,7 @@ function renderCompare() {
       <thead><tr><th>Món</th><th>Thời gian chế</th><th>Lời 1 lần · ROI</th><th>Lời / giờ chế</th>
         <th style="white-space:normal;min-width:150px">Chỉ chế món này: số lần · bắt đầu lúc</th><th>Lời / ngày</th><th>Số ngày có lời</th></tr></thead><tbody>
       ${rows.map(({ r, o, p }) => `<tr class="click" data-cc-open="${r.id}">
-        <td class="name">${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
+        <td class="name">${icn(r.output)}${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
           <div style="margin-top:3px">${craftBadge(r.analysis.verdict)}${top && r.id === top.r.id && rows.length > 1 ? ` <span class="badge v-buy">lời/ngày cao nhất</span>` : ""}</div></td>
         <td class="num">${fmtDur(r.craft_minutes)}</td>
         <td class="num ${o.profit > 0 ? "pos" : "neg"}"><b>${money(o.profit)}</b><div style="font-size:12px">${pct(o.ret)}</div></td>
@@ -2523,7 +2632,7 @@ function renderWebRecipes() {
     const status = !out.on_market ? `<span class="hint" style="margin:0">Thành phẩm chưa có trên chợ VN</span>`
       : !dur ? `<span class="hint" style="margin:0">Cần xưởng Lv.${r.required_level}</span>`
       : `<button class="btn${r.existing_id ? " ghost" : ""}" type="button" data-wr-import="${r.key}">${r.existing_id ? "Thay công thức đang có" : "Nhập"}</button>`;
-    return `<tr><td class="name">${esc(wrName(out))} <span class="hint" style="font-weight:400">×${fmt(r.qty)}</span>
+    return `<tr><td class="name">${icn(wrName(out))}${esc(wrName(out))} <span class="hint" style="font-weight:400">×${fmt(r.qty)}</span>
         <div class="hint" style="margin:0;font-weight:400">${esc([...new Set([out.vi ? out.en : null, out.cn].filter((n) => n && n !== wrName(out)))].join(" · "))}</div>
         ${r.existing_id ? `<span class="badge v-consider">đã có trong app</span>` : ""}</td>
       <td class="num">${esc(r.workshop_name)}<div class="hint" style="margin:0">cần Lv.${r.required_level}</div></td>
@@ -2800,7 +2909,7 @@ function renderTarget() {
     <thead><tr><th>Chế loại</th><th>Bán đạn chế lúc (giá cao nhất) · lời mỗi lần</th><th style="white-space:normal;min-width:110px">Tiền lời đổi được (viên ${esc(t.name)})</th>
       <th style="white-space:normal">${own ? `So với 1 lần chế ${esc(t.name)}` : `Bán rồi mua ${esc(t.name)}`} (gồm tiền chế)</th></tr></thead><tbody>
     ${rows.map((x) => `<tr class="click" data-target-open="${x.r.id}">
-      <td class="name">${esc(x.r.output)} <span class="hint" style="font-weight:400">×${fmt(x.r.output_qty)} · ${fmtDur(x.r.craft_minutes)}</span>
+      <td class="name">${icn(x.r.output)}${esc(x.r.output)} <span class="hint" style="font-weight:400">×${fmt(x.r.output_qty)} · ${fmtDur(x.r.craft_minutes)}</span>
         <div style="margin-top:3px">${craftBadge(x.r.analysis.verdict)}${x.c.self ? ` <span class="badge v-consider">chính là đạn bạn bắn</span>` : ""}</div>
         ${swapShort(x.c, t)}</td>
       <td class="num" style="white-space:normal;min-width:170px">${timePill(x.o.sell_hour, "sell")} <b>${money(x.o.profit)}</b>
@@ -2827,7 +2936,7 @@ $("#targetResult").addEventListener("click", (e) => {
 
 function craftRow(r) {
   const a = r.analysis, open = craftOpen.has(r.id);
-  const head = `<td class="name">${open ? "▾" : "▸"} ${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
+  const head = `<td class="name">${open ? "▾" : "▸"} ${icn(r.output)}${esc(r.output)} <span class="hint" style="font-weight:400">×${fmt(r.output_qty)}</span>
     <div class="hint" style="margin:0;font-weight:400">${esc(r.workshop_name)} · ${fmtDur(r.craft_minutes)}</div>
     ${a.ok ? `<div style="margin-top:4px">${craftBadge(a.verdict)}</div>` : ""}</td>`;
   if (!a.ok) return `<tr class="click" data-craft="${r.id}">${head}<td colspan="5" style="text-align:left;white-space:normal">
@@ -2862,7 +2971,7 @@ function craftDetail(r) {
   const mats = a.materials.map((m) => {
     const p = matHour[m.name] || {};
     return `<tr class="click" data-open-item="${m.item_id}" title="Xem chi tiết giá của ${esc(m.name)}">
-    <td class="name">${esc(m.name)} <span class="hint" style="font-weight:400">↗</span>${m.manual
+    <td class="name">${icn(m.name)}${esc(m.name)} <span class="hint" style="font-weight:400">↗</span>${m.manual
       ? (m.price_note ? `<div class="hint" style="font-weight:400;margin:2px 0 0">${esc(m.price_note)}</div>` : ` <span class="hint">(giá tự nhập)</span>`)
       : !m.hourly ? ` <span class="hint">(chưa có giá theo giờ)</span>` : ""}</td>
     <td class="num">${fmt(m.qty)}</td>
@@ -3175,6 +3284,11 @@ function drawShare() {
         const vs = it.normal ? (it.last_price / it.normal - 1) * 100 : null;
         text(`Giá gần nhất ${fmt(it.last_price)}${vs != null ? ` (${pct(vs)} so với bình thường)` : ""}`, IX, inner + 26, 24, T.muted);
         inner += 44;
+      }
+      const ob = it.orderbook;
+      if (ob && ob.levels && ob.levels.length) {  // sổ lệnh: 3 mức rẻ nhất đang rao lúc lấy
+        inner += 30 * wrap(`Đang rao lúc ${when(ob.at)}: ` + ob.levels.slice(0, 3).map(([p, q]) => `${fmt(p)} (${short(q)} cái)`).join(" · "),
+          IX, inner + 26, IW, 24, T.muted) + 14;
       }
       inner += hourBars(it.hour_profile, it.normal, IX + 40, inner + 10, IW - 40, 150, w?.buy_hour, w ? w.sell_hour : it.priciest_hour) + 18;
       it._h = inner - top;  // lượt đo ghi lại chiều cao thẻ, lượt vẽ dùng để vẽ khung

@@ -154,6 +154,45 @@ class SyncTest(unittest.TestCase):
         self.sync.save([(i, t.replace(minute=0), p, s) for i, t, p, s in rows])
         self.assertEqual(self.sync.needs_history(["111", "222", "333"], now=now), ["222", "333"])
 
+    def test_orderbook_parse_save_and_rediscover(self):
+        book = ('<ol class="ai-panel ai-orders"><li class="ai-order--low ai-order"><span class="ai-order-price">'
+                '<i aria-hidden="true" class="ds-coin"></i>4.657</span><span class="ai-order-qty">220</span></li>'
+                '<li class="ai-order"><span class="ai-order-price"><i class="ds-coin"></i>4.712</span>'
+                '<span aria-hidden="true" class="ai-order-track"><span style="width:3%" class="ai-order-bar"></span></span>'
+                '<span class="ai-order-qty">3.998</span></li></ol>')
+        self.assertEqual(dfloadout.parse_orderbook(book), [(4657, 220), (4712, 3998)])
+        self.sync.item_for("37260500001", "4,6x30mm AP SX")
+        calls = []
+
+        def get(path):
+            calls.append(path)
+            if "loadOrderBook_old" in path:  # tên cũ: dfloadout báo lỗi
+                raise dfloadout.NotFound("404")
+            if path.startswith("/cho-dau-gia/"):
+                return '<script type="module" src="/bundle-AbC123.js"></script>'
+            if path == "/bundle-AbC123.js":
+                return 'fetch(`/_l5e/action/loadOrderBook_new9?` + new URLSearchParams(e))'
+            return book
+        self.sync.get = get
+        old = dfloadout.Sync.orderbook_action
+        dfloadout.Sync.orderbook_action = "loadOrderBook_old"
+        try:
+            got = self.sync.orderbook("37260500001")
+        finally:
+            dfloadout.Sync.orderbook_action = old
+        self.assertEqual(got["levels"], [[4657, 220], [4712, 3998]])
+        self.assertIn("/_l5e/action/loadOrderBook_new9?id=37260500001&condition=0", calls)
+        iid = self.store.query("SELECT item_id FROM ext_items WHERE ext_id = '37260500001'")[0]["item_id"]
+        self.assertEqual(app.orderbook_for(self.store, iid)["levels"], [[4657, 220], [4712, 3998]])
+
+    def test_orderbook_ids_favorites_target_recipes(self):
+        a = self.sync.item_for("1", "Món yêu thích")
+        self.sync.item_for("2", "Đạn đang bắn")
+        self.sync.item_for("3", "Không liên quan")
+        self.store.set_favorite("item", a)
+        self.store.save_settings({"target_item": "Đạn đang bắn"})
+        self.assertEqual(sorted(self.sync.orderbook_ids()), ["1", "2"])
+
     def test_warns_when_layout_changed(self):
         logs = []
         self.sync.log = logs.append
