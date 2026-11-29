@@ -3,7 +3,7 @@
     py static_export.py --db market.db --out _site_data
 
 Dùng lại đúng các đường /api/... của app.py (cùng cách tính), với cài đặt đang lưu trong dữ liệu:
-    <out>/main.json            các trang tổng quan, lệnh, giờ hành chính, thứ, chế tạo, ảnh Messenger, cơ hội
+    <out>/main.json            các trang tổng quan, lệnh, giờ hành chính, thứ, chế tạo, cơ hội
     <out>/item-<id>.json       chi tiết từng vật phẩm (chỉ món có giá trong khung thời gian)
 """
 import argparse
@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 
 import app
 
-PAGES = ["state", "analysis", "window", "favorites", "weekday", "share", "recipes", "trades", "dashboard"]
+PAGES = ["state", "analysis", "window", "favorites", "weekday", "recipes", "trades", "dashboard"]
 
 
 class _Capture(app.Handler):

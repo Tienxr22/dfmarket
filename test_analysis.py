@@ -337,19 +337,12 @@ class ImportTest(unittest.TestCase):
         c.close()
         shutil.rmtree(folder)
 
-    def test_favorites_and_share(self):
-        t0 = datetime(2026, 10, 1)
-        for d in range(5):  # rẻ 9h, đắt 21h trong 5 ngày
-            for h in range(24):
-                self.store.add_price("Đạn A", 130 if h == 21 else 90 if h == 9 else 100,
-                                     observed_at=(t0 + timedelta(days=d, hours=h)).isoformat())
+    def test_favorites(self):
+        self.store.add_price("Đạn A", 100, observed_at=datetime(2026, 10, 1).isoformat())
         iid = self.store.items()[0]["id"]
         self.store.set_favorite("item", iid)
         self.store.set_favorite("item", iid)  # bấm 2 lần không bị trùng
         self.assertEqual(len(self.store.favorites()), 1)
-        share = app.build_share(self.store, days=3650, fee_rate=0.132, min_samples=5)
-        w = share["items"][0]["window"]
-        self.assertEqual((w["buy_hour"], w["sell_hour"], w["verdict"]), (9, 21, "profit"))
         self.store.execute("DELETE FROM items WHERE id = ?", (iid,))
         self.assertEqual(self.store.favorites(), [])  # món đã xoá thì không còn trong yêu thích
         with self.assertRaises(ValueError):

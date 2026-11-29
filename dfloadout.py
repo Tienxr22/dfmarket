@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS orderbooks (
     levels TEXT NOT NULL
 );
 """
-# món cần sổ lệnh mỗi giờ (cho trang chỉ xem / ảnh Messenger): món yêu thích, đạn đang bắn, đồ trong công thức yêu thích
+# món cần sổ lệnh mỗi giờ (cho trang chỉ xem): món yêu thích, đạn đang bắn, đồ trong công thức yêu thích
 _ORDERBOOK_SQL = """SELECT DISTINCT e.ext_id FROM ext_items e WHERE e.item_id IN (
     SELECT ref_id FROM favorites WHERE kind = 'item'
     UNION SELECT output_item_id FROM recipes WHERE id IN (SELECT ref_id FROM favorites WHERE kind = 'recipe')

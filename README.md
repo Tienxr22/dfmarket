@@ -12,7 +12,7 @@ Trình duyệt sẽ tự mở http://127.0.0.1:8765. Tắt bằng Ctrl+C trong c
 
 **Xem trên điện thoại mà không cần bật máy nhà (miễn phí):** trang chỉ xem trên GitHub theo
 [deploy/HUONG-DAN-GITHUB.md](deploy/HUONG-DAN-GITHUB.md). Mỗi giờ GitHub tự lấy giá, tính toán và đăng lại trang (mã hoá bằng
-mật khẩu). Xem được mọi tab, kể cả ảnh Messenger; ghi lệnh / sửa công thức / yêu thích thì làm trên máy nhà rồi chạy
+mật khẩu). Xem được mọi tab; ghi lệnh / sửa công thức / yêu thích thì làm trên máy nhà rồi chạy
 `deploy\github-day-du-lieu.bat`. Bên trong: `static_export.py` xuất số liệu các trang, `deploy/web-tinh.mjs` mã hoá và dựng
 trang, `.github/workflows/cap-nhat.yml` chạy mỗi giờ.
 
@@ -48,7 +48,7 @@ có giá Chợ đấu giá của **server Garena VN** (họ ghi là lấy trực
   Bỏ theo dõi: `py dfloadout.py bo-theo-doi <ID>`.
 - **Tự động mỗi giờ:** nháy đúp `dat-lich.bat` (mặc định bắt đầu 06:00 rồi mỗi giờ một lần, đổi giờ bắt đầu bằng `dat-lich.bat 07:00`).
   Windows chạy ẩn (chỉ khi máy bật), máy tắt đúng giờ thì chạy bù khi bật lại, lần trước chưa xong thì bỏ qua lần sau.
-  Kết quả ghi trong `lay-du-lieu.log`. Nhờ vậy lúc tạo ảnh Messenger trước khi đi làm, giá đã mới.
+  Kết quả ghi trong `lay-du-lieu.log`.
 - **Luôn có giá mới:** mỗi lần cập nhật (app, nút Cập nhật ngay, hay lịch Windows), app tự cho **mọi loại đạn, mọi nguyên liệu và
   thành phẩm trong công thức chế tạo, mọi món yêu thích** vào danh sách theo dõi rồi lấy lịch sử từng giờ. App để mở cả ngày thì
   cứ giá cũ hơn 1 giờ là tự cập nhật.
@@ -78,36 +78,21 @@ Có ở: cột **Treo 24h** tab Cơ hội kiếm lời (ghi "mua ≤ X → treo 
 **Đồ chế tạo treo 24 giờ:** chế xong treo bán ngay thay vì canh đúng giờ đắt. App thử mọi lúc trong lịch sử: treo giá L thì
 24 giờ sau đó giá chợ có lúc lên ≥ L không, rồi chọn giá treo cho lãi kỳ vọng cao nhất (không bán được thì mất cọc, vẫn giữ
 hàng bán lại giá thường). Hiện giá treo mỗi viên/cái, khả năng bán được, lời mỗi lần chế và so với canh bán đúng giờ — ở bảng
-công thức, chi tiết công thức, bảng **Đạn tôi đang bắn** và trong **ảnh gửi Messenger**.
+công thức, chi tiết công thức và bảng **Đạn tôi đang bắn**.
 
-## Tab Ảnh gửi Messenger
+## Món yêu thích
 
-Chọn **món yêu thích** (gõ tên ở trang này, hoặc bấm **☆ Thêm yêu thích** ở trang Chi tiết) và tích các **công thức chế tạo**
-muốn đưa vào. App vẽ một ảnh dọc khổ điện thoại (rộng 1080px), mỗi món một thẻ:
-
-- **MUA lúc … / BÁN lúc …** theo khung giờ của bạn (trang Mua giờ hành chính), giá thường gặp, lời mỗi viên sau phí + cọc,
-  số ngày có lời, kết luận Có lãi / Hên xui / Lỗ, giá gần nhất.
-- **Biểu đồ giá theo giờ**: cột xanh = rẻ hơn bình thường, cam = đắt hơn; tô xanh giờ bạn mua được, tô cam giờ bán;
-  cột giờ mua và giờ bán có viền.
-- **Ngưỡng giá để kiểm tra lúc mua**: "Lúc 08:00 xem giá: ≤ X nên mua · tối đa Y (cao hơn là hết lời)". X là giá thường gặp
-  lúc đó, Y là giá mua mà bán lúc giờ bán (sau phí + cọc) chỉ vừa hoà vốn. Kèm dòng treo 24h (mua ≤ … rồi treo ngay …).
-- Công thức: mua nguyên liệu nào lúc mấy giờ, mỗi nguyên liệu **1 cái ≤** bao nhiêu thì mua (giá thường gặp lúc đó),
-  bán thành phẩm lúc mấy giờ, hoặc chế xong treo 24h giá bao nhiêu, lời mỗi lần chế, đổi được mấy
-  viên đạn đang bắn, biểu đồ giá bán thành phẩm theo giờ.
-- Dòng đầu ảnh: đạn bạn đang bắn, mua lúc mấy giờ, giá tốt, 1 lần chế bao nhiêu viên và tiền chế; dòng kết luận so với
-  1 lần chế đạn đó. Mỗi thẻ công thức đạn ghi tiền bán, tiền mua, tiền chế và kết luận (GIỮ LẠI / NÊN BÁN RỒI MUA LẠI / …).
-
-Nút **Sao chép ảnh** rồi dán (Ctrl+V) vào Messenger trên máy tính, hoặc **Tải ảnh (PNG)** về thư mục Downloads.
-Chọn **Nền tối / Nền sáng** cho ảnh.
+Bấm **☆ Thêm yêu thích** ở trang Chi tiết (món) hoặc chi tiết công thức. Mỗi giờ app lưu sổ lệnh của các món
+này và nguyên liệu của công thức yêu thích.
 
 ## Sổ lệnh, ảnh vật phẩm, tên tiếng Anh
 
 - **Sổ lệnh** (trang Chi tiết): 8 mức giá rẻ nhất đang rao + số lượng, dfloadout.gg lấy trực tiếp từ game. Gõ số lượng muốn
   mua để xem giá trung bình thật phải trả (ăn qua nhiều mức giá). Trên máy tính có nút **Xem ngay (trực tiếp)**; mỗi giờ app lưu
-  sổ lệnh của món yêu thích, đạn đang bắn và đồ trong công thức yêu thích (trang chỉ xem và ảnh Messenger dùng bản lưu này).
+  sổ lệnh của món yêu thích, đạn đang bắn và đồ trong công thức yêu thích (trang chỉ xem dùng bản lưu này).
   Đây không phải API công khai: tên endpoint đổi khi dfloadout cập nhật trang, app tự dò lại từ mã trang.
 - **Ảnh vật phẩm**: lấy kèm trang danh sách của dfloadout.gg (không tốn thêm lượt tải), hiện cạnh tên món ở các bảng.
-- **Tên tiếng Anh**: nút **EN / VI** trên thanh trên cùng đổi tên vật phẩm ở mọi trang (kể cả ảnh Messenger). Tên tiếng Anh theo
+- **Tên tiếng Anh**: nút **EN / VI** trên thanh trên cùng đổi tên vật phẩm ở mọi trang. Tên tiếng Anh theo
   mã game (`data/ten-tieng-anh.json`, khoảng 70% số món); món không có tên Anh thì giữ tên Việt.
 
 ## Tab Chế tạo (Black Site)
@@ -134,7 +119,7 @@ Khi lưu, app cho nguyên liệu và thành phẩm vào danh sách theo dõi và
 - **Chế ngay bây giờ:** lời/lỗ theo giá hiện tại.
 - **Thử lại từng ngày:** mua nguyên liệu lúc giờ đã chọn, chế xong, bán ở giờ bán lần đầu sau khi xong — lời/lỗ từng ngày.
 - **Giá chợ hiện tại:** giá treo gợi ý tính theo giá thường gặp nhiều ngày qua. Nếu giá chợ lúc cập nhật gần nhất đang cao hơn
-  (giá mấy hôm nay đang lên), app ghi rõ giá chợ và nhắc treo theo giá chợ, đừng treo thấp hơn (trên trang và trong ảnh Messenger).
+  (giá mấy hôm nay đang lên), app ghi rõ giá chợ và nhắc treo theo giá chợ, đừng treo thấp hơn.
 
 ### Nhập công thức có sẵn từ web
 
@@ -183,7 +168,7 @@ phụ kiện) và xếp **lịch chế lặp lại** cho lời mỗi ngày cao n
 - **Mức giá cần mua có khả thi không**: khi đang lỗ/thiệt, app tính giá đạn đang dùng phải xuống dưới bao nhiêu thì mới có lãi
   (hoặc mới lợi hơn), rồi xem lịch sử giá thấp nhất từng ngày trong giờ mua. Chưa ngày nào xuống tới mức đó → ghi rõ
   **lỗ luôn / thiệt luôn** (vd cần AP SX dưới 3.225 nhưng 8 ngày qua thấp nhất 4.877). Từng có → ghi "N/M ngày từng có, canh
-  hôm giá rẻ". Có cả trong ảnh gửi Messenger.
+  hôm giá rẻ".
 - Cột **Tiền lời đổi được**: tiền lời 1 lần chế mua được bao nhiêu viên đạn bắn, và mỗi giờ chế.
 - Chưa nhập công thức chế đạn đang dùng thì mỗi loại tạm mua lại bằng số viên chế được.
 

@@ -5,7 +5,7 @@ name: Cap nhat gia
 
 on:
   schedule:
-    - cron: "23 * * * *"   # phút 23 mỗi giờ (đầu giờ GitHub hay quá tải, chạy trễ)
+    - cron: "37 * * * *"   # phút 37 mỗi giờ (đầu giờ GitHub hay quá tải, chạy trễ)
   workflow_dispatch:       # bấm "Run workflow" để chạy ngay
     inputs:
       nhap_cong_thuc:
@@ -115,6 +115,13 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
+      # GitHub tắt lịch chạy của kho công khai sau 60 ngày không có thay đổi: gần tới hạn thì bật lại (chỉ khi đó, không gọi mỗi giờ)
       - name: Giu lich chay
         if: always()
-        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/cap-nhat.yml/enable" || true
+        run: |
+          last=$(git log -1 --format=%ct 2>/dev/null || echo 0)
+          if [ $(( $(date +%s) - last )) -gt $(( 40 * 86400 )) ]; then
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/cap-nhat.yml/enable" || true
+          else
+            echo "Thay đổi gần nhất chưa quá 40 ngày, chưa cần bật lại lịch."
+          fi

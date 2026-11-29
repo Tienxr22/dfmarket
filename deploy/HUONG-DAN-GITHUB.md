@@ -1,10 +1,9 @@
 # Trang chỉ xem trên GitHub (miễn phí, không cần bật máy ở nhà)
 
-Mỗi giờ (khoảng phút 23), máy của GitHub tự lấy giá mới từ dfloadout.gg, tính toán y như app ở nhà rồi đăng lại trang web
+Mỗi giờ (khoảng phút 37), máy của GitHub tự lấy giá mới từ dfloadout.gg, tính toán y như app ở nhà rồi đăng lại trang web
 `https://<tên-bạn>.github.io/<tên-kho>/`. Mở trên điện thoại ở đâu cũng được, cần mật khẩu.
 
-- **Xem được hết**: Tổng quan, Lệnh của tôi, Mua giờ hành chính, Thứ trong tuần, Chế tạo, Ảnh Messenger (sao chép / tải ảnh),
-  Cơ hội kiếm lời, Chi tiết vật phẩm.
+- **Xem được hết**: Tổng quan, Lệnh của tôi, Mua giờ hành chính, Thứ trong tuần, Chế tạo, Cơ hội kiếm lời, Chi tiết vật phẩm.
 - **Không sửa được trên web**: ghi lệnh / đã bán, công thức, yêu thích, cài đặt (khung ngày, phí, khung giờ), nhập giá, đọc ảnh.
   Làm trên máy nhà rồi chạy `deploy\github-day-du-lieu.bat` — web có số liệu mới trong vòng 1 giờ.
 - Số liệu trên web và file dữ liệu cất trên GitHub đều **mã hoá bằng mật khẩu của bạn**. Kho phải để công khai (GitHub chỉ cho
@@ -51,7 +50,7 @@ Từ đó trang tự cập nhật mỗi giờ. Thấy nút **Có số liệu m�
 
 | Việc | Làm gì |
 |---|---|
-| Xem giá, ảnh Messenger khi đi làm | Mở trang web |
+| Xem giá khi đi làm | Mở trang web |
 | Ghi lệnh mua, sửa công thức, yêu thích, đổi cài đặt | Làm trong app trên máy nhà, xong chạy `deploy\github-day-du-lieu.bat` |
 | Bật máy nhà, muốn có giá GitHub đã lấy lúc máy tắt | Tắt app, chạy `deploy\github-lay-du-lieu.bat` (bản cũ được sao lưu vào `backups\`) |
 | App ở nhà được sửa code | Chạy lại `deploy\github-code.bat` (không cần link nữa) |

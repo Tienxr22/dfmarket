@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS recipe_materials (
     qty INTEGER NOT NULL,
     manual_price INTEGER
 );
--- món / công thức yêu thích, để gom thành ảnh gửi Messenger
+-- món / công thức yêu thích (lấy sổ lệnh mỗi giờ, đánh dấu ★ trên trang)
 CREATE TABLE IF NOT EXISTS favorites (
     kind TEXT NOT NULL,          -- 'item' | 'recipe'
     ref_id INTEGER NOT NULL,
@@ -864,41 +864,6 @@ def import_all_web_recipes(store, level=3, log=print):
     return res
 
 
-def build_share(store, days, fee_rate, min_samples):
-    """Gom các món / công thức yêu thích thành dữ liệu cho ảnh gửi Messenger (kế hoạch theo khung giờ của người dùng)."""
-    s = store.settings()
-    b0, b1, su = (int(float(s[k])) for k in ("buy_from", "buy_to", "sell_until"))
-    since = (datetime.now() - timedelta(days=days)).isoformat(timespec="seconds")
-    favs = store.favorites()
-    hours, dep = list24_params(store)
-    items = []
-    for f in (f for f in favs if f["kind"] == "item"):
-        row = store.query("""SELECT i.id, i.name, e.category FROM items i LEFT JOIN ext_items e ON e.item_id = i.id
-                             WHERE i.id = ?""", (f["ref_id"],))[0]
-        pts = [(datetime.fromisoformat(h["observed_at"]), h["price"]) for h in store.history(row["id"], since)]
-        clean = clean_points(pts)
-        a = analysis.analyze(pts, fee_rate, min_samples) if pts else {"signal": "insufficient"}
-        items.append({"id": row["id"], "name": row["name"], "is_ammo": is_ammo(row["category"]),
-                      "last_price": a.get("last_price"), "normal": a.get("normal"), "signal": a.get("signal"),
-                      "low": a.get("low"),
-                      "priciest_hour": a.get("priciest_hour"), "cheapest_hour": a.get("cheapest_hour"),
-                      "hour_profile": a.get("hour_profile") or {},  # cho biểu đồ giá theo giờ trong ảnh
-                      "window": analysis.best_in_window(clean, fee_rate, b0, b1, su) if clean else None,
-                      "list24": analysis.list_24h(clean, fee_rate, dep, hours, max_buy=a.get("low"))
-                                if clean and a.get("low") else None,
-                      "orderbook": orderbook_for(store, row["id"])})
-    fav_recipes = {f["ref_id"] for f in favs if f["kind"] == "recipe"}
-    all_recipes = build_recipes(store, days, fee_rate, b0, b1, su)
-    recipes = [r for r in all_recipes if r["id"] in fav_recipes]
-    target = target_info(store, days)
-    if target and not target.get("missing"):
-        target["own"] = next((r for r in all_recipes if r["output_item_id"] == target["id"] and r["workshop"] == "ammo"
-                              and r["analysis"].get("ok")), None)
-    last = store.query("SELECT MAX(observed_at) AS t FROM prices")[0]["t"]
-    return {"items": items, "recipes": recipes, "target": target, "buy_from": b0, "buy_to": b1, "sell_until": su,
-            "fee_pct": round(fee_rate * 100, 2), "days": days, "data_time": last}
-
-
 def target_info(store, days):
     """Loại đạn người dùng đang bắn: mua giờ nào (trong giờ hành chính) thì rẻ nhất, giá lúc đó bao nhiêu."""
     s = store.settings()
@@ -1096,9 +1061,6 @@ class Handler(BaseHTTPRequestHandler):
         elif u.path == "/api/weekday":
             days, _, _ = read_params(st, q)
             self.json(build_weekday(st, days))
-        elif u.path == "/api/share":
-            days, fee, min_samples = read_params(st, q)
-            self.json(build_share(st, days, fee, min_samples))
         elif u.path == "/api/recipes":
             days, fee, _ = read_params(st, q)
             s = st.settings()
