@@ -33,7 +33,9 @@ DEFAULT_SETTINGS = {"fee_pct": "10.2", "deposit_pct": "3", "days": "7", "min_sam
                     # trang "Mua giờ hành chính": mua trong [buy_from, buy_to] giờ, bán trước sell_until giờ (24 = nửa đêm)
                     "buy_from": "8", "buy_to": "17", "sell_until": "24",
                     # trang Chế tạo: loại đạn đang dùng để bắn và số viên cần mua (chế đạn bán lấy tiền mua đạn này)
-                    "target_item": "", "target_qty": "0"}
+                    "target_item": "", "target_qty": "0",
+                    # tự xoá giá cũ hơn bấy nhiêu ngày sau mỗi lần cập nhật (0 = không xoá); luôn giữ ít nhất bằng khung thời gian
+                    "keep_days": "90"}
 TEXT_SETTINGS = {"target_item"}  # cài đặt là chữ, không phải số
 
 SCHEMA = """
@@ -141,6 +143,22 @@ class Store:
                     float(values[key])  # kiểm tra là số
                     value = str(values[key])
                 self.execute("INSERT OR REPLACE INTO settings(key, value) VALUES (?, ?)", (key, value))
+
+    def prune_prices(self, now=None):
+        """Xoá giá cũ hơn keep_days ngày (không ít hơn khung thời gian đang xem), thu nhỏ file khi xoá nhiều.
+        Chỉ xoá bảng giá: lệnh của tôi, công thức, yêu thích, cài đặt giữ nguyên. Trả về số giá đã xoá."""
+        s = self.settings()
+        keep = float(s.get("keep_days") or 0)
+        if keep <= 0:
+            return 0
+        keep = max(keep, float(s.get("days") or 0))
+        cutoff = ((now or datetime.now()) - timedelta(days=keep)).isoformat(timespec="seconds")
+        with self.lock, self.conn:
+            n = self.conn.execute("DELETE FROM prices WHERE observed_at < ?", (cutoff,)).rowcount
+        if n >= 5000:  # trả lại chỗ trống cho ổ đĩa / file mã hoá trên GitHub nhẹ hơn
+            with self.lock:
+                self.conn.execute("VACUUM")
+        return n
 
     # --- dữ liệu giá ---
     def item_id(self, name):
@@ -459,8 +477,10 @@ class SyncRunner:
             books = sync.orderbook_ids()  # sổ lệnh của món yêu thích / đạn đang bắn / đồ trong công thức yêu thích
             self.phase, self.done, self.total = "orderbook", 0, len(books)
             sync.update_orderbooks(books)
+            pruned = self.store.prune_prices()  # giá cũ hơn số ngày giữ (tab Dữ liệu)
             self.message = (f"Đã cập nhật {seen} vật phẩm, {added + hist_added} giá mới"
-                            + (f" ({failed} món theo dõi bị lỗi)" if failed else ""))
+                            + (f" ({failed} món theo dõi bị lỗi)" if failed else "")
+                            + (f", xoá {pruned} giá cũ" if pruned else ""))
         except Exception as e:  # mất mạng, trang đổi giao diện...: báo lên giao diện
             self.error = f"Không lấy được giá từ dfloadout.gg: {e}"
         finally:

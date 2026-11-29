@@ -841,8 +841,13 @@ details.explain p { margin: 10px 0 0; }
   <div class="panel">
     <div class="panel-head">
       <div><h3>Lịch sử giá đã lưu</h3>
-        <p class="hint">Mọi giá lấy về đều được giữ lại trong <b>market.db</b> trên máy bạn, không bao giờ tự xoá —
-          kể cả khi dfloadout.gg xoá dữ liệu cũ. Mỗi ngày app còn sao lưu thêm một bản vào thư mục <b>backups</b> (giữ 14 bản gần nhất).</p></div>
+        <p class="hint">Giá lấy về được giữ trong <b>market.db</b> (kể cả khi dfloadout.gg xoá dữ liệu cũ); giá cũ hơn số ngày chọn bên dưới
+          tự xoá sau mỗi lần cập nhật cho file gọn, không ít hơn khung thời gian đang xem. Lệnh của tôi, công thức, yêu thích không bị xoá.
+          Mỗi ngày app còn sao lưu thêm một bản vào thư mục <b>backups</b> (giữ 14 bản gần nhất).</p>
+        <label class="no-static" style="display:inline-flex;gap:8px;align-items:center;margin-top:6px">Giữ giá
+          <select id="setKeep"><option value="30">30 ngày</option><option value="60">60 ngày</option><option value="90">90 ngày (nên dùng)</option>
+            <option value="180">180 ngày</option><option value="365">1 năm</option><option value="0">Không xoá</option></select></label>
+        <span id="keepMsg" class="msg" style="display:inline-block;margin-left:8px"></span></div>
       <button class="btn" type="button" data-watch-ammo-craft>Lấy lịch sử từng giờ: đạn + đồ chế tạo</button>
     </div>
     <div class="panel-body"><div class="cards" id="storageInfo"></div></div>
@@ -1077,12 +1082,21 @@ function renderRecent() {
 
 function renderStorage() {
   const s = state.storage || {}, sync = state.sync || {};
+  if (document.activeElement !== $("#setKeep")) $("#setKeep").value = String(parseInt(state.settings.keep_days ?? "90", 10));
   $("#storageInfo").innerHTML = `
     ${card("Giá đã lưu", fmt(s.prices), s.first ? `từ ${when(s.first)}` : "chưa có")}
     ${card("Đang theo dõi từng giờ", fmt(sync.watched), "món (đạn + đồ chế tạo nếu đã bấm nút)")}
     ${card("Bản sao lưu", fmt(s.count), s.latest ? `mới nhất: ${esc(s.latest)}` : "chưa có")}
     ${card("Thư mục sao lưu", `<span style="font-size:12px;font-weight:500;word-break:break-all">${esc(s.folder || "—")}</span>`, "")}`;
 }
+$("#setKeep").addEventListener("change", async () => {
+  const msg = $("#keepMsg");
+  try {
+    const r = await api("/api/settings", { method: "POST", body: { keep_days: $("#setKeep").value } });
+    state.settings = r.settings || state.settings;
+    msg.className = "msg ok"; msg.textContent = "Đã lưu — áp dụng từ lần cập nhật tới.";
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+});
 // nút "Lấy lịch sử từng giờ: đạn + đồ chế tạo" (tab Dữ liệu và tab Chế tạo)
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-watch-ammo-craft]");

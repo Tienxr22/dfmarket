@@ -541,6 +541,9 @@ def main():
                 log(f"Sổ lệnh (8 mức giá rẻ nhất đang rao): {ok}/{len(books)} món" + (f", {failed} lỗi" if failed else "") + ".")
             else:
                 log("Chưa theo dõi món nào. Thêm bằng: py dfloadout.py theo-doi <ID hoặc link dfloadout>")
+            pruned = sync.store.prune_prices()  # giá cũ hơn số ngày giữ (cài đặt keep_days, mặc định 90)
+            if pruned:
+                log(f"Đã xoá {pruned} giá cũ hơn {sync.store.settings()['keep_days']} ngày.")
         elif cmd == "theo-doi":
             for raw in args.ids:
                 ext_id = ext_id_from(raw)

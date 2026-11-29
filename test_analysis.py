@@ -365,6 +365,20 @@ class ImportTest(unittest.TestCase):
         c.close()
         shutil.rmtree(folder)
 
+    def test_prune_old_prices(self):
+        now = datetime(2026, 12, 31, 12)
+        for d in (1, 50, 95, 200):  # giá cách đây 1, 50, 95, 200 ngày
+            self.store.add_price("Đạn A", 100, observed_at=(now - timedelta(days=d)).isoformat())
+        self.store.save_settings({"keep_days": "90", "days": "7"})
+        self.assertEqual(self.store.prune_prices(now), 2)          # bỏ 2 giá cũ hơn 90 ngày
+        self.store.save_settings({"keep_days": "30", "days": "90"})
+        self.assertEqual(self.store.prune_prices(now), 0)          # khung thời gian 90 ngày: vẫn giữ đủ 90 ngày
+        self.store.save_settings({"keep_days": "30", "days": "7"})
+        self.assertEqual(self.store.prune_prices(now), 1)
+        self.store.save_settings({"keep_days": "0"})
+        self.assertEqual(self.store.prune_prices(now + timedelta(days=999)), 0)  # 0 = không xoá
+        self.assertEqual(self.store.query("SELECT COUNT(*) AS n FROM prices")[0]["n"], 1)
+
     def test_favorites(self):
         self.store.add_price("Đạn A", 100, observed_at=datetime(2026, 10, 1).isoformat())
         iid = self.store.items()[0]["id"]
