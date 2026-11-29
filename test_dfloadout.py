@@ -62,6 +62,11 @@ class ParseTest(unittest.TestCase):
             ("99999999999", ".50 AE AP", None, 0),
         ])
 
+    def test_list_quality(self):  # cấp màu: lớp au-q-N trên thẻ (thẻ không có lớp thì bỏ qua)
+        self.assertEqual(dfloadout.parse_quality(LIST_HTML), {"99999999999": 5})
+        page = '<li class="au-card au-card--q au-q-3"><a href="/cho-dau-gia/37250100001" class="au-card-link"></a></li>'
+        self.assertEqual(dfloadout.parse_quality(page), {"37250100001": 3})
+
     def test_list_real_page_is_fast(self):
         # trang thật có ~48 thẻ, nhiều thẻ "Hết hàng": phải đọc xong gần như tức thì
         import time

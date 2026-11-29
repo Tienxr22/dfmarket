@@ -56,7 +56,8 @@ _ORDERBOOK_SQL = """SELECT DISTINCT e.ext_id FROM ext_items e WHERE e.item_id IN
     UNION SELECT id FROM items WHERE name = (SELECT value FROM settings WHERE key = 'target_item'))"""
 # cột thêm sau, cho file dữ liệu tạo từ bản cũ
 EXTRA_COLUMNS = {"category": "TEXT", "guide_price": "INTEGER", "no_history": "INTEGER", "no_history_at": "TEXT",
-                 "icon": "TEXT"}  # icon: ảnh vật phẩm (trên assets.dfloadout.gg)
+                 "icon": "TEXT",  # icon: ảnh vật phẩm (trên assets.dfloadout.gg)
+                 "quality": "INTEGER"}  # cấp màu của game: 1 xám, 2 xanh lá, 3 xanh dương, 4 tím, 5 vàng, 6 đỏ
 # món luôn phải có giá mới: mọi loại đạn + nguyên liệu/thành phẩm trong công thức chế tạo + món yêu thích
 _RELEVANT_SQL = """(e.category LIKE 'Đạn%' OR e.item_id IN (SELECT output_item_id FROM recipes UNION SELECT item_id FROM recipe_materials
                     UNION SELECT ref_id FROM favorites WHERE kind = 'item'))"""
@@ -78,6 +79,7 @@ _CARD_NAME_RE = re.compile(r'<span class="au-name">([^<]*)</span>')
 _CARD_PRICE_RE = re.compile(r'<span class="au-price">(?:<i[^>]*></i>)?<b>([\d.]+)</b>')
 _CARD_STOCK_RE = re.compile(r'<span class="au-stock">([\d.]+) đang rao</span>')
 _CARD_IMG_RE = re.compile(r'<span class="au-thumb">\s*<img[^>]*?\bsrc="([^"]+)"')
+_CARD_Q_RE = re.compile(r'^[^"]*\bau-q-([1-6])\b')  # phần còn lại của class thẻ: "au-card au-card--q au-q-3"
 _ROW_RE = re.compile(r"<tr><td>(\d\d:\d\d \d\d/\d\d/\d\d)</td><td>([\d.]+)</td><td>([\d.]+)</td></tr>")  # bảng cũ (trước 11/2026)
 # biểu đồ trang chi tiết (từ 11/2026): mỗi khung giờ một <span class="ai-hit" data-t="CN, 29/11 18:00–19:00" data-p=giá data-n=đang rao>
 _HIT_RE = re.compile(r'<span\b[^>]*\bclass="ai-hit"[^>]*>')
@@ -155,6 +157,16 @@ def _hit_rows(page, now):
         stock = a.get("data-n", "").replace(".", "")
         rows.append((start, int(price), int(stock) if stock.isdigit() else None))
     return rows
+
+
+def parse_quality(page):
+    """Trang danh sách -> {ID: cấp màu 1–6} (lớp au-q-N trên thẻ vật phẩm, theo dữ liệu game)."""
+    out = {}
+    for chunk in re.split(r'<li class="[^"]*au-card', page)[1:]:
+        ext_id, q = _CARD_ID_RE.search(chunk), _CARD_Q_RE.search(chunk)
+        if ext_id and q:
+            out[ext_id.group(1)] = int(q.group(1))
+    return out
 
 
 def parse_icons(page):
@@ -299,6 +311,11 @@ class Sync:
                 with self.store.lock, self.store.conn:
                     self.store.conn.executemany("UPDATE ext_items SET icon = ? WHERE ext_id = ? AND COALESCE(icon, '') != ?",
                                                 [(u, e, u) for e, u in icons.items()])
+            quality = parse_quality(page)
+            if quality:  # cấp màu của món (xám / xanh lá / xanh dương / tím / vàng / đỏ)
+                with self.store.lock, self.store.conn:
+                    self.store.conn.executemany("UPDATE ext_items SET quality = ? WHERE ext_id = ? AND COALESCE(quality, 0) != ?",
+                                                [(q, e, q) for e, q in quality.items()])
             # không ai rao bán thì không có giá
             added += self.save([(i, when, p, s) for i, (_, _, p, s) in zip(ids, cards) if p])
             self.log(f"  trang {page_no}/{pages}: {len(cards)} vật phẩm")

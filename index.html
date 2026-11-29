@@ -71,6 +71,10 @@ body.static [data-fav-recipe] { pointer-events: none; opacity: .6; }
   border: 1px solid var(--line-strong); box-shadow: 0 8px 28px rgba(0,0,0,.28); font-weight: 600; }
 #toast[hidden] { display: none; }
 .ic { object-fit: contain; vertical-align: middle; margin: -4px 8px -4px 0; border-radius: 6px; background: var(--panel-2); }
+/* cấp màu của game (bảng màu dfloadout.gg): nền ô ảnh nhuốm màu + vạch màu dưới đáy như trong game */
+.ic.q1 { --q: #9b9a9a; } .ic.q2 { --q: #abcc41; } .ic.q3 { --q: #26bafb; } .ic.q4 { --q: #9451f8; } .ic.q5 { --q: #ffba03; } .ic.q6 { --q: #ff7000; }
+.ic[class*=" q"] { background: linear-gradient(to top, color-mix(in srgb, var(--q) 55%, transparent), color-mix(in srgb, var(--q) 14%, transparent));
+  box-shadow: inset 0 -3px 0 var(--q), 0 0 0 1px color-mix(in srgb, var(--q) 45%, transparent); }
 #staticText::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
   background: var(--accent); margin-right: 7px; vertical-align: 1px; }
 .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
@@ -1047,6 +1051,7 @@ function paramQuery() {
 async function loadState() {
   state = await api("/api/state");
   ICONS = state.icons || {};
+  QUALITY = state.quality || {};
   $("#demoBanner").hidden = !state.demo;
   renderSync(state.sync);
   $("#setDays").value = String(parseFloat(state.settings.days));
@@ -1397,10 +1402,12 @@ const BACK_LABEL = { craft: "Chế tạo", trades: "Lệnh của tôi", weekday:
 // tên vật phẩm bấm được -> trang Chi tiết (chỉ món đã có giá mới nằm trong danh sách chọn)
 // ảnh vật phẩm (dfloadout.gg lấy kèm trang danh sách); không có ảnh / tải lỗi thì thôi
 const ICON_BASE = "https://assets.dfloadout.gg/";
-let ICONS = {};
+let ICONS = {}, QUALITY = {};
+const Q_NAME = ["", "xám", "xanh lá", "xanh dương", "tím", "vàng", "đỏ"];
 const icn = (name, size = 28) => {
-  const p = ICONS[name] || (NAME_VI && ICONS[NAME_VI.get(name)]);
-  return p ? `<img class="ic" src="${esc(p.startsWith("http") ? p : ICON_BASE + p)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+  const vi = ICONS[name] || QUALITY[name] ? name : NAME_VI && NAME_VI.get(name);
+  const p = ICONS[vi], q = QUALITY[vi];
+  return p ? `<img class="ic${q ? ` q${q}` : ""}"${q ? ` title="Cấp ${Q_NAME[q]}"` : ""} src="${esc(p.startsWith("http") ? p : ICON_BASE + p)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy" decoding="async" onerror="this.remove()">` : "";
 };
 // tab Chế tạo: tên món là link sang trang Chi tiết vật phẩm (bấm chỗ khác trên dòng vẫn mở chi tiết công thức như cũ)
 const craftLink = (id, name) => id ? `<a href="#" class="item-link" data-open-item="${id}" title="Xem chi tiết giá của ${esc(name)}">${icn(name)}${esc(name)}</a>`

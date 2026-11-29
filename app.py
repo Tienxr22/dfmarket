@@ -677,6 +677,15 @@ def icon_map(store):
     return {r["name"]: r["icon"][len(ICON_BASE):] if r["icon"].startswith(ICON_BASE) else r["icon"] for r in rows}
 
 
+def quality_map(store):
+    """{tên vật phẩm: cấp màu 1–6} (xám, xanh lá, xanh dương, tím, vàng, đỏ) — lấy kèm trang danh sách dfloadout.gg."""
+    try:
+        rows = store.query("SELECT i.name, e.quality FROM ext_items e JOIN items i ON i.id = e.item_id WHERE e.quality IS NOT NULL")
+    except sqlite3.OperationalError:  # dữ liệu chưa có cột này (chưa lấy giá lần nào sau khi cập nhật app)
+        return {}
+    return {r["name"]: r["quality"] for r in rows}
+
+
 def names_en(store):
     """{tên tiếng Việt: tên tiếng Anh} theo mã game (data/ten-tieng-anh.json). Đạn chưa có tên Anh: tên Việt vốn đã
     là tiếng Anh, chỉ đổi dấu phẩy thập phân (7,62x51mm -> 7.62x51mm). Món không có tên Anh thì không có trong bảng."""
@@ -1055,7 +1064,7 @@ class Handler(BaseHTTPRequestHandler):
         elif u.path == "/api/state":
             self.json({"settings": st.settings(), "items": st.items(), "recent": st.recent(40),
                        "demo": DEMO_MODE, "sync": self.sync.status() if self.sync else None, "icons": icon_map(st),
-                       "names_en": names_en(st),
+                       "quality": quality_map(st), "names_en": names_en(st),
                        "storage": {**(backup_info(DB_PATH) if DB_PATH else {}),
                                    **st.query("""SELECT COUNT(*) AS prices, MIN(observed_at) AS first FROM prices""")[0]}})
         elif u.path == "/api/analysis":
