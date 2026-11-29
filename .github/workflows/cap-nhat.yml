@@ -20,6 +20,7 @@ concurrency:
 
 env:
   TZ: Asia/Ho_Chi_Minh   # giá ghi theo giờ Việt Nam như trên máy nhà
+  PYTHONUNBUFFERED: "1"  # nhật ký hiện ngay trong lúc chạy
   DFMARKET_PASSWORD: ${{ secrets.DFMARKET_PASSWORD }}
   GH_TOKEN: ${{ github.token }}
   TAG: du-lieu
