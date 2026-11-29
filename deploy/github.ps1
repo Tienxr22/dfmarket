@@ -59,7 +59,9 @@ if ($Viec -eq 'code') {
   Run git -C $App config user.email 'dfmarket@localhost'
   if ($Kho) {
     $Kho = $Kho.Trim().TrimEnd('/')
-    if ($Kho -notmatch '^https://github\.com/[^/]+/[^/]+$') { Fail "Link kho phai dang https://github.com/<ten-ban>/<ten-kho> (dang la: $Kho)" }
+    if ($Kho -notmatch '^https://github\.com/([^/]+)/([^/]+?)(\.git)?$') { Fail "Link kho phai dang https://github.com/<ten-ban>/<ten-kho> (dang la: $Kho)" }
+    # ghi ten tai khoan vao link: may da dang nhap tai khoan GitHub khac thi git van hoi dung tai khoan chu kho
+    $Kho = "https://$($Matches[1])@github.com/$($Matches[1])/$($Matches[2]).git"
     if (& git -C $App remote 2>$null | Select-String -SimpleMatch 'origin') { Run git -C $App remote set-url origin $Kho }
     else { Run git -C $App remote add origin $Kho }
   }
