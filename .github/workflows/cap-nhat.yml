@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -93,8 +93,19 @@ jobs:
         with:
           path: _site
 
+      # GitHub đôi khi chưa thấy gói trang vừa tải lên ("No artifacts named github-pages"): chờ rồi đăng lại một lần
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Cho roi dang lai
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: Giu lich chay
+        if: always()
         run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/cap-nhat.yml/enable" || true
