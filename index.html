@@ -58,7 +58,7 @@ a { color: var(--accent); }
 @keyframes pulse { from { opacity: .25; } to { opacity: 1; } }
 /* bản chỉ xem (trang tĩnh trên web): số liệu nhúng sẵn, ẩn mọi nút ghi / sửa / xoá */
 body.static .no-static, body.static #syncBar, body.static #cWebOpen, body.static #cNew, body.static #quickTrade,
-body.static #craftFormPanel, body.static #webRecipePanel, body.static #targetForm,
+body.static #craftFormPanel, body.static #webRecipePanel,
 body.static nav button[data-tab="entry"], body.static nav button[data-tab="data"],
 body.static [data-sell], body.static [data-craft-del], body.static [data-craft-edit], body.static [data-del-item],
 body.static [data-del-price], body.static [data-del-trade], body.static [data-fav-kind], body.static [data-fetch-hist],
@@ -260,7 +260,7 @@ details.explain p { margin: 10px 0 0; }
 </head>
 <body>
 <div id="gate" class="gate" hidden>
-  <form id="gateForm" class="panel" autocomplete="on">
+  <form id="gateForm" class="panel" autocomplete="on" onsubmit="return false">
     <div class="panel-body">
       <div class="brand"><span class="logo">DF</span>
         <div><b>Delta Force Market</b><small>Bản chỉ xem · cần mật khẩu</small></div></div>
@@ -320,6 +320,16 @@ details.explain p { margin: 10px 0 0; }
     <p class="hint">Trong game chỉ <b>đạn</b> mua về rồi bán lại được, nên phần mua/bán chỉ tính đạn. Giờ ghi theo kiểu 24 giờ: 02:00 là 2 giờ sáng, 14:00 là 2 giờ chiều.</p>
   </div>
   <div class="cards" id="dashKpis" style="margin-bottom:16px"></div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>⚡ Mua đạn bây giờ — mô hình dự đoán giá 24 giờ tới</h3>
+      <p class="hint" id="ammoNowHint"></p></div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Loại đạn</th><th>Nên làm</th><th>Giá bây giờ</th><th>Bán lúc (dự đoán)</th><th>Lời/viên sau phí</th>
+        <th style="white-space:normal;min-width:120px">Nếu đợi mua lúc khác</th></tr></thead>
+      <tbody id="ammoNow"></tbody>
+    </table></div>
+    <div id="ammoNowMore"></div>
+  </div>
 
   <div class="panel" style="border-color:var(--accent)">
     <div class="panel-head">
@@ -1846,6 +1856,60 @@ async function loadDash() {
   renderDash();
 }
 
+// --- Mua đạn bây giờ: mô hình dự đoán giá từng giờ trong 24 giờ tới, mua ngay hay đợi, bán lúc nào (đã trừ phí + cọc) ---
+const dayAwake = (h) => { const a = +state.settings.buy_from, b = Math.min(24, +state.settings.sell_until);
+  return a < b ? h >= a && h < b : h >= a || h < b; };
+const nextHours = (from, n) => Array.from({ length: n }, (_, i) => { const t = new Date(from); t.setMinutes(0, 0, 0); t.setHours(t.getHours() + i + 1); return t; });
+function ammoPlan(r, now) {
+  const f = r.forecast, fee = feeTotal() / 100;
+  if (!f || !r.last_price) return null;
+  const hours = nextHours(now, 30).filter((t) => dayAwake(t.getHours()));
+  const bestSell = (after, buy) => hours.filter((t) => t > after && t - after <= 24 * 3600e3)
+    .map((t) => ({ t, p: forecastAt(f, t), profit: forecastAt(f, t) * (1 - fee) - buy }))
+    .sort((x, y) => y.profit - x.profit)[0] || null;
+  const nowSell = bestSell(now, r.last_price);
+  if (!nowSell) return null;
+  // đợi mua lúc khác (trong 12 giờ tới, lúc còn thức) có lời hơn hẳn không
+  let wait = null;
+  for (const b of hours.filter((t) => t - now <= 12 * 3600e3)) {
+    const buy = forecastAt(f, b), s = bestSell(b, buy);
+    if (s && s.profit > (wait ? wait.sell.profit : nowSell.profit) + 0.01 * r.last_price) wait = { t: b, buy, sell: s };
+  }
+  const best = wait && wait.sell.profit > 0 ? wait.sell : nowSell;
+  const ret = (best.profit / (wait && best === wait.sell ? wait.buy : r.last_price)) * 100;
+  const verdict = wait && wait.sell.profit > 0 ? "wait" : nowSell.profit > 0 ? (ret > (f.err || 0) ? "buy" : "maybe") : "no";
+  return { r, f, nowSell, wait, verdict, ret, score: verdict === "no" ? -1e9 + ret : ret };
+}
+const AMMO_NOW = { buy: ["Mua ngay", "v-buy"], maybe: ["Mua được — hên xui", "v-consider"], wait: ["Đợi rồi mua", "v-consider"], no: ["Không nên", "v-avoid"] };
+let ammoRowsNow = [];
+function renderAmmoNow(rows) {
+  ammoRowsNow = rows;
+  const now = new Date(), plans = rows.map((r) => ammoPlan(r, now)).filter(Boolean).sort((a, b) => b.score - a.score);
+  const fcs = plans.map((x) => x.f).filter((f) => f.tests);
+  const avgOf = (k) => fcs.reduce((s, f) => s + f[k] * f.tests, 0) / fcs.reduce((s, f) => s + f.tests, 0);
+  $("#ammoNowHint").innerHTML = `Bây giờ ${atLabel(now)}. Mua theo giá rao thấp nhất lần cập nhật gần nhất, bán vào giờ mô hình đoán giá cao nhất trong
+    24 giờ tới lúc bạn còn thức (${hh(+state.settings.buy_from)}–${+state.settings.sell_until >= 24 ? "24:00" : hh(+state.settings.sell_until)}),
+    đã trừ phí + cọc ${feeTotal()}%. Mô hình: giá thường gặp từng giờ, chỉnh theo việc giá mấy giờ gần đây và cả ngày nay đang cao / thấp hơn thường lệ${fcs.length
+      ? ` — thử lại trên lịch sử đoán sai trung bình ±${avgOf("err").toFixed(1)}% (chỉ dùng giá theo giờ: ±${avgOf("err_prof").toFixed(1)}%)` : ""}.
+    "Hên xui" = lời dự kiến nhỏ hơn sai số của mô hình với loại đạn đó.`;
+  $("#ammoNowMore").innerHTML = moreBtn("ammo-now", plans.length, 5, "loại đạn");
+  $("#ammoNow").innerHTML = plans.length ? topRows("ammo-now", plans, 5).map((x) => {
+    const [label, cls] = AMMO_NOW[x.verdict], s = x.wait && x.verdict === "wait" ? x.wait.sell : x.nowSell;
+    return `<tr class="click" data-open-item="${x.r.id}">
+      <td class="name">${icn(x.r.name)}${esc(x.r.name)}</td><td><span class="badge ${cls}">${label}</span></td>
+      <td class="num">${fmt(x.r.last_price)}${x.f.lech && Math.abs(x.f.lech) >= 0.03
+        ? `<div class="hint" style="margin:2px 0 0">${x.f.lech > 0 ? "cao" : "thấp"} hơn thường lệ ${Math.round(Math.abs(x.f.lech) * 100)}%</div>` : ""}</td>
+      <td class="num">${atLabel(s.t)} ~${fmt(s.p)}</td>
+      <td class="num ${s.profit > 0 ? "pos" : "neg"}"><b>${money(s.profit)}</b><div style="font-size:12px">${pct(x.ret)}${x.f.err != null ? ` · sai số ±${x.f.err}%` : ""}</div></td>
+      <td class="num" style="white-space:normal">${x.wait ? `mua ${atLabel(x.wait.t)} ~${fmt(x.wait.buy)} → bán ${atLabel(x.wait.sell.t)}: <b>${money(x.wait.sell.profit)}</b>`
+        : `<span class="hint" style="margin:0">không rẻ hơn đáng kể</span>`}</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="empty">Chưa đủ lịch sử từng giờ để dự đoán.</td></tr>`;
+}
+$("#ammoNow").addEventListener("click", (e) => {
+  const row = e.target.closest("[data-open-item]");
+  if (row) openItemDetail(row.dataset.openItem, "dash");
+});
+
 function renderDash() {
   // chưa biết nhóm (dữ liệu cũ, chưa cập nhật lần nào): tạm coi các món đang theo dõi là đạn
   const known = dashRows.some((r) => r.is_ammo);
@@ -1855,6 +1919,7 @@ function renderDash() {
   renderLoot(lootRows);
   renderHours(rows);
   renderPeak(rows);
+  renderAmmoNow(rows);
   const count = (v) => rows.filter((r) => r.verdict === v).length;
   const fee = feeTotal();
   const last = (state.sync && state.sync.last) || (STATIC && staticMain.prices_at);
@@ -2318,13 +2383,19 @@ document.addEventListener("click", (e) => {
   const key = b.dataset.more, top = b.getBoundingClientRect().top;
   moreOpen.has(key) ? moreOpen.delete(key) : moreOpen.add(key);
   if (currentTab === "craft") renderCraft();
+  if (currentTab === "dash") renderAmmoNow(ammoRowsNow);
   const nb = document.querySelector(`[data-more="${CSS.escape(key)}"]`);  // giữ nút ở chỗ cũ trên màn hình sau khi bảng co / giãn
   if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - top);
 });
 const fmtDur = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h ? `${h} giờ` : "", m ? `${m} phút` : ""].filter(Boolean).join(" ") || "0 phút"; };
 
+let staticTarget = (() => { try { return localStorage.getItem("dfm-target"); } catch { return null; } })();
 async function loadCraft() {
   craftData = await api(`/api/recipes?${paramQuery()}`);
+  if (STATIC && staticTarget !== null) {  // đạn đang bắn chọn trên điện thoại (trống = bỏ chọn)
+    const t = (staticMain.targets || {})[staticTarget] || null;
+    craftData.target = t && LANG === "en" && NAME_EN ? trNames(t, NAME_EN) : t;
+  }
   if (!$("#cWs").options.length)
     $("#cWs").innerHTML = Object.entries(craftData.workshops).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   if (!craftData.recipes.length && $("#craftFormPanel").hidden) openCraftForm();
@@ -2642,8 +2713,9 @@ document.addEventListener("click", (e) => {
     if (currentTab === "craft") renderNow();
   }
 });
-setInterval(() => {  // đếm ngược và giờ "bây giờ" của bảng chế ngay
+setInterval(() => {  // đếm ngược và giờ "bây giờ" của bảng chế ngay / mua đạn ngay
   if (runLoad().length) renderRunning();
+  if (currentTab === "dash" && ammoRowsNow.length) renderAmmoNow(ammoRowsNow);
   if (currentTab === "craft" && craftData) renderNow();
 }, 60000);
 
@@ -2857,6 +2929,17 @@ $("#wrBody").addEventListener("click", async (e) => {
 $("#targetForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = $("#targetMsg");
+  if (STATIC) {  // trang chỉ xem: lưu lựa chọn trên điện thoại này, số liệu mọi loại đạn đã tính sẵn
+    const name = $("#tgItem").value.trim(), vi = LANG === "en" && NAME_VI ? NAME_VI.get(name) || name : name;
+    if (name && !(staticMain.targets || {})[vi]) {
+      msg.className = "msg err"; msg.textContent = "Chưa có giá loại đạn này — chọn tên trong danh sách gợi ý."; return;
+    }
+    try { localStorage.setItem("dfm-target", vi); } catch { /* không lưu được thì chỉ đổi tới khi tải lại trang */ }
+    staticTarget = vi;
+    msg.className = "msg ok"; msg.textContent = name ? "Đã đổi (lưu trên máy / điện thoại này)." : "Đã bỏ chọn đạn đang bắn.";
+    await loadCraft();
+    return;
+  }
   msg.className = "msg"; msg.textContent = "Đang lưu và lấy lịch sử giá loại đạn này…"; $("#tgSave").disabled = true;
   try {
     const r = await api("/api/target", { method: "POST", body: { name: $("#tgItem").value.trim() } });

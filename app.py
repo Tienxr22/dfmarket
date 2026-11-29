@@ -565,7 +565,9 @@ def build_dashboard(store, days, fee_rate, min_samples):
                        if is_ammo(m.get("category")) or m.get("watched") else {"hours": None, "peak": None}),
                     "ext_id": m.get("ext_id"), "category": m.get("category"), "is_ammo": is_ammo(m.get("category")),
                     "guide_price": m.get("guide_price"), "watched": bool(m.get("watched")),
-                    "no_history": bool(m.get("no_history"))})
+                    "no_history": bool(m.get("no_history")),
+                    # mô hình dự đoán giá 24 giờ tới (chỉ đạn: mua về bán lại được)
+                    "forecast": analysis.price_forecast(clean) if clean and is_ammo(m.get("category")) else None})
     return out
 
 
@@ -744,7 +746,7 @@ def exchange_cost(store, gid, ex=None):
         return None
     get = int(ex.get("get") or 1)
     if ex.get("coins"):
-        note = f"Đổi Quân Nhu bằng {_vnd(ex['coins'])} tiền" + (f" được {get} cái" if get > 1 else "")
+        note = f"Đổi Quân Nhu bằng {_vnd(ex['coins'])} tiền mỗi lần đổi" + (f" → nhận {get} cái" if get > 1 else "")
         if ex.get("guess"):
             note += " (tạm tính theo server Trung Quốc, chưa rõ cách đổi)"
         return {"unit": int(round(ex["coins"] / get)), "note": note}
@@ -757,7 +759,9 @@ def exchange_cost(store, gid, ex=None):
         parts.append(f"{c['qty']} {name} ({_vnd(price)})")
     if not parts:
         return None
-    return {"unit": int(round(total / get)), "note": f"Đổi Quân Nhu: {' + '.join(parts)} → {get} cái"}
+    unit = int(round(total / get))
+    note = f"Đổi Quân Nhu: {' + '.join(parts)} = {_vnd(total)} mỗi lần đổi"
+    return {"unit": unit, "note": note + (f" → nhận {get} cái → {_vnd(unit)}/cái" if get > 1 else "")}
 
 
 def refresh_exchange_prices(store):
@@ -864,10 +868,10 @@ def import_all_web_recipes(store, level=3, log=print):
     return res
 
 
-def target_info(store, days):
-    """Loại đạn người dùng đang bắn: mua giờ nào (trong giờ hành chính) thì rẻ nhất, giá lúc đó bao nhiêu."""
+def target_info(store, days, name=None):
+    """Loại đạn người dùng đang bắn (hoặc loại `name`): mua giờ nào (trong giờ hành chính) thì rẻ nhất, giá lúc đó bao nhiêu."""
     s = store.settings()
-    name = (s.get("target_item") or "").strip()
+    name = ((s.get("target_item") if name is None else name) or "").strip()
     if not name:
         return None
     qty = int(float(s.get("target_qty") or 0))
@@ -891,6 +895,17 @@ def target_info(store, days):
             "hourly": bool(prof), "cheapest_hour": min(prof, key=prof.get) if prof else None,
             "cheapest_price": round(min(prof.values())) if prof else None,
             "office_daily_min": [[d, round(v)] for d, v in sorted(daily.items())]}
+
+
+def target_options(store, days):
+    """Mọi loại đạn có giá, mỗi loại như target_info — để trang chỉ xem đổi "đạn đang bắn" ngay trên điện thoại."""
+    out = {}
+    for r in store.query("SELECT i.name, e.category FROM items i JOIN ext_items e ON e.item_id = i.id"):
+        if is_ammo(r["category"]):
+            t = target_info(store, days, r["name"])
+            if t and not t.get("missing"):
+                out[r["name"]] = t
+    return out
 
 
 def follow_items(store, item_ids):

@@ -522,7 +522,7 @@ def craft_verdict(p, output_hourly=True):
     return verdict, reasons
 
 
-def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24)):
+def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_days=28):
     """Mô hình dự đoán giá một món trong 1–2 ngày tới (cho "chế xong lúc đó bán được bao nhiêu").
 
     giá(t) ≈ giá thường gặp lúc giờ của t × (1 + mức + (lệch − mức) × phi^k), k = số giờ kể từ giá gần nhất
@@ -534,6 +534,9 @@ def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24)):
       gần 1 = kéo dài nhiều giờ). Đoán càng xa thì lệch ngắn hạn càng nhỏ, chỉ còn mức 24 giờ.
     Kèm sai số khi thử lại trên lịch sử (đứng ở từng giờ, đoán giá 1–24 giờ sau) so với chỉ dùng giá thường gặp theo giờ.
     """
+    if points:  # chỉ học từ 4 tuần gần nhất (nhịp giá trong ngày trôi dần theo tuần)
+        start = max(t for t, _ in points) - timedelta(days=max_days)
+        points = [(t, p) for t, p in points if t >= start]
     prof = _hour_profile(points)
     if not prof:
         return None
@@ -548,7 +551,7 @@ def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24)):
 
     def avg(t, hours):  # lệch trung bình các giờ có giá trong `hours` giờ tới t
         v = [res[x] for x in (t - timedelta(hours=k) for k in range(hours)) if x in res]
-        return mean(v) if v else 0.0
+        return sum(v) / len(v) if v else 0.0
 
     level = {t: avg(t, 24) for t in times}
     num = den = 0.0

@@ -67,6 +67,7 @@ def export(db, out, log=print):
         main["pages"][f"/api/{page}"] = get(f"/api/{page}?{q}" if page not in ("state", "favorites") else f"/api/{page}")
     ids = item_ids(store)
     main["item_ids"] = ids
+    main["targets"] = app.target_options(store, float(store.settings()["days"]))  # đổi đạn đang bắn trên điện thoại
     for item_id in ids:
         with open(os.path.join(out, f"item-{item_id}.json"), "w", encoding="utf-8") as f:
             json.dump(get(f"/api/item/{item_id}?{q}"), f, ensure_ascii=False, separators=(",", ":"))

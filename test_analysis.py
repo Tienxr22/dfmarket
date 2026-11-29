@@ -390,6 +390,15 @@ class ImportTest(unittest.TestCase):
         self.assertEqual((t["cheapest_hour"], t["cheapest_price"]), (5, 400))
         with self.assertRaises(ValueError):
             self.store.save_settings({"target_qty": "abc"})
+        # trang chỉ xem: tính sẵn cho mọi loại đạn để đổi trên điện thoại (đồ không phải đạn thì bỏ)
+        self.store.add_price("Băng gạc", 100, observed_at=t0.isoformat())
+        for ext, name, cat in (("1", "5.56 M855", "Đạn súng trường"), ("2", "Băng gạc", "Y tế")):
+            iid = self.store.query("SELECT id FROM items WHERE name = ?", (name,))[0]["id"]
+            self.store.execute("INSERT INTO ext_items(ext_id, item_id, category) VALUES (?, ?, ?)", (ext, iid, cat))
+        opts = app.target_options(self.store, 30)
+        self.assertEqual(list(opts), ["5.56 M855"])
+        self.assertEqual(opts["5.56 M855"]["buy_hour"], 10)
+        self.assertEqual(app.target_info(self.store, 30, "")["name"] if app.target_info(self.store, 30, "") else None, None)
 
     def test_csv_roundtrip_and_case_insensitive_names(self):
         csv_text = "item,price,observed_at,qty,note\nLaptop,5000000,2026-10-01T10:00:00,2,\nlaptop,5100000,2026-10-01 12:00,,re\n"
