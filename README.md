@@ -95,6 +95,23 @@ này và nguyên liệu của công thức yêu thích.
 - **Tên tiếng Anh**: nút **EN / VI** trên thanh trên cùng đổi tên vật phẩm ở mọi trang. Tên tiếng Anh theo
   mã game (`data/ten-tieng-anh.json`, khoảng 70% số món); món không có tên Anh thì giữ tên Việt.
 
+## Dự đoán giá (mô hình) — Mua đạn bây giờ, Chế ngay bây giờ
+
+`analysis.price_forecast`: giá lúc t ≈ giá thường gặp đúng giờ đó × (1 + mức 24 giờ qua × beta + lệch 3 giờ gần nhất × phi^số giờ).
+phi (lệch ngắn hạn còn giữ bao nhiêu sang giờ sau) và beta (mức cả ngày giữ được sang hôm sau) học từ lịch sử 4 tuần của từng món.
+Thử trên 80 món có lịch sử dài, chỉ dùng dữ liệu quá khứ để đoán 1–24 giờ sau: sai trung bình **5,2%**, chỉ dùng giá theo giờ sai
+7,5%. Đã thử thêm hệ số cuối tuần và ưu tiên ngày gần đây: không đúng hơn nên không dùng.
+
+- **Tổng quan → Mua đạn bây giờ**: mua theo giá hiện tại, bán vào giờ mô hình đoán giá cao nhất trong 24 giờ tới lúc bạn còn thức
+  (đã trừ phí + cọc). Kết luận *Mua ngay* / *Mua được — hên xui* (lời nhỏ hơn sai số của mô hình) / *Đợi rồi mua* (đợi mua lúc khác
+  lời hơn) / *Không nên*.
+- **Chế tạo → Chế ngay bây giờ**: nguyên liệu mua giá hiện tại, thành phẩm bán lúc chế xong (xong lúc bạn ngủ thì lúc bạn dậy),
+  giá bán do mô hình đoán. Mỗi xưởng 5 món đầu, nút **Xem hết**.
+- **▶ Bắt đầu chế**: đếm ngược trong bảng *Đang chế* (lưu trên máy / điện thoại đó, mỗi xưởng 1 món). Trang đang mở thì báo khi xong.
+  Muốn được nhắc cả khi đóng trang: **📅 Thêm vào lịch** (tệp .ics, iPhone mở → Thêm vào Lịch) hoặc **Google Lịch**. Trang tĩnh trên
+  GitHub không có máy chủ nên không tự gửi thông báo đẩy được; lịch điện thoại là cách nhắc chắc chắn.
+- **Đạn tôi đang bắn** đổi được ngay trên trang chỉ xem (lưu trên điện thoại đó; số liệu mọi loại đạn tính sẵn mỗi giờ).
+
 ## Tab Chế tạo (Black Site)
 
 **Nhập sẵn mọi công thức web**: `py nhap_cong_thuc.py` (hoặc tích ô *Nhap cong thuc web* khi bấm Run workflow trên GitHub)
