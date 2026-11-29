@@ -1,7 +1,7 @@
 """Lấy giá Chợ đấu giá Delta Force (Garena VN) từ dfloadout.gg vào market.db.
 
     py dfloadout.py                  cập nhật: giá hiện tại của mọi vật phẩm + lịch sử theo giờ của các món đang theo dõi
-    py dfloadout.py theo-doi <ID|link> ...   thêm món vào danh sách theo dõi (lấy luôn lịch sử ~7 ngày theo giờ)
+    py dfloadout.py theo-doi <ID|link> ...   thêm món vào danh sách theo dõi (lấy luôn giá từng giờ của 24 giờ qua)
     py dfloadout.py bo-theo-doi <ID> ...     bỏ theo dõi
     py dfloadout.py theo-doi-tat-ca          theo dõi mọi vật phẩm (mỗi lần chạy khoảng 1 giờ)
     py dfloadout.py chi-theo-doi dan         chỉ theo dõi một nhóm (dan, sung, phu-kien, trang-bi, vat-pham, thuoc, chia-khoa)
@@ -19,7 +19,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import app
 
@@ -63,7 +63,13 @@ _CARD_ID_RE = re.compile(r'<a href="/cho-dau-gia/(\d+)"')
 _CARD_NAME_RE = re.compile(r'<span class="au-name">([^<]*)</span>')
 _CARD_PRICE_RE = re.compile(r'<span class="au-price">(?:<i[^>]*></i>)?<b>([\d.]+)</b>')
 _CARD_STOCK_RE = re.compile(r'<span class="au-stock">([\d.]+) đang rao</span>')
-_ROW_RE = re.compile(r"<tr><td>(\d\d:\d\d \d\d/\d\d/\d\d)</td><td>([\d.]+)</td><td>([\d.]+)</td></tr>")
+_ROW_RE = re.compile(r"<tr><td>(\d\d:\d\d \d\d/\d\d/\d\d)</td><td>([\d.]+)</td><td>([\d.]+)</td></tr>")  # bảng cũ (trước 11/2026)
+# biểu đồ trang chi tiết (từ 11/2026): mỗi khung giờ một <span class="ai-hit" data-t="CN, 29/11 18:00–19:00" data-p=giá data-n=đang rao>
+_HIT_RE = re.compile(r'<span\b[^>]*\bclass="ai-hit"[^>]*>')
+_ATTR_RE = re.compile(r'\b(data-[a-z]+)="([^"]*)"')
+_HIT_TIME_RE = re.compile(r"(\d\d)/(\d\d) (\d\d):(\d\d)\s*[–-]\s*(\d\d):(\d\d)")
+SITE_TZ = timezone(timedelta(hours=7))  # dfloadout ghi giờ Việt Nam
+HISTORY_RANGE = "24h"  # khung 24h chia từng giờ; 7d / 30d chỉ còn khối 3 / 12 tiếng
 _UPDATED_RE = re.compile(r"Cập nhật (\d+) (giây|phút|giờ|ngày) trước")
 _UPDATED_ISO_RE = re.compile(r'<time datetime="(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z)">Cập nhật')
 _TITLE_RE = re.compile(r"<title>Giá (.*?) trên chợ đấu giá", re.S)
@@ -107,12 +113,33 @@ def parse_list(page):
     return cards, max(pages, default=1)
 
 
-def parse_item(page):
-    """Trang chi tiết -> (tên, [(thời điểm, giá thấp nhất, số đang rao)]) từ bảng "Xem dạng bảng"."""
+def _hit_rows(page, now):
+    """Điểm biểu đồ từng giờ -> [(đầu khung giờ theo giờ máy, giá, số đang rao)]. Bỏ khối dài hơn 1 giờ (khung 7d/30d)."""
+    rows = []
+    for tag in _HIT_RE.findall(page):
+        a = dict(_ATTR_RE.findall(tag))
+        m = _HIT_TIME_RE.search(html.unescape(a.get("data-t", "")))
+        price = a.get("data-p", "").replace(".", "")
+        if not m or not price.isdigit() or int(price) <= 0:
+            continue
+        day, month, h0, m0, h1, m1 = (int(x) for x in m.groups())
+        if ((h1 * 60 + m1) - (h0 * 60 + m0)) % (24 * 60) != 60:
+            continue
+        year = now.year
+        if (month, day) > (now.month, now.day) and month - now.month > 6:  # tháng 12 xem vào đầu tháng 1
+            year -= 1
+        start = datetime(year, month, day, h0, m0, tzinfo=SITE_TZ).astimezone().replace(tzinfo=None)
+        stock = a.get("data-n", "").replace(".", "")
+        rows.append((start, int(price), int(stock) if stock.isdigit() else None))
+    return rows
+
+
+def parse_item(page, now=None):
+    """Trang chi tiết -> (tên, [(thời điểm, giá thấp nhất, số đang rao)]) từ biểu đồ từng giờ (hoặc bảng của giao diện cũ)."""
     m = _TITLE_RE.search(page)
     name = _clean(m.group(1)) if m else None
     rows = [(datetime.strptime(t, "%H:%M %d/%m/%y"), _int(p), _int(s)) for t, p, s in _ROW_RE.findall(page)]
-    return name, rows
+    return name, rows + _hit_rows(page, now or datetime.now())
 
 
 def parse_item_meta(page):
@@ -151,6 +178,7 @@ class Sync:
         self._last_fetch = 0.0
 
     retry_wait = 5  # giây, trước khi thử lại một trang bị báo "không có"
+    last_parsed = 0  # số điểm giá đọc được ở lần history() gần nhất
 
     def get(self, path):
         wait = self._last_fetch + DELAY - time.monotonic()
@@ -235,19 +263,22 @@ class Sync:
         return seen, added
 
     def history(self, ext_id):
-        """Lịch sử theo giờ của một vật phẩm. Trả về (tên, số dòng mới)."""
+        """Giá từng giờ trong 24 giờ gần nhất của một vật phẩm (bù những giờ không lấy được giá).
+        Trả về (tên, số dòng mới); số điểm đọc được trên trang nằm ở self.last_parsed."""
+        path = f"/cho-dau-gia/{ext_id}?range={HISTORY_RANGE}"
         try:
             try:
-                page = self.get(f"/cho-dau-gia/{ext_id}?range=30d")
+                page = self.get(path)
             except NotFound:  # hay chỉ là lỗi chập chờn: chờ chút rồi thử lại một lần
                 time.sleep(self.retry_wait)
-                page = self.get(f"/cho-dau-gia/{ext_id}?range=30d")
+                page = self.get(path)
         except NotFound:  # dfloadout không có trang chi tiết cho món này (có khi chỉ tạm thời): ghi lại lúc nào để thử lại sau
             self.store.execute("UPDATE ext_items SET no_history = 1, no_history_at = ? WHERE ext_id = ?", (app.now_iso(), ext_id))
             raise
         name, rows = parse_item(page)
         if not name:
             raise ValueError(f"Không đọc được trang vật phẩm {ext_id}")
+        self.last_parsed = len(rows)
         item_id = self.item_for(ext_id, name)
         category, guide = parse_item_meta(page)
         self.store.execute("UPDATE ext_items SET category = COALESCE(?, category), guide_price = COALESCE(?, guide_price), "
@@ -263,11 +294,12 @@ class Sync:
 
     def update_histories(self, ext_ids):
         """Lấy lịch sử cho nhiều món. Một món lỗi thì ghi lại rồi làm tiếp món sau. Trả về (số dòng mới, số món lỗi)."""
-        added, failed, total = 0, 0, len(ext_ids)
+        added, failed, total, parsed = 0, 0, len(ext_ids), 0
         started = time.monotonic()
         for k, ext_id in enumerate(ext_ids, start=1):
             try:
                 added += self.history(ext_id)[1]
+                parsed += self.last_parsed > 0
             except NotFound:
                 failed += 1
                 self.unwatch(ext_id)  # vật phẩm đã bị gỡ khỏi dfloadout: lần sau khỏi tải lại
@@ -280,6 +312,8 @@ class Sync:
             if k % 50 == 0 or k == total:
                 left = (time.monotonic() - started) / k * (total - k)
                 self.log(f"  lịch sử {k}/{total} món, {added} giá mới" + (f", còn khoảng {left / 60:.0f} phút" if k < total else ""))
+        if total - failed >= 10 and not parsed:  # trang tải được mà không món nào có điểm giá: giao diện đã đổi
+            self.log("CẢNH BÁO: không đọc được giá từng giờ của món nào — có thể dfloadout.gg đã đổi giao diện trang chi tiết")
         return added, failed
 
     def watch_ammo_and_recipes(self):

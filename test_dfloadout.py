@@ -29,7 +29,30 @@ ITEM_HTML = """
 """
 
 
+# giao diện từ 11/2026: không còn bảng, giá từng giờ nằm trên các điểm của biểu đồ (giờ Việt Nam)
+ITEM_HTML_V2 = """
+<title>Giá 12 Gauge 7mm Buckshot trên chợ đấu giá Delta Force | DFLoadout.gg</title>
+<span data-y="35.0" data-v="6.0" data-t="Thứ 7, 28/11 19:00–20:00" data-p="33" data-r="33" data-n="11.330" data-d="0,0%" class="ai-hit">
+<span data-y="30.0" data-v="9.1" data-t="Thứ 7, 28/11 20:00–21:00" data-p="1.038" data-r="1.038" data-n="157.945" data-d="+15,2%" class="ai-hit">
+<span data-y="35.0" data-v="6.0" data-t="CN, 29/11 07:00–10:00" data-p="33" data-r="33 – 38" data-n="32.312" data-d="0,0%" class="ai-hit">
+"""
+
+
+def vn(*args):  # giờ Việt Nam -> giờ máy (máy chạy test có thể không ở múi giờ +7)
+    return datetime(*args, tzinfo=dfloadout.SITE_TZ).astimezone().replace(tzinfo=None)
+
+
 class ParseTest(unittest.TestCase):
+    def test_item_hourly_chart(self):
+        name, rows = dfloadout.parse_item(ITEM_HTML_V2, now=datetime(2026, 11, 29, 18, 40))
+        self.assertEqual(name, "12 Gauge 7mm Buckshot")
+        # khối 3 giờ (khung 7d) bị bỏ: chỉ giữ giá từng giờ
+        self.assertEqual(rows, [(vn(2026, 11, 28, 19), 33, 11330), (vn(2026, 11, 28, 20), 1038, 157945)])
+
+    def test_item_hourly_chart_new_year(self):
+        page = '<span data-t="Thứ 5, 31/12 23:00–00:00" data-p="40" data-n="5" class="ai-hit">'
+        self.assertEqual(dfloadout.parse_item(page, now=datetime(2027, 1, 1, 9))[1], [(vn(2026, 12, 31, 23), 40, 5)])
+
     def test_list(self):
         cards, pages = dfloadout.parse_list(LIST_HTML)
         self.assertEqual(pages, 29)
@@ -114,6 +137,19 @@ class SyncTest(unittest.TestCase):
             return ITEM_HTML
         self.sync.get = get
         self.assertEqual(self.sync.update_histories(["111111111", "37260500001"]), (2, 1))
+
+    def test_history_uses_hourly_range(self):
+        paths = []
+        self.sync.get = lambda path: paths.append(path) or ITEM_HTML_V2
+        self.assertEqual(self.sync.history("37250100001")[1], 2)
+        self.assertIn("range=24h", paths[0])
+
+    def test_warns_when_layout_changed(self):
+        logs = []
+        self.sync.log = logs.append
+        self.sync.get = lambda path: "<title>Giá X trên chợ đấu giá Delta Force</title>"  # trang không có điểm giá nào
+        self.sync.update_histories([str(10_000_000 + k) for k in range(12)])
+        self.assertTrue(any("đổi giao diện" in m for m in logs))
 
     def test_removed_item_is_unwatched(self):
         def get(path):
