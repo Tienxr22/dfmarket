@@ -671,7 +671,7 @@ def price_forecast(points, prior=None, use_week="auto", **kw):
 
 
 def _forecast_core(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_days=28, prior=None, prior_days=4,
-                   use_week=True):
+                   use_week=True, min_hours=500, cap_days=90):
     """Mô hình dự đoán giá một món trong 1–2 ngày tới (cho "chế xong lúc đó bán được bao nhiêu").
 
     giá(t) ≈ giá thường gặp lúc giờ của t × (1 + mức + (lệch − mức) × phi^k), k = số giờ kể từ giá gần nhất
@@ -686,8 +686,16 @@ def _forecast_core(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_
       ít dữ liệu thì gần như theo nhịp chung. Thử lại trên 86 loại đạn: đoán 2–7 ngày sau sai 7,8% thay vì 8,3%.
     Kèm sai số khi thử lại trên lịch sử (đứng ở từng giờ, đoán giá 1–24 giờ sau) so với chỉ dùng giá thường gặp theo giờ.
     """
-    if points:  # chỉ học từ 4 tuần gần nhất (nhịp giá trong ngày trôi dần theo tuần)
-        start = max(t for t, _ in points) - timedelta(days=max_days)
+    # học từ 4 tuần gần nhất (nhịp giá trong ngày trôi dần); thiếu giá từng giờ (máy tắt, chưa lấy) thì lùi thêm từng tuần
+    # cho đủ min_hours giờ có giá. Thử lại trên 86 loại đạn (12/2026): cố định 4 tuần sai 7,8% / 9,8% / 14,4% (1–4 giờ /
+    # 12–24 giờ / 2–3 ngày) vì tháng 11 thiếu giá từng giờ; lùi cho đủ 500 giờ: 6,7% / 8,5% / 11,4% (bằng học 8 tuần).
+    if points:
+        end = max(t for t, _ in points)
+        hours = sorted({t.replace(minute=0, second=0, microsecond=0) for t, _ in points}, reverse=True)  # các giờ có giá
+        days = max_days
+        while days < cap_days and sum(1 for h in hours if h >= end - timedelta(days=days)) < min_hours:
+            days += 7
+        start = end - timedelta(days=days)
         points = [(t, p) for t, p in points if t >= start]
     prof = _hour_profile(points)
     if not prof:
@@ -702,11 +710,13 @@ def _forecast_core(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_
             / (len(cells.get(f"{wd}-{half}", [])) + prior_days) if use_week else 0.0
             for wd in range(7) for half in (0, 1)}
 
-    def week_of(t):
-        return week_at(week, t)
+    base_cache = {}
 
-    def base(t):
-        return prof.get(t.hour, med) * (1 + week_of(t))
+    def base(t):  # giá thường gặp lúc t (giờ trong ngày x thứ trong tuần); nhớ lại vì thử lại gọi rất nhiều lần
+        b = base_cache.get(t)
+        if b is None:
+            b = base_cache[t] = prof.get(t.hour, med) * (1 + (week_at(week, t) if use_week else 0.0))
+        return b
 
     res = {t: price[t] / base(t) - 1 for t in times}
 
