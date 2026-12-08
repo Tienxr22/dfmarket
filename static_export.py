@@ -67,6 +67,7 @@ def export(db, out, log=print):
         main["pages"][f"/api/{page}"] = get(f"/api/{page}?{q}" if page not in ("state", "favorites") else f"/api/{page}")
     ids = item_ids(store)
     main["item_ids"] = ids
+    main["web_ops"] = {r["id"]: r["error"] for r in store.query("SELECT id, error FROM web_ops")}  # lệnh ghi từ web đã áp
     main["targets"] = app.target_options(store, float(store.settings()["days"]))  # đổi đạn đang bắn trên điện thoại
     for item_id in ids:
         with open(os.path.join(out, f"item-{item_id}.json"), "w", encoding="utf-8") as f:

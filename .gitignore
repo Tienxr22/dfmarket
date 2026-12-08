@@ -12,3 +12,4 @@ _data/
 _site/
 _site_data/
 .playwright-cli/
+_ops/

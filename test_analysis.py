@@ -228,6 +228,27 @@ class BacktestTest(unittest.TestCase):
         self.assertIsNone(r2["best"])
         self.assertIsNone(analysis.list_24h(self.hourly(day * 1), fee_rate=0.132))  # chưa đủ dữ liệu
 
+    def test_weekly_flip(self):
+        # 4 tuần: sáng thứ 4 rẻ (80, rẻ nhất lúc 6h = 70), tối thứ 7 đắt (130, đắt nhất lúc 21h = 140), còn lại 100
+        t0 = datetime(2026, 11, 2)  # thứ 2
+        pts = []
+        for d in range(28):
+            day = t0 + timedelta(days=d)
+            for h in range(24):
+                p = 100
+                if day.weekday() == 2 and 1 <= h < 13:
+                    p = 70 if h == 6 else 80
+                if day.weekday() == 5 and h >= 13:
+                    p = 140 if h == 21 else 130
+                pts.append((day + timedelta(hours=h), p))
+        w = analysis.weekly_flip(pts, fee_rate=0.132)
+        b = w["best"][0]
+        self.assertEqual((b["buy"], b["sell"]), ("2-0", "5-1"))   # mua sáng thứ 4, bán tối thứ 7
+        self.assertEqual((b["buy_hour"], b["sell_hour"]), (6, 21))
+        self.assertAlmostEqual(b["median_pct"], (130 * 0.868 / 80 - 1) * 100, places=0)
+        self.assertEqual(b["win_pct"], 100)
+        self.assertIsNone(analysis.weekly_flip(pts[:24 * 5], fee_rate=0.132))  # chưa đủ dữ liệu
+
     def test_list_24h_weekday(self):
         # 5 tuần: chỉ tối thứ 7 giá vọt lên 130, ngày khác đi ngang 100 -> mua sáng thứ 7 treo +20% thì bay,
         # mua sáng thứ 3 treo +20% thì gần như không bán được (gộp mọi ngày sẽ đoán sai cho thứ 3)
@@ -382,6 +403,36 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(c.execute("SELECT COUNT(*) FROM prices").fetchone()[0], 1)  # bản sao có dữ liệu
         c.close()
         shutil.rmtree(folder)
+
+    def test_web_trade_ops(self):
+        # lệnh ghi từ trang web: mua, bán một phần, bán hết phần còn lại, xoá — theo mã lệnh, áp lại không bị trùng
+        ops = [
+            {"id": "o1", "ts": "2026-12-09T08:00", "kind": "add", "uid": "w1", "item": "Đạn A", "qty": 100, "price": "1.000",
+             "bought_at": "2026-12-09T08:00"},
+            {"id": "o2", "ts": "2026-12-09T09:00", "kind": "sell", "uid": "w1", "qty": 40, "price": "1.300",
+             "sold_at": "2026-12-09T20:00"},
+            {"id": "o3", "ts": "2026-12-09T10:00", "kind": "add", "uid": "w2", "item": "Đạn B", "qty": 5, "total": "500"},
+            {"id": "o4", "ts": "2026-12-09T11:00", "kind": "delete", "uid": "w2"},
+            {"id": "o5", "ts": "2026-12-09T12:00", "kind": "sell", "uid": "khong-co", "qty": 1, "price": 1},
+        ]
+        self.assertEqual(self.store.apply_web_ops(ops), (4, 1))
+        trades = {t["uid"]: t for t in self.store.trades()}
+        self.assertEqual(set(trades), {"w1", "w1:o2"})
+        self.assertEqual((trades["w1"]["qty"], trades["w1"]["sold_at"]), (60, None))       # còn giữ 60
+        self.assertEqual((trades["w1:o2"]["qty"], trades["w1:o2"]["sell_price"]), (40, 1300))
+        self.assertEqual(self.store.apply_web_ops(ops), (0, 0))                              # đã áp: bỏ qua
+        err = self.store.query("SELECT error FROM web_ops WHERE id = 'o5'")[0]["error"]
+        self.assertIn("không thấy lệnh", err)
+        # máy nhà đẩy bản dữ liệu khác lên (chưa có các thao tác này): áp lại ra đúng như trên
+        fd, path = tempfile.mkstemp(suffix=".db")
+        os.close(fd)
+        other = app.Store(path)
+        try:
+            self.assertEqual(other.apply_web_ops(list(reversed(ops))), (4, 1))
+            self.assertEqual({t["uid"]: t["qty"] for t in other.trades()}, {"w1": 60, "w1:o2": 40})
+        finally:
+            other.conn.close()
+            os.remove(path)
 
     def test_prune_old_prices(self):
         now = datetime(2026, 12, 31, 12)

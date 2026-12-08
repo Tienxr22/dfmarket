@@ -394,10 +394,11 @@ def weekly_flip(points, fee_rate, max_hold_halves=13, min_weeks=3, top=3):
     thường gặp buổi mua, bán ở giá thường gặp buổi bán (đã trừ phí + cọc fee_rate) — không giả định mua đúng đáy / bán đúng
     đỉnh. Trả về các cặp lời trung vị cao nhất (cần ≥ min_weeks tuần), giá thường gặp gần đây (4 lần gần nhất) của từng buổi.
     """
-    halves = {}
+    halves, by_wd_hour = {}, {}
     for (d, h), p in hourly_prices(points).items():
         day = (datetime(d.year, d.month, d.day, h) - timedelta(hours=1)).date()
         halves.setdefault((day, _half(h)), []).append(p)
+        by_wd_hour.setdefault((day.weekday(), h), []).append(p)  # giá từng giờ theo thứ (0h–1h tính cho tối hôm trước)
     typical = {k: median(v) for k, v in halves.items() if len(v) >= 4}
     if len(typical) < 14:
         return None
@@ -425,6 +426,19 @@ def weekly_flip(points, fee_rate, max_hold_halves=13, min_weeks=3, top=3):
                       "median_pct": round(median(v) * 100, 1), "win_pct": round(sum(x > 0 for x in v) / len(v) * 100),
                       "worst_pct": round(min(v) * 100, 1)})
     pairs.sort(key=lambda x: (x["median_pct"], x["win_pct"]), reverse=True)
+
+    def pick_hour(slot, cheapest):  # giờ thường rẻ nhất / đắt nhất trong buổi đó của đúng thứ đó (cần ≥ 2 tuần có giá giờ đó)
+        wd, half = map(int, slot.split("-"))
+        hours = range(1, 13) if half == 0 else [*range(13, 24), 0]
+        cand = [(median(by_wd_hour[(wd, h)]), h) for h in hours if len(by_wd_hour.get((wd, h), [])) >= 2]
+        if not cand:
+            return None, None
+        price, hour = (min if cheapest else max)(cand)
+        return hour, round(price)
+
+    for x in pairs[:top]:
+        x["buy_hour"], x["buy_hour_price"] = pick_hour(x["buy"], True)
+        x["sell_hour"], x["sell_hour_price"] = pick_hour(x["sell"], False)
     return {"best": pairs[:top], "slot_price": {k: round(median(v)) for k, v in recent.items()},
             "breakeven_pct": round((1 / (1 - fee_rate) - 1) * 100, 1)}
 

@@ -74,6 +74,24 @@ jobs:
             echo "::notice::Đã mở dữ liệu bằng mật khẩu cũ — từ giờ khoá bằng mật khẩu mới (DFMARKET_PASSWORD_MOI)."
           fi
 
+      # "Lệnh của tôi" ghi trên trang web: mỗi thao tác là một file mã hoá trên nhánh lenh-web (trang gửi bằng token GitHub
+      # của chủ kho). Áp vào dữ liệu theo mã thao tác — đã áp thì bỏ qua, nên giữ file mãi cũng không sao.
+      - name: Lenh tu web
+        run: |
+          set -euo pipefail
+          if git fetch --depth=1 origin lenh-web 2>/dev/null; then
+            rm -rf _ops && mkdir -p _ops/bin
+            git archive FETCH_HEAD ops 2>/dev/null | tar -x -C _ops/bin || true
+            if [ -d _ops/bin/ops ]; then
+              node deploy/web-tinh.mjs giai-lenh _ops/bin/ops _ops/json
+              python3 nhap_lenh_web.py --db market.db _ops/json
+            else
+              echo "Nhánh lenh-web chưa có thao tác nào."
+            fi
+          else
+            echo "Chưa có lệnh nào ghi từ web."
+          fi
+
       - name: Nhap cong thuc web
         if: ${{ inputs.nhap_cong_thuc }}
         run: python3 nhap_cong_thuc.py --db market.db

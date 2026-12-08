@@ -4,6 +4,8 @@
 //       dựng trang tĩnh: index.html (bản chỉ xem) + d/*.bin (số liệu nén gzip, mã hoá AES-256-GCM) + version.json
 //   node deploy/web-tinh.mjs khoa market.db market.db.enc     mã hoá file dữ liệu (để cất trên GitHub)
 //   node deploy/web-tinh.mjs giai market.db.enc market.db     giải mã
+//   node deploy/web-tinh.mjs giai-lenh <thư mục .bin> <thư mục .json>
+//       giải mã các thao tác "Lệnh của tôi" trang web gửi lên GitHub (khoá của trang; thử cả DFMARKET_PASSWORD_CU)
 //
 // Khoá = PBKDF2-SHA256(mật khẩu, salt, ITER). Trang dùng salt cố định trong deploy/static-salt.txt (không cần giữ bí mật)
 // để trình duyệt nhớ khoá được qua các lần dựng lại; file dữ liệu dùng salt ngẫu nhiên mỗi lần, ghi ở đầu file.
@@ -87,11 +89,34 @@ function unlockFile(src, dst) {
   console.log(`Đã giải mã ${src} -> ${dst}`);
 }
 
+function unlockOps(inDir, outDir) {
+  const salt = Buffer.from(siteSalt(), "base64");
+  const keys = [deriveKey(password(), salt)];
+  const old = (process.env.DFMARKET_PASSWORD_CU || "").replace(/\r?\n$/, "");
+  if (old && old !== password()) keys.push(deriveKey(old, salt));  // thao tác gửi lúc còn dùng mật khẩu cũ
+  fs.mkdirSync(outDir, { recursive: true });
+  let ok = 0, bad = 0;
+  for (const name of fs.readdirSync(inDir).sort()) {
+    if (!name.endsWith(".bin")) continue;
+    const buf = fs.readFileSync(path.join(inDir, name));
+    let plain = null;
+    for (const k of keys) {
+      try { plain = open(k, buf); break; } catch { /* thử khoá sau */ }
+    }
+    if (!plain) { bad++; console.error(`Bỏ qua ${name}: không giải mã được`); continue; }
+    if (plain[0] === 0x1f && plain[1] === 0x8b) plain = zlib.gunzipSync(plain);
+    fs.writeFileSync(path.join(outDir, name.replace(/\.bin$/, ".json")), plain);
+    ok++;
+  }
+  console.log(`Đã giải mã ${ok} thao tác lệnh từ web` + (bad ? `, ${bad} không giải mã được` : ""));
+}
+
 const [cmd, a, b] = process.argv.slice(2);
 try {
   if (cmd === "trang" && a && b) buildSite(a, b);
   else if (cmd === "khoa" && a && b) lockFile(a, b);
   else if (cmd === "giai" && a && b) unlockFile(a, b);
+  else if (cmd === "giai-lenh" && a && b) unlockOps(a, b);
   else {
     console.log("Cách dùng: node deploy/web-tinh.mjs trang <json> <trang> | khoa <db> <db.enc> | giai <db.enc> <db>");
     process.exit(2);

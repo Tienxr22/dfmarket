@@ -7,6 +7,7 @@ Rồi mở http://127.0.0.1:8765 (app tự mở trình duyệt).
 import argparse
 import base64
 import csv
+import hashlib
 import hmac
 import io
 import json
@@ -19,6 +20,7 @@ import sys
 import tempfile
 import threading
 import time
+import uuid
 import webbrowser
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -56,6 +58,8 @@ CREATE TABLE IF NOT EXISTS prices (
 CREATE INDEX IF NOT EXISTS idx_prices_item_time ON prices(item_id, observed_at);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 -- lệnh của người dùng: mỗi dòng là một lô đã mua; bán (một phần) thì tách thành dòng đã bán riêng
+-- thao tác lệnh ghi từ trang web (qua GitHub) đã áp: không áp lại; error = lý do không áp được
+CREATE TABLE IF NOT EXISTS web_ops (id TEXT PRIMARY KEY, applied_at TEXT NOT NULL, error TEXT);
 CREATE TABLE IF NOT EXISTS trades (
     id INTEGER PRIMARY KEY,
     item_id INTEGER NOT NULL REFERENCES items(id) ON DELETE CASCADE,
@@ -119,6 +123,13 @@ class Store:
         for col in ("price_src", "price_note"):
             if col not in have:
                 self.conn.execute(f"ALTER TABLE recipe_materials ADD COLUMN {col} TEXT")
+        # mã lệnh ổn định giữa các bản dữ liệu (máy nhà / GitHub): trang web sửa lệnh theo mã này, không theo số id
+        if "uid" not in {r[1] for r in self.conn.execute("PRAGMA table_info(trades)")}:
+            self.conn.execute("ALTER TABLE trades ADD COLUMN uid TEXT")
+        for r in self.conn.execute("SELECT id, item_id, buy_price, bought_at FROM trades WHERE uid IS NULL").fetchall():
+            # lệnh cũ: mã tính từ nội dung, để hai bản dữ liệu tách từ cùng một bản cho cùng mã
+            seed = f"{r['id']}|{r['item_id']}|{r['buy_price']}|{r['bought_at']}".encode()
+            self.conn.execute("UPDATE trades SET uid = ? WHERE id = ?", ("t" + hashlib.sha1(seed).hexdigest()[:12], r["id"]))
         self.conn.commit()
 
     def query(self, sql, args=()):
@@ -215,7 +226,7 @@ class Store:
         )
 
     # --- lệnh mua/bán của người dùng ---
-    def add_trade(self, item, qty, price=None, total=None, bought_at=None, note=None):
+    def add_trade(self, item, qty, price=None, total=None, bought_at=None, note=None, uid=None):
         """Ghi một lô đã mua. Nhận giá mỗi viên (price) hoặc tổng tiền (total) như game hiển thị."""
         qty = int(qty or 0)
         if qty <= 0:
@@ -227,12 +238,12 @@ class Store:
         else:
             raise ValueError("Cần giá mỗi viên hoặc tổng tiền đã trả")
         cur = self.execute(
-            "INSERT INTO trades(item_id, qty, buy_price, bought_at, note) VALUES (?, ?, ?, ?, ?)",
-            (self.item_id(item), qty, buy, parse_time(bought_at), (note or "").strip() or None),
+            "INSERT INTO trades(item_id, qty, buy_price, bought_at, note, uid) VALUES (?, ?, ?, ?, ?, ?)",
+            (self.item_id(item), qty, buy, parse_time(bought_at), (note or "").strip() or None, uid or uuid.uuid4().hex[:16]),
         )
         return cur.lastrowid
 
-    def sell_trade(self, trade_id, qty, price, sold_at=None):
+    def sell_trade(self, trade_id, qty, price, sold_at=None, split_uid=None):
         """Ghi đã bán qty viên của một lô ở giá price mỗi viên. Bán một phần thì tách phần đã bán thành dòng riêng."""
         rows = self.query("SELECT * FROM trades WHERE id = ?", (trade_id,))
         if not rows:
@@ -248,12 +259,51 @@ class Store:
             if qty < t["qty"]:
                 self.conn.execute("UPDATE trades SET qty = qty - ? WHERE id = ?", (qty, trade_id))
                 self.conn.execute(
-                    """INSERT INTO trades(item_id, qty, buy_price, bought_at, sell_price, sold_at, note)
-                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                    (t["item_id"], qty, t["buy_price"], t["bought_at"], price, when, t["note"]),
+                    """INSERT INTO trades(item_id, qty, buy_price, bought_at, sell_price, sold_at, note, uid)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (t["item_id"], qty, t["buy_price"], t["bought_at"], price, when, t["note"],
+                     split_uid or uuid.uuid4().hex[:16]),
                 )
             else:
                 self.conn.execute("UPDATE trades SET sell_price = ?, sold_at = ? WHERE id = ?", (price, when, trade_id))
+
+    def apply_web_ops(self, ops):
+        """Áp các thao tác lệnh ghi từ trang web (mua / đã bán / xoá, chỉ theo mã lệnh uid), theo thứ tự thời gian.
+        Thao tác nào đã áp (bảng web_ops) thì bỏ qua — chạy lại bao nhiêu lần cũng vậy, kể cả sau khi máy nhà đẩy dữ liệu
+        lên đè (thao tác vẫn nằm trên GitHub, áp lại vào bản mới). Trả về (số áp được, số lỗi)."""
+        done = {r["id"] for r in self.query("SELECT id FROM web_ops")}
+        ok = bad = 0
+        for op in sorted(ops, key=lambda o: (o.get("ts") or "", o.get("id") or "")):
+            oid = str(op.get("id") or "")
+            if not oid or oid in done:
+                continue
+            err = None
+            try:
+                kind, uid = op.get("kind"), str(op.get("uid") or "")
+                if not uid:
+                    raise ValueError("thiếu mã lệnh")
+                found = self.query("SELECT id FROM trades WHERE uid = ?", (uid,))
+                if kind == "add":
+                    if not found:  # thêm hai lần (vd gửi lại) thì vẫn chỉ một lệnh
+                        self.add_trade(op.get("item"), op.get("qty"), op.get("price"), op.get("total"),
+                                       op.get("bought_at"), op.get("note"), uid=uid)
+                elif kind == "sell":
+                    if not found:
+                        raise ValueError("không thấy lệnh để ghi đã bán")
+                    self.sell_trade(found[0]["id"], op.get("qty"), op.get("price"), op.get("sold_at"),
+                                    split_uid=f"{uid}:{oid}"[:40])
+                elif kind == "delete":
+                    if found:
+                        self.execute("DELETE FROM trades WHERE uid = ?", (uid,))
+                else:
+                    raise ValueError(f"không hiểu thao tác {kind!r}")
+                ok += 1
+            except Exception as e:  # dữ liệu sai: ghi lỗi để trang báo, không chặn các thao tác khác
+                err, bad = str(e)[:200], bad + 1
+            self.execute("INSERT OR REPLACE INTO web_ops(id, applied_at, error) VALUES (?, ?, ?)",
+                         (oid, datetime.now().isoformat(timespec="seconds"), err))
+            done.add(oid)
+        return ok, bad
 
     # --- công thức chế tạo ---
     def save_recipe(self, data):

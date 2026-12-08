@@ -65,6 +65,10 @@ body.static [data-del-price], body.static [data-del-trade], body.static [data-fa
 body.static [data-office-trade], body.static [data-unfav-item], body.static [data-wr-import],
 body.static [data-watch-ammo-craft] { display: none !important; }
 body.static [data-fav-recipe] { pointer-events: none; opacity: .6; }
+/* trang chỉ xem đã dán token GitHub: ghi được "Lệnh của tôi" (đồng bộ qua GitHub) */
+body.static.web-write #tradePanel { display: block !important; }
+body.static.web-write [data-sell] { display: inline-flex !important; }
+body.static.web-write [data-del-trade] { display: inline-block !important; }
 .sync-bar[hidden], .sync-bar [hidden] { display: none !important; }
 #toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1000; max-width: calc(100% - 32px);
   display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 12px; background: var(--panel); color: var(--ink);
@@ -374,7 +378,8 @@ details.explain p { margin: 10px 0 0; }
       <p class="hint">Giá đạn có nhịp tuần: tối thứ 7 / chủ nhật thường đắt nhất, sáng thứ 3–5 rẻ nhất (chênh ~8–9% trên cả chợ).
         Mua giữ vài ngày rồi bán có thể lời dù trong 24 giờ không lời. App thử lại trên <b>từng tuần</b> đã có: mua ở giá thường gặp
         của buổi mua, bán ở giá thường gặp của buổi bán (buổi sáng 01–13h, chiều tối 13–01h; giữ tối đa 6,5 ngày), đã trừ phí + cọc.
-        Giá ghi bên cạnh = giá thường gặp của buổi đó 4 tuần gần nhất. Cần ít nhất 3 tuần dữ liệu; ít tuần thì kết quả còn non.</p></div></div>
+        Giờ ghi kèm = giờ thường rẻ nhất (mua) / đắt nhất (bán) trong buổi đó của đúng thứ đó; lời trong bảng tính theo giá
+        thường gặp cả buổi nên mua / bán đúng giờ thì thường lời hơn. Cần ít nhất 3 tuần dữ liệu; ít tuần thì kết quả còn non.</p></div></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Loại đạn</th><th>Mua</th><th>Bán</th><th>Lời/viên sau phí</th><th>Số tuần có lời</th><th>Tuần tệ nhất</th></tr></thead>
       <tbody id="dashWeekly"></tbody>
@@ -436,7 +441,23 @@ details.explain p { margin: 10px 0 0; }
   </div>
   <div class="cards" id="tradeKpis" style="margin-bottom:16px"></div>
 
-  <div class="panel no-static">
+  <div class="panel" id="ghSyncPanel" hidden>
+    <div class="panel-head"><div><h3>Ghi lệnh trên web — đồng bộ qua GitHub</h3>
+      <p class="hint">Trang web không có máy chủ, nên lệnh ghi ở đây được <b>mã hoá bằng mật khẩu trang</b> rồi gửi lên kho GitHub của bạn
+        (nhánh <code>lenh-web</code>) bằng token GitHub. Lượt cập nhật hàng giờ (phút 13) gộp vào dữ liệu chung — máy nhà lấy về bằng
+        <code>deploy\github-lay-du-lieu.bat</code>. Trong lúc chờ, lệnh vừa ghi vẫn hiện ở đây (⏳). Token chỉ lưu trên máy này,
+        đã mã hoá bằng mật khẩu trang; gỡ bất cứ lúc nào (và thu hồi trên GitHub nếu mất máy).</p></div></div>
+    <div class="panel-body">
+      <form id="ghTokenForm" class="row" autocomplete="off">
+        <label class="field" style="flex:1;min-width:240px"><span>Token GitHub (fine-grained, chỉ kho dfmarket, quyền Contents: Read and write)</span>
+          <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+        <button class="btn" type="submit">Lưu token</button>
+      </form>
+      <div id="ghSyncStatus" class="msg"></div>
+    </div>
+  </div>
+
+  <div class="panel no-static" id="tradePanel">
     <div class="panel-head"><div><h3>Ghi lệnh mua</h3>
       <p class="hint">Nhập <b>giá mỗi viên</b> hoặc <b>tổng tiền</b> đã trả (như dòng Total Price trong game) — điền một trong hai là đủ.</p></div></div>
     <div class="panel-body">
@@ -940,7 +961,7 @@ async function staticUnlock() {
   if (!window.isSecureContext || !crypto.subtle) throw new Error("Cần mở trang bằng https:// để giải mã số liệu.");
   try {
     const saved = localStorage.getItem(staticStore());
-    if (saved && await staticTryKey(await crypto.subtle.importKey("raw", b64d(saved), "AES-GCM", true, ["decrypt"]))) return;
+    if (saved && await staticTryKey(await crypto.subtle.importKey("raw", b64d(saved), "AES-GCM", true, ["encrypt", "decrypt"]))) return;
   } catch { /* trình duyệt chặn bộ nhớ / khoá cũ đã đổi mật khẩu: hỏi lại */ }
   $("#gate").hidden = false;
   $("#gatePw").focus();
@@ -951,7 +972,7 @@ async function staticUnlock() {
     try {
       const base = await crypto.subtle.importKey("raw", new TextEncoder().encode($("#gatePw").value), "PBKDF2", false, ["deriveKey"]);
       const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64d(STATIC.salt), iterations: STATIC.iter, hash: "SHA-256" },
-        base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+        base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
       if (!await staticTryKey(key)) { msg.className = "msg err"; msg.textContent = "Sai mật khẩu."; return; }
       try {
         if ($("#gateRemember").checked) localStorage.setItem(staticStore(), b64e(new Uint8Array(await crypto.subtle.exportKey("raw", key))));
@@ -963,8 +984,9 @@ async function staticUnlock() {
   }));
 }
 async function staticApi(path, opts) {
-  if ((opts.method && opts.method !== "GET") || opts.body) throw new Error(READONLY);
   const key = path.split("?")[0];
+  if ((opts.method && opts.method !== "GET") || opts.body) return webWrite(key, opts);
+  if (key === "/api/trades" && key in staticMain.pages) return mergeOps(structuredClone(staticMain.pages[key]));
   if (key in staticMain.pages) return structuredClone(staticMain.pages[key]);
   const m = key.match(/^\/api\/item\/(\d+)$/);
   if (!m) throw new Error(READONLY);
@@ -972,8 +994,157 @@ async function staticApi(path, opts) {
   if (!staticItems.has(m[1])) staticItems.set(m[1], staticFetch(`item-${m[1]}`).catch((e) => { staticItems.delete(m[1]); throw e; }));
   return structuredClone(await staticItems.get(m[1]));
 }
+// --- "Lệnh của tôi" trên trang chỉ xem: mỗi thao tác (mua / đã bán / xoá) mã hoá bằng khoá của trang, gửi lên nhánh lenh-web
+// của kho GitHub bằng token của chủ kho; lượt cập nhật hàng giờ áp vào dữ liệu (nhap_lenh_web.py). Trong lúc chờ: áp tạm ở đây.
+const GH_TOKEN_KEY = "dfm-gh-token", GH_OPS_KEY = "dfm-lenh-cho", GH_BRANCH = "lenh-web";
+let ghToken = null;
+const ghRepo = () => {
+  try { const o = localStorage.getItem("dfm-gh-repo"); if (o) return o; } catch { /* không đọc được */ }
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return location.hostname.endsWith(".github.io") && seg ? `${location.hostname.split(".")[0]}/${seg}` : "";
+};
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+async function sealBytes(bytes) {  // 12 byte IV + bản mã + tag — giống deploy/web-tinh.mjs
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, staticKey, bytes));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  return out;
+}
+async function openBytes(buf) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(0, 12) }, staticKey, buf.subarray(12)));
+}
+const pendingOps = () => { try { return JSON.parse(localStorage.getItem(GH_OPS_KEY) || "[]"); } catch { return []; } };
+const savePending = (ops) => { try { localStorage.setItem(GH_OPS_KEY, JSON.stringify(ops)); } catch { /* đầy bộ nhớ */ } };
+async function ghApi(path, opts = {}) {
+  const repo = ghRepo();
+  if (!repo) throw new Error("Không biết kho GitHub của trang này.");
+  return fetch(`https://api.github.com/repos/${repo}${path}`, { ...opts, headers: {
+    Authorization: `Bearer ${ghToken}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+    ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
+}
+async function ghError(r) {
+  const m = (await r.json().catch(() => ({}))).message || "";
+  return new Error(r.status === 401 ? "Token GitHub sai hoặc đã hết hạn — dán token mới."
+    : r.status === 403 || r.status === 404 ? `Token không có quyền ghi vào kho ${ghRepo()} (cần Contents: Read and write). ${m}`
+    : `GitHub báo lỗi ${r.status}: ${m}`);
+}
+async function ensureBranch() {  // nhánh lenh-web: tạo từ main lần đầu
+  const r = await ghApi(`/branches/${GH_BRANCH}`);
+  if (r.ok) return;
+  if (r.status !== 404) throw await ghError(r);
+  const main = await ghApi("/git/ref/heads/main");
+  if (!main.ok) throw await ghError(main);
+  const c = await ghApi("/git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/heads/${GH_BRANCH}`, sha: (await main.json()).object.sha }) });
+  if (!c.ok && c.status !== 422) throw await ghError(c);  // 422: vừa có ai tạo rồi
+}
+async function pushOp(op) {
+  const name = `ops/${op.ts.replace(/[^0-9]/g, "").slice(0, 14)}-${op.id}.bin`;
+  const body = JSON.stringify({ message: "Lệnh từ web", branch: GH_BRANCH,
+    content: b64e(await sealBytes(new TextEncoder().encode(JSON.stringify(op)))) });
+  let r = await ghApi(`/contents/${name}`, { method: "PUT", body });
+  if (r.status === 404 || r.status === 422) { await ensureBranch(); r = await ghApi(`/contents/${name}`, { method: "PUT", body }); }
+  if (!r.ok) throw await ghError(r);
+}
+// lệnh đang hiện trên trang (đã gộp thao tác đang chờ) — để tìm mã lệnh khi bấm "Đã bán" / xoá
+const currentTrade = (id) => tradeData.trades.find((t) => t.id === +id);
+async function webWrite(key, opts) {
+  if (!ghToken) throw new Error(`${READONLY} Muốn ghi lệnh trên web: dán token GitHub ở trang Lệnh của tôi.`);
+  const b = opts.body || {}, base = { id: rid(), ts: new Date().toISOString() };
+  let op, m;
+  if (key === "/api/trades" && opts.method === "POST") {
+    const qty = parseInt(b.qty, 10), price = parsePriceInput(b.price), total = parsePriceInput(b.total);
+    if (!String(b.item || "").trim()) throw new Error("Thiếu tên vật phẩm");
+    if (!(qty > 0)) throw new Error("Số lượng phải lớn hơn 0");
+    if (!(price > 0) && !(total > 0)) throw new Error("Cần giá mỗi viên hoặc tổng tiền đã trả");
+    op = { ...base, kind: "add", uid: rid(), item: b.item, qty, price: price > 0 ? price : null, total: price > 0 ? null : total,
+           bought_at: b.bought_at || localNow(), note: b.note || null };
+  } else if ((m = key.match(/^\/api\/trades\/(-?\d+)\/sell$/))) {
+    const t = currentTrade(m[1]);
+    if (!t || !t.uid) throw new Error("Không tìm thấy lệnh");
+    const qty = parseInt(b.qty || t.qty, 10), price = parsePriceInput(b.price);
+    if (!(qty > 0 && qty <= t.qty)) throw new Error(`Số lượng bán phải từ 1 đến ${t.qty}`);
+    if (!(price > 0)) throw new Error("Giá bán không hợp lệ");
+    op = { ...base, kind: "sell", uid: t.uid, qty, price, sold_at: b.sold_at || localNow() };
+  } else if ((m = key.match(/^\/api\/trades\/(-?\d+)$/)) && opts.method === "DELETE") {
+    const t = currentTrade(m[1]);
+    if (!t || !t.uid) throw new Error("Không tìm thấy lệnh");
+    op = { ...base, kind: "delete", uid: t.uid };
+  } else {
+    throw new Error(READONLY);
+  }
+  await pushOp(op);
+  savePending([...pendingOps(), op]);
+  ghStatus();
+  return { ok: true };
+}
+// áp tạm các thao tác chưa có trong số liệu mới nhất (lượt cập nhật chưa chạy) lên danh sách lệnh
+function mergeOps(page) {
+  const applied = staticMain.web_ops || {}, keep = pendingOps().filter((op) => !(op.id in applied));
+  if (keep.length !== pendingOps().length) { savePending(keep); ghStatus(); }
+  const trades = page.trades, num = (v) => (typeof v === "number" ? v : parsePriceInput(v));
+  let tmp = -1;
+  for (const op of keep) {
+    const i = trades.findIndex((t) => t.uid === op.uid);
+    if (op.kind === "add" && i < 0) {
+      const item = state.items.find((x) => x.name === op.item);
+      trades.unshift({ id: tmp--, uid: op.uid, item_id: item ? item.id : null, item: op.item, qty: op.qty,
+        buy_price: op.price ? num(op.price) : num(op.total) / op.qty, bought_at: op.bought_at, sell_price: null, sold_at: null,
+        note: op.note, pending: true });
+    } else if (op.kind === "sell" && i >= 0) {
+      const t = trades[i];
+      if (op.qty < t.qty) {
+        t.qty -= op.qty; t.pending = true;
+        trades.unshift({ ...t, id: tmp--, uid: `${op.uid}:${op.id}`, qty: op.qty, sell_price: num(op.price), sold_at: op.sold_at });
+      } else Object.assign(t, { sell_price: num(op.price), sold_at: op.sold_at, pending: true });
+    } else if (op.kind === "delete" && i >= 0) trades.splice(i, 1);
+  }
+  return page;
+}
+function ghStatus() {
+  const box = $("#ghSyncStatus");
+  if (!box) return;
+  const n = pendingOps().length, errs = Object.entries(staticMain.web_ops || {}).filter(([, e]) => e);
+  $("#ghTokenForm").hidden = !!ghToken;
+  box.className = "msg" + (ghToken ? " ok" : "");
+  box.innerHTML = ghToken
+    ? `Đã bật ghi lệnh trên web (kho ${esc(ghRepo())}).${n ? ` <b>${n}</b> thao tác đang chờ lượt cập nhật tới (phút 13 mỗi giờ).` : ""}
+       <button class="btn ghost" type="button" id="ghForget" style="padding:3px 10px;margin-left:8px">Gỡ token</button>`
+      + (errs.length ? `<div class="neg" style="margin-top:6px">Có ${errs.length} thao tác không áp được: ${errs.slice(-3).map(([, e]) => esc(e)).join("; ")}</div>` : "")
+    : "Chưa bật: dán token để ghi lệnh mua / đã bán / xoá ngay trên web.";
+  document.body.classList.toggle("web-write", !!ghToken);
+}
+async function ghLoadToken() {
+  try {
+    const v = localStorage.getItem(GH_TOKEN_KEY);
+    ghToken = v ? new TextDecoder().decode(await openBytes(b64d(v))) : null;
+  } catch { ghToken = null; }  // đổi mật khẩu trang: token cũ không mở được nữa, dán lại
+}
+$("#ghTokenForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const box = $("#ghSyncStatus"), tok = $("#ghToken").value.trim();
+  if (!tok) return;
+  box.className = "msg"; box.textContent = "Đang kiểm tra token…";
+  const prev = ghToken;
+  ghToken = tok;
+  try {
+    await ensureBranch();  // cũng là phép thử quyền ghi
+    localStorage.setItem(GH_TOKEN_KEY, b64e(await sealBytes(new TextEncoder().encode(tok))));
+    $("#ghToken").value = "";
+    ghStatus();
+    if (currentTab === "trades") loadTrades();
+  } catch (err) { ghToken = prev; box.className = "msg err"; box.textContent = err.message; }
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#ghForget")) return;
+  if (!confirm("Gỡ token GitHub khỏi máy này? (Thao tác đã gửi vẫn được áp.)")) return;
+  try { localStorage.removeItem(GH_TOKEN_KEY); } catch { /* không xoá được */ }
+  ghToken = null; ghStatus();
+});
+
 function staticReady() {
   $("#staticBar").hidden = false;
+  $("#ghSyncPanel").hidden = false;
+  ghLoadToken().then(ghStatus);
   $("#staticText").textContent = `Bản chỉ xem · giá lúc ${when(staticMain.prices_at || staticMain.exported_at)}`;
   $$(".settings input, .settings select, #officeForm select").forEach((el) => { el.disabled = true; el.title = READONLY; });
   // trang được dựng lại mỗi giờ: thấy bản mới thì mời tải lại
@@ -1894,8 +2065,10 @@ function renderWeekly(rows) {
     return `<tr class="click" data-open="${r.id}">
       <td class="name">${icn(r.name)}${esc(r.name)}<div style="margin-top:3px"><span class="badge ${ok ? "v-buy" : b.median_pct > 0 ? "v-consider" : "v-avoid"}">${
         ok ? "Có lãi" : b.median_pct > 0 ? "Hên xui" : "Không lời"}</span></div></td>
-      <td class="num"><b>${slotName(b.buy)}</b><div class="hint" style="margin:2px 0 0">~${fmt(buy)}</div></td>
-      <td class="num"><b>${slotName(b.sell)}</b><div class="hint" style="margin:2px 0 0">~${fmt(sell)} · giữ ${Math.round(b.hold_h / 24 * 10) / 10} ngày</div></td>
+      <td class="num"><b>${slotName(b.buy)}</b>${b.buy_hour != null ? `<div style="margin-top:3px">${timePill(b.buy_hour, "buy")} ~${fmt(b.buy_hour_price)}</div>` : ""}
+        <div class="hint" style="margin:2px 0 0">cả buổi thường ~${fmt(buy)}</div></td>
+      <td class="num"><b>${slotName(b.sell)}</b>${b.sell_hour != null ? `<div style="margin-top:3px">${timePill(b.sell_hour, "sell")} ~${fmt(b.sell_hour_price)}</div>` : ""}
+        <div class="hint" style="margin:2px 0 0">cả buổi thường ~${fmt(sell)} · giữ ${Math.round(b.hold_h / 24 * 10) / 10} ngày</div></td>
       <td class="num ${b.median_pct > 0 ? "pos" : "neg"}"><b>${pct(b.median_pct)}</b>${per != null ? `<div style="font-size:12px">${money(per)}/viên</div>` : ""}</td>
       <td class="num">${b.win_pct}% <span style="color:var(--muted)">(${b.weeks} tuần)</span></td>
       <td class="num ${b.worst_pct < 0 ? "neg" : ""}">${pct(b.worst_pct)}</td></tr>`;
@@ -2213,7 +2386,8 @@ function renderTrades() {
     const hint = cur == null ? "Chưa có giá chợ"
       : cur >= be ? `<span class="pos">Giá chợ hiện tại: đã lời</span>` : `<span class="neg">Giá chợ hiện tại: chưa hoà vốn</span>`;
     return `<tr data-trade="${t.id}">
-      <td class="name" style="min-width:190px">${itemLink(t.item_id, t.item)}${t.note ? ` <span class="hint">· ${esc(t.note)}</span>` : ""}
+      <td class="name" style="min-width:190px">${t.item_id ? itemLink(t.item_id, t.item) : esc(t.item)}${t.note ? ` <span class="hint">· ${esc(t.note)}</span>` : ""}
+        ${t.pending ? `<span class="badge v-consider" title="Đã gửi lên GitHub, lượt cập nhật tới sẽ gộp vào dữ liệu">⏳ chờ cập nhật</span>` : ""}
         <div style="font-weight:400;font-size:12px;margin-top:2px">${hint}</div>
         <div class="hint" style="margin:0;font-weight:400">Treo ~<b>${fmt(sug)}</b>${m.priciest_hour != null ? ` · thường đắt nhất ${hourLabel(m.priciest_hour)}` : ""}</div>
         <div class="hint" style="margin:2px 0 0;font-weight:400;white-space:normal">📌 ${list24Text(t.list24, t.buy_price, "từ giá bạn đã mua")}</div>
@@ -2239,7 +2413,7 @@ function renderTrades() {
 
   $("#closedBody").innerHTML = closed.length ? closed.map((t) => {
     const c = tradeCalc(t, t.sell_price);
-    return `<tr><td class="name">${itemLink(t.item_id, t.item)}</td><td class="num">${fmt(t.qty)}</td>
+    return `<tr><td class="name">${t.item_id ? itemLink(t.item_id, t.item) : esc(t.item)}${t.pending ? ` <span class="badge v-consider">⏳</span>` : ""}</td><td class="num">${fmt(t.qty)}</td>
       <td class="num">${fmt(t.buy_price)}</td><td class="num">${fmt(t.sell_price)}</td>
       <td class="num">${fmt(c.cost)}</td><td class="num">${fmt(c.net)}</td>
       <td class="num"><b>${money(c.profit)}</b></td><td class="num ${c.ret > 0 ? "pos" : "neg"}">${pct(c.ret)}</td>

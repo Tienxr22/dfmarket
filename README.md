@@ -224,6 +224,12 @@ Không mua được lúc rạng sáng? Trang này chỉ xét **giờ mua trong k
   (đã đối chiếu: 240 viên x 6.825 → nhận 1.421.820, đúng như "Expected Profit" trong game).
 - **Đã bán…:** ghi số lượng và giá bán thật (bán một phần cũng được, phần còn lại vẫn nằm ở "Đang giữ").
   Bảng **Đã bán** cộng dồn lời/lỗ đã chốt.
+- **Ghi lệnh trên trang web (điện thoại):** dán một lần **token GitHub** (fine-grained, chỉ kho dfmarket, quyền
+  *Contents: Read and write*) ở khung "Ghi lệnh trên web" của trang Lệnh của tôi. Mỗi thao tác (mua / đã bán / xoá) được mã hoá
+  bằng mật khẩu trang và gửi lên nhánh `lenh-web` của kho; lượt cập nhật hàng giờ giải mã (`deploy/web-tinh.mjs giai-lenh`) và áp
+  vào dữ liệu (`nhap_lenh_web.py`) theo mã lệnh — áp lại không bị trùng, máy nhà đẩy dữ liệu lên đè thì thao tác vẫn được áp lại.
+  Trong lúc chờ, lệnh vừa ghi hiện ngay với dấu ⏳. Token lưu trên máy đó, đã mã hoá bằng mật khẩu trang; mất máy thì thu hồi
+  token trên GitHub (Settings → Developer settings → Personal access tokens).
 
 ## Tab Tổng quan: nên mua hay không
 
