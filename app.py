@@ -544,6 +544,25 @@ def is_ammo(category):
     return (category or "").startswith("Đạn")
 
 
+_PRIOR_CACHE = {}
+
+
+def ammo_week_prior(store):
+    """Nhịp tuần chung của chợ đạn (4 tuần gần nhất) cho mô hình dự đoán; tính lại khi có giá mới."""
+    last = store.query("SELECT MAX(observed_at) AS t FROM prices")[0]["t"]
+    if not last:
+        return {}
+    if last not in _PRIOR_CACHE:
+        since = (datetime.fromisoformat(last) - timedelta(days=28)).isoformat(timespec="seconds")
+        ammo, grouped = ammo_item_ids(store), {}
+        for r in store.all_prices(since):
+            if r["item_id"] in ammo:
+                grouped.setdefault(r["item_id"], []).append((datetime.fromisoformat(r["observed_at"]), r["price"]))
+        _PRIOR_CACHE.clear()
+        _PRIOR_CACHE[last] = analysis.week_prior([clean_points(v) for v in grouped.values()])
+    return _PRIOR_CACHE[last]
+
+
 def ammo_item_ids(store):
     """ID các món là đạn. Dữ liệu cũ chưa biết nhóm thì tạm coi các món đang theo dõi là đạn."""
     ids = {r["item_id"] for r in store.query("SELECT item_id FROM ext_items WHERE category LIKE 'Đạn%'")}
@@ -573,6 +592,7 @@ def build_dashboard(store, days, fee_rate, min_samples):
     meta = {r["item_id"]: r for r in store.query(
         """SELECT e.item_id, e.ext_id, e.category, e.guide_price, e.no_history, w.ext_id IS NOT NULL AS watched
            FROM ext_items e LEFT JOIN watchlist w ON w.ext_id = e.ext_id""")}
+    prior = ammo_week_prior(store)  # nhịp tuần chung của chợ đạn cho mô hình dự đoán
     out = []
     for item_id, g in grouped.items():
         a = analysis.analyze(g["points"], fee_rate, min_samples)
@@ -587,7 +607,9 @@ def build_dashboard(store, days, fee_rate, min_samples):
                     "guide_price": m.get("guide_price"), "watched": bool(m.get("watched")),
                     "no_history": bool(m.get("no_history")),
                     # mô hình dự đoán giá 24 giờ tới (chỉ đạn: mua về bán lại được)
-                    "forecast": analysis.price_forecast(clean) if clean and is_ammo(m.get("category")) else None})
+                    "forecast": analysis.price_forecast(clean, prior=prior) if clean and is_ammo(m.get("category")) else None,
+                    # mua tích trữ theo tuần: mua buổi nào, bán buổi nào lời nhất (chỉ đạn)
+                    "weekly": analysis.weekly_flip(clean, fee_rate) if clean and is_ammo(m.get("category")) else None})
     return out
 
 
@@ -626,6 +648,7 @@ def build_recipes(store, days, fee_rate, buy_from, buy_to, sell_until=24):
         return cache[item_id]
 
     dep = list24_params(store)[1]
+    prior = ammo_week_prior(store)
     out = []
     for r in store.recipes():
         mats = [{"name": m["name"], "item_id": m["item_id"], "qty": m["qty"], "points": points(m["item_id"]),
@@ -633,7 +656,8 @@ def build_recipes(store, days, fee_rate, buy_from, buy_to, sell_until=24):
                 for m in r["materials"]]
         out.append({**r, "workshop_name": WORKSHOPS.get(r["workshop"], r["workshop"]),
                     "analysis": analysis.craft_analysis(mats, points(r["output_item_id"]), r["output_qty"],
-                                                        r["craft_minutes"], fee_rate, buy_from, buy_to, sell_until),
+                                                        r["craft_minutes"], fee_rate, buy_from, buy_to, sell_until,
+                                                        prior=prior),
                     # chế xong treo bán ngay, để 24 giờ: nên treo giá bao nhiêu mỗi cái
                     "list24": analysis.sell_24h(points(r["output_item_id"]), fee_rate, dep),
                     # giá thành phẩm theo thứ trong tuần (so với mấy ngày quanh)

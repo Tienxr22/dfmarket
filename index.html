@@ -369,22 +369,17 @@ details.explain p { margin: 10px 0 0; }
   </div>
 
   <div class="panel">
-    <div class="panel-head">
-      <div>
-        <h3>Giờ mua — giờ bán cho từng loại đạn</h3>
-        <p class="hint">App thử mọi cặp "mua lúc X → bán lúc Y" trên từng ngày đã có (sau phí), chọn cặp lãi nhiều và đều nhất.
-          <b>Tin cậy cao</b> = lãi ≥5% mỗi lượt, lời ≥80% số ngày, ≥5 ngày dữ liệu, theo nhịp chung của chợ (rẻ lúc rạng sáng, đắt buổi tối).</p>
-      </div>
-      <div class="filters">
-        <button class="chip hchip active" data-c="good">Tin cậy cao &amp; trung bình</button>
-        <button class="chip hchip" data-c="all">Tất cả</button>
-      </div>
-    </div>
+    <div class="panel-head"><div>
+      <h3>📅 Mua tích trữ theo tuần — mua thứ mấy, bán thứ mấy</h3>
+      <p class="hint">Giá đạn có nhịp tuần: tối thứ 7 / chủ nhật thường đắt nhất, sáng thứ 3–5 rẻ nhất (chênh ~8–9% trên cả chợ).
+        Mua giữ vài ngày rồi bán có thể lời dù trong 24 giờ không lời. App thử lại trên <b>từng tuần</b> đã có: mua ở giá thường gặp
+        của buổi mua, bán ở giá thường gặp của buổi bán (buổi sáng 01–13h, chiều tối 13–01h; giữ tối đa 6,5 ngày), đã trừ phí + cọc.
+        Giá ghi bên cạnh = giá thường gặp của buổi đó 4 tuần gần nhất. Cần ít nhất 3 tuần dữ liệu; ít tuần thì kết quả còn non.</p></div></div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Loại đạn</th><th>Mua lúc</th><th>Bán lúc</th><th>Giá mua thường</th><th>Giá bán thường</th>
-        <th>Lãi mỗi lượt</th><th>Số ngày có lời</th><th>Độ tin cậy</th></tr></thead>
-      <tbody id="dashHours"></tbody>
+      <thead><tr><th>Loại đạn</th><th>Mua</th><th>Bán</th><th>Lời/viên sau phí</th><th>Số tuần có lời</th><th>Tuần tệ nhất</th></tr></thead>
+      <tbody id="dashWeekly"></tbody>
     </table></div>
+    <div id="dashWeeklyMore"></div>
   </div>
 
   <div class="panel">
@@ -1881,6 +1876,32 @@ async function loadDash() {
   renderDash();
 }
 
+// --- Mua tích trữ theo tuần: mua buổi nào, bán buổi nào lời nhất (thử lại trên từng tuần) ---
+let weeklyRows = [];
+const slotName = (k) => { const [wd, half] = k.split("-").map(Number); return `${["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "CN"][wd]} ${half ? "chiều tối" : "sáng"}`; };
+function renderWeekly(rows) {
+  weeklyRows = rows;
+  const box = $("#dashWeekly");
+  if (!box) return;
+  const fee = feeTotal() / 100;
+  const list = rows.filter((r) => r.weekly && r.weekly.best && r.weekly.best.length)
+    .map((r) => ({ r, b: r.weekly.best[0], sp: r.weekly.slot_price }))
+    .sort((x, y) => y.b.median_pct - x.b.median_pct || y.b.win_pct - x.b.win_pct);
+  $("#dashWeeklyMore").innerHTML = moreBtn("weekly", list.length, 5, "loại đạn");
+  box.innerHTML = list.length ? topRows("weekly", list, 5).map(({ r, b, sp }) => {
+    const buy = sp[b.buy], sell = sp[b.sell], per = buy && sell ? Math.round(sell * (1 - fee) - buy) : null;
+    const ok = b.median_pct > 0 && b.win_pct >= 60;
+    return `<tr class="click" data-open="${r.id}">
+      <td class="name">${icn(r.name)}${esc(r.name)}<div style="margin-top:3px"><span class="badge ${ok ? "v-buy" : b.median_pct > 0 ? "v-consider" : "v-avoid"}">${
+        ok ? "Có lãi" : b.median_pct > 0 ? "Hên xui" : "Không lời"}</span></div></td>
+      <td class="num"><b>${slotName(b.buy)}</b><div class="hint" style="margin:2px 0 0">~${fmt(buy)}</div></td>
+      <td class="num"><b>${slotName(b.sell)}</b><div class="hint" style="margin:2px 0 0">~${fmt(sell)} · giữ ${Math.round(b.hold_h / 24 * 10) / 10} ngày</div></td>
+      <td class="num ${b.median_pct > 0 ? "pos" : "neg"}"><b>${pct(b.median_pct)}</b>${per != null ? `<div style="font-size:12px">${money(per)}/viên</div>` : ""}</td>
+      <td class="num">${b.win_pct}% <span style="color:var(--muted)">(${b.weeks} tuần)</span></td>
+      <td class="num ${b.worst_pct < 0 ? "neg" : ""}">${pct(b.worst_pct)}</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="empty">Chưa đủ dữ liệu theo tuần (cần ít nhất 3 tuần có giá từng giờ).</td></tr>`;
+}
+
 // --- Mua đạn bây giờ: mô hình dự đoán giá từng giờ trong 24 giờ tới, mua ngay hay đợi, bán lúc nào (đã trừ phí + cọc) ---
 const dayAwake = (h) => { const a = +state.settings.buy_from, b = Math.min(24, +state.settings.sell_until);
   return a < b ? h >= a && h < b : h >= a || h < b; };
@@ -1943,6 +1964,7 @@ function renderDash() {
   lootRows = dashRows.filter((r) => !ammo(r));
   renderLoot(lootRows);
   renderHours(rows);
+  renderWeekly(rows);
   renderPeak(rows);
   renderAmmoNow(rows);
   const count = (v) => rows.filter((r) => r.verdict === v).length;
@@ -1983,6 +2005,12 @@ function renderDash() {
 const PEAK = { profit: ["Có lãi", "v-buy"], thin: ["Hên xui", "v-wait"], loss: ["Lỗ", "v-avoid"], unknown: ["Chưa đủ dữ liệu", "v-unknown"] };
 const peakBadge = (v) => `<span class="badge ${PEAK[v][1]}">${PEAK[v][0]}</span>`;
 let peakFilter = "profit", peakRows = [];
+// cặp giờ tốt nhất khi thử mọi cặp "mua lúc X → bán lúc Y" (trước đây là bảng "Giờ mua — giờ bán" riêng)
+function pairHint(h, p) {
+  if (!h || (h.buy_hour === p.buy_hour && h.sell_hour === p.sell_hour)) return "";
+  return `<div class="hint" style="margin:3px 0 0;white-space:normal;min-width:150px">thử mọi cặp giờ: mua ${hh(h.buy_hour)} → bán
+    ${hh(h.sell_hour)}${h.next_day ? " hôm sau" : ""}: ${pct(h.ret)}, lời ${h.win_rate}% số ngày (${CONF[h.confidence][0].toLowerCase()})</div>`;
+}
 function renderPeak(rows) {
   peakRows = rows;
   const all = rows.filter((r) => r.peak);
@@ -2003,7 +2031,7 @@ function renderPeak(rows) {
     return `<tr class="click" data-open="${r.id}">
       <td class="name">${icn(r.name)}${esc(r.name)}</td><td>${peakBadge(p.verdict)}</td>
       <td class="num">${timePill(p.buy_hour, "buy")}</td>
-      <td class="num">${timePill(p.sell_hour, "sell", p.next_day)}</td>
+      <td class="num">${timePill(p.sell_hour, "sell", p.next_day)}${pairHint(r.hours, p)}</td>
       <td class="num">${fmt(p.typical_buy)} → ${fmt(p.typical_sell)}</td>
       <td class="num ${p.typical_profit > 0 ? "pos" : "neg"}"><b>${fmt(p.typical_profit)}</b></td>
       <td class="num ${p.median_ret > 0 ? "pos" : "neg"}">${pct(p.median_ret)}</td>
@@ -2042,6 +2070,7 @@ const CONF = { high: ["Tin cậy cao", "v-buy"], medium: ["Trung bình", "v-cons
 let hoursFilter = "good", hoursRows = [];
 function renderHours(rows) {
   hoursRows = rows;
+  if (!$("#dashHours")) return;  // bảng này đã gộp vào bảng giờ rẻ nhất → đắt nhất
   const order = { high: 0, medium: 1, low: 2 };
   const list = rows.filter((r) => r.hours && (hoursFilter === "all" || r.hours.confidence !== "low"))
     .sort((a, b) => order[a.hours.confidence] - order[b.hours.confidence] || b.hours.ret - a.hours.ret);
@@ -2111,8 +2140,8 @@ function list24Cell(l, base) {
 const WD_VI = ["thứ 2", "thứ 3", "thứ 4", "thứ 5", "thứ 6", "thứ 7", "chủ nhật"];
 function slot24(l, t = new Date()) {
   if (!l || !l.by_slot) return l;
-  const k = `${(t.getDay() + 6) % 7}-${t.getHours() >= 1 && t.getHours() < 13 ? 0 : 1}`;
-  return { ...l, ...(l.by_slot[k] || {}), slotLabel: `${WD_VI[(t.getDay() + 6) % 7]} ${t.getHours() >= 1 && t.getHours() < 13 ? "sáng" : "chiều tối"}` };
+  const k = slotKey(t), [wd, half] = k.split("-").map(Number);
+  return { ...l, ...(l.by_slot[k] || {}), slotLabel: `${WD_VI[wd]} ${half ? "chiều tối" : "sáng"}` };
 }
 function list24Text(l, base, baseLabel) {
   l = slot24(l);
@@ -2417,7 +2446,7 @@ document.addEventListener("click", (e) => {
   const key = b.dataset.more, top = b.getBoundingClientRect().top;
   moreOpen.has(key) ? moreOpen.delete(key) : moreOpen.add(key);
   if (currentTab === "craft") renderCraft();
-  if (currentTab === "dash") renderAmmoNow(ammoRowsNow);
+  if (currentTab === "dash") { renderAmmoNow(ammoRowsNow); renderWeekly(weeklyRows); }
   const nb = document.querySelector(`[data-more="${CSS.escape(key)}"]`);  // giữ nút ở chỗ cũ trên màn hình sau khi bảng co / giãn
   if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - top);
 });
@@ -2604,8 +2633,17 @@ const atLabel = (d, now = new Date()) => {
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}${days === 1 ? " hôm sau" : days > 1 ? ` (+${days} ngày)` : ""}`;
 };
 // mô hình: giá thường gặp đúng giờ đó × (1 + mức 24 giờ qua + phần lệch mấy giờ gần nhất, nhỏ dần theo phi mỗi giờ)
+// thứ + buổi trong tuần như biểu đồ dfloadout: buổi 0 = 01h–13h, 1 = 13h–01h (0h–1h thuộc tối hôm trước)
+const slotKey = (t) => `${(new Date(t - 3600e3).getDay() + 6) % 7}-${t.getHours() >= 1 && t.getHours() < 13 ? 0 : 1}`;
+// hệ số thứ trong tuần chuyển dần theo giờ: nội suy giữa tâm hai buổi gần nhất (07h, 19h) — giống analysis.week_at
+function weekAt(week, t) {
+  if (!week) return 0;
+  const x = new Date(t - 7 * 3600e3), c0 = new Date(x); c0.setMinutes(0, 0, 0); c0.setHours(c0.getHours() - (c0.getHours() % 12));
+  const frac = (x - c0) / (12 * 3600e3), a = new Date(+c0 + 7 * 3600e3), b = new Date(+c0 + 19 * 3600e3);
+  return (1 - frac) * (week[slotKey(a)] || 0) + frac * (week[slotKey(b)] || 0);
+}
 function forecastAt(f, t) {
-  const b = f.prof[String(t.getHours())] ?? f.med;
+  const b = (f.prof[String(t.getHours())] ?? f.med) * (1 + weekAt(f.week, t));
   const k = Math.max(0, (t - new Date(f.at)) / 3600e3);
   return b * (1 + f.muc + (f.lech - f.muc) * Math.pow(f.phi, k));
 }
@@ -2628,7 +2666,7 @@ function craftNowCalc(r, now) {
   const stale = a.materials.filter((m) => !m.manual && m.last_at && now - new Date(m.last_at) > 6 * 3600e3).map((m) => m.name);
   // chế xong treo bán luôn, để 24 giờ: giá treo cho lời kỳ vọng cao nhất (theo lịch sử) và mức "chắc bay" (≥ 80% bán được)
   // treo lúc bán (chế xong / lúc bạn dậy): khả năng bán được theo đúng thứ + buổi đó, giá treo = giá dự đoán lúc đó × mức
-  const slot = `${(sellAt.getDay() + 6) % 7}-${sellAt.getHours() >= 1 && sellAt.getHours() < 13 ? 0 : 1}`;
+  const slot = slotKey(sellAt);
   const l = r.list24 && r.list24.by_slot ? { ...r.list24, ...r.list24.by_slot[slot] } : r.list24;
   const one = (b) => {
     const p0 = b.m && a.forecast ? Math.round(forecastAt(a.forecast, sellAt) * b.m) : b.price;

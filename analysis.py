@@ -278,8 +278,13 @@ def _peaks_after(points, horizon_hours=24, keep=None):
 SAME_SLOT_W, OTHER_SLOT_W, HALF_LIFE_DAYS = 1.0, 0.15, 7
 
 
+def _slot_of(t):
+    """(thứ, buổi) của lúc t; 0h–1h thuộc buổi tối hôm trước."""
+    return (t - timedelta(hours=1)).weekday(), _half(t.hour)
+
+
 def _slot_weights(samples, wd, half, end):
-    return [(SAME_SLOT_W if t.weekday() == wd and _half(t.hour) == half else OTHER_SLOT_W)
+    return [(SAME_SLOT_W if _slot_of(t) == (wd, half) else OTHER_SLOT_W)
             * 0.5 ** ((end - t).total_seconds() / 86400 / HALF_LIFE_DAYS) for t, *_ in samples]
 
 
@@ -334,7 +339,7 @@ def list_24h(points, fee_rate, deposit_rate=0.03, buy_hours=None, horizon_hours=
     when = when or datetime.now()
     by_slot = {f"{wd}-{half}": solve(wd, half) for wd, half in _slots()}
     return {"samples": len(samples), "breakeven_markup_pct": round((breakeven - 1) * 100, 1),
-            **by_slot[f"{when.weekday()}-{_half(when.hour)}"], "by_slot": by_slot}
+            **by_slot["%d-%d" % _slot_of(when)], "by_slot": by_slot}
 
 
 def sell_24h(points, fee_rate, deposit_rate=0.03, horizon_hours=24, safe_fill=80, when=None):
@@ -377,7 +382,51 @@ def sell_24h(points, fee_rate, deposit_rate=0.03, horizon_hours=24, safe_fill=80
     when = when or datetime.now()
     by_slot = {f"{wd}-{half}": solve(wd, half) for wd, half in _slots()}
     return {"samples": len(samples), "normal": round(normal), "normal_net": round(normal * (1 - fee_rate), 1),
-            "ref": ref, **by_slot[f"{when.weekday()}-{_half(when.hour)}"], "by_slot": by_slot}
+            "ref": ref, **by_slot["%d-%d" % _slot_of(when)], "by_slot": by_slot}
+
+
+def weekly_flip(points, fee_rate, max_hold_halves=13, min_weeks=3, top=3):
+    """Mua tích trữ theo tuần: mua vào buổi nào (thứ + sáng 01–13h / chiều tối 13–01h), giữ rồi bán vào buổi nào trong
+    6,5 ngày sau thì lời nhất. Giá đạn có nhịp tuần (tối cuối tuần đắt, sáng thứ 3–5 rẻ) nên mua giữa tuần bán cuối tuần
+    có thể lời dù trong 24 giờ không lời.
+
+    Mỗi buổi lấy giá thường gặp = trung vị các giờ có giá trong buổi (cần ≥ 4 giờ). Thử lại trên từng tuần: mua ở giá
+    thường gặp buổi mua, bán ở giá thường gặp buổi bán (đã trừ phí + cọc fee_rate) — không giả định mua đúng đáy / bán đúng
+    đỉnh. Trả về các cặp lời trung vị cao nhất (cần ≥ min_weeks tuần), giá thường gặp gần đây (4 lần gần nhất) của từng buổi.
+    """
+    halves = {}
+    for (d, h), p in hourly_prices(points).items():
+        day = (datetime(d.year, d.month, d.day, h) - timedelta(hours=1)).date()
+        halves.setdefault((day, _half(h)), []).append(p)
+    typical = {k: median(v) for k, v in halves.items() if len(v) >= 4}
+    if len(typical) < 14:
+        return None
+    day0 = min(day for day, _ in typical)
+    idx = {(day - day0).days * 2 + half: p for (day, half), p in typical.items()}
+    slot_of_idx = lambda i: ((day0 + timedelta(days=i // 2)).weekday(), i % 2)
+    trials = {}
+    for i, pb in idx.items():
+        sb = slot_of_idx(i)
+        for hold in range(1, max_hold_halves + 1):
+            ps = idx.get(i + hold)
+            if ps is not None:
+                trials.setdefault((sb, hold), []).append(ps * (1 - fee_rate) / pb - 1)
+    recent = {}
+    for i in sorted(idx, reverse=True):
+        k = "%d-%d" % slot_of_idx(i)
+        if len(recent.setdefault(k, [])) < 4:
+            recent[k].append(idx[i])
+    pairs = []
+    for (sb, hold), v in trials.items():
+        if len(v) < min_weeks:
+            continue
+        j = sb[0] * 2 + sb[1] + hold
+        pairs.append({"buy": "%d-%d" % sb, "sell": "%d-%d" % ((j // 2) % 7, j % 2), "hold_h": hold * 12, "weeks": len(v),
+                      "median_pct": round(median(v) * 100, 1), "win_pct": round(sum(x > 0 for x in v) / len(v) * 100),
+                      "worst_pct": round(min(v) * 100, 1)})
+    pairs.sort(key=lambda x: (x["median_pct"], x["win_pct"]), reverse=True)
+    return {"best": pairs[:top], "slot_price": {k: round(median(v)) for k, v in recent.items()},
+            "breakeven_pct": round((1 / (1 - fee_rate) - 1) * 100, 1)}
 
 
 def craft_plan(jobs, online_from=8, online_to=24, step=30, max_days=None):
@@ -560,7 +609,55 @@ def craft_verdict(p, output_hourly=True):
     return verdict, reasons
 
 
-def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_days=28):
+def _week_cells(points, prof, med):
+    """{"<thứ>-<buổi>": [lệch trung bình từng buổi của từng ngày so với giá thường gặp theo giờ]}."""
+    by_day = {}
+    for (d, h), p in hourly_prices(points).items():
+        t = datetime(d.year, d.month, d.day, h)
+        day = (t - timedelta(hours=1)).date()  # buổi 13h–01h tính cho ngày bắt đầu (01h hôm sau vẫn là buổi tối hôm trước)
+        by_day.setdefault((day, _half(h)), []).append(p / prof.get(h, med) - 1)
+    cells = {}
+    for (day, half), v in by_day.items():
+        if len(v) >= 3:
+            cells.setdefault(f"{day.weekday()}-{half}", []).append(sum(v) / len(v))
+    return cells
+
+
+def week_prior(series, max_days=28):
+    """Nhịp tuần chung của cả chợ (vd mọi loại đạn): {"<thứ>-<buổi>": trung vị lệch so với giá thường gặp theo giờ}.
+    Biểu đồ 30 ngày (11–12/2026) của 86 loại đạn: tối thứ 7 / CN cao hơn ~4–5%, sáng thứ 3–5 thấp hơn ~3–4%."""
+    vals = {}
+    for points in series:
+        if not points:
+            continue
+        start = max(t for t, _ in points) - timedelta(days=max_days)
+        points = [(t, p) for t, p in points if t >= start]
+        prof = _hour_profile(points)
+        if not prof:
+            continue
+        med = median(p for _, p in points)
+        for c, v in _week_cells(points, prof, med).items():
+            vals.setdefault(c, []).append(sum(v) / len(v))
+    return {c: round(median(v), 4) for c, v in vals.items() if len(v) >= 3}
+
+
+def price_forecast(points, prior=None, use_week="auto", **kw):
+    """Dự đoán giá (xem _forecast_core). use_week="auto": mỗi món tự chọn có dùng hệ số thứ trong tuần hay không —
+    thử lại trên lịch sử của chính món đó, cách nào đoán sai ít hơn thì dùng (thử trên 86 loại đạn: thêm thứ trong tuần
+    giúp khi đoán xa 2–7 ngày ở 30 ngày gần đây, gần như không khác ở tháng 10–11)."""
+    if use_week != "auto":
+        return _forecast_core(points, prior=prior, use_week=use_week, **kw)
+    plain = _forecast_core(points, use_week=False, **kw)
+    weekly = _forecast_core(points, prior=prior, use_week=True, **kw)
+    if not plain or not weekly:
+        return weekly or plain
+    use = weekly["err"] is not None and plain["err"] is not None and weekly["err"] < plain["err"]
+    best = weekly if use else plain
+    return {**best, "week_used": use, "err_other": (plain if use else weekly)["err"]}
+
+
+def _forecast_core(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_days=28, prior=None, prior_days=4,
+                   use_week=True):
     """Mô hình dự đoán giá một món trong 1–2 ngày tới (cho "chế xong lúc đó bán được bao nhiêu").
 
     giá(t) ≈ giá thường gặp lúc giờ của t × (1 + mức + (lệch − mức) × phi^k), k = số giờ kể từ giá gần nhất
@@ -570,6 +667,9 @@ def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_
       hôm sau, học từ lịch sử (món giá trôi theo ngày thì beta gần 1, món chỉ dao động quanh giá thường lệ thì gần 0).
     - phi: phần lệch ngắn hạn còn giữ lại sang giờ sau, học từ lịch sử của chính món đó (0 = về ngay mức,
       gần 1 = kéo dài nhiều giờ). Đoán càng xa thì lệch ngắn hạn càng nhỏ, chỉ còn mức 24 giờ.
+    - thứ + buổi trong tuần (week): giá đạn lên dần tới tối cuối tuần, xuống từ chiều thứ 2 tới sáng thứ 5. Mỗi món tự
+      học từ các tuần của nó, kéo về nhịp chung của cả chợ `prior` (như thêm prior_days ngày giống nhịp chung) — món
+      ít dữ liệu thì gần như theo nhịp chung. Thử lại trên 86 loại đạn: đoán 2–7 ngày sau sai 7,8% thay vì 8,3%.
     Kèm sai số khi thử lại trên lịch sử (đứng ở từng giờ, đoán giá 1–24 giờ sau) so với chỉ dùng giá thường gặp theo giờ.
     """
     if points:  # chỉ học từ 4 tuần gần nhất (nhịp giá trong ngày trôi dần theo tuần)
@@ -582,8 +682,17 @@ def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_
     price = {datetime(d.year, d.month, d.day, h): p for (d, h), p in hourly_prices(points).items()}
     times = sorted(price)
 
+    prior = prior or {}
+    cells = _week_cells(points, prof, med)
+    week = {f"{wd}-{half}": (sum(cells.get(f"{wd}-{half}", [])) + prior_days * prior.get(f"{wd}-{half}", 0.0))
+            / (len(cells.get(f"{wd}-{half}", [])) + prior_days) if use_week else 0.0
+            for wd in range(7) for half in (0, 1)}
+
+    def week_of(t):
+        return week_at(week, t)
+
     def base(t):
-        return prof.get(t.hour, med)
+        return prof.get(t.hour, med) * (1 + week_of(t))
 
     res = {t: price[t] / base(t) - 1 for t in times}
 
@@ -621,17 +730,38 @@ def price_forecast(points, min_pairs=12, horizons=(1, 2, 4, 8, 12, 16, 24), max_
             if actual:
                 b = base(t + timedelta(hours=k))
                 err_m += abs(b * (1 + muc + (lech - muc) * phi ** k) - actual) / actual
-                err_p += abs(b - actual) / actual
+                b0 = prof.get((t + timedelta(hours=k)).hour, med)  # để so: chỉ giá thường gặp theo giờ
+                err_p += abs(b0 - actual) / actual
                 n += 1
     last = times[-1]
     return {"prof": {str(h): round(v) for h, v in prof.items()}, "med": round(med),
             "lech": round(avg(last, 3), 4), "muc": round(beta * level[last], 4), "phi": round(phi, 3), "beta": round(beta, 3),
-            "at": last.isoformat(timespec="minutes"),
+            "at": last.isoformat(timespec="minutes"), "week": {c: round(v, 4) for c, v in week.items()},
             "err": round(err_m / n * 100, 1) if n else None, "err_prof": round(err_p / n * 100, 1) if n else None,
             "tests": n}
 
 
-def craft_analysis(materials, output_points, output_qty, craft_minutes, fee_rate, buy_from=8, buy_to=17, sell_until=24):
+def week_at(week, t):
+    """Hệ số thứ trong tuần lúc t, chuyển dần theo giờ: nội suy giữa tâm hai buổi gần nhất (07h buổi sáng, 19h buổi
+    chiều tối) để giá dự đoán không nhảy bậc lúc 13h / 01h."""
+    if not week:
+        return 0.0
+    x = t - timedelta(hours=7)  # tính từ tâm buổi sáng 07h
+    c0 = x.replace(minute=0, second=0, microsecond=0) - timedelta(hours=x.hour % 12)  # tâm buổi ngay trước (07h hoặc 19h)
+    frac = (x - c0).total_seconds() / (12 * 3600)
+    a, b = c0 + timedelta(hours=7), c0 + timedelta(hours=19)
+    return (1 - frac) * week.get("%d-%d" % _slot_of(a), 0.0) + frac * week.get("%d-%d" % _slot_of(b), 0.0)
+
+
+def forecast_at(f, t):
+    """Giá dự đoán lúc t từ kết quả price_forecast (giống forecastAt trên trang)."""
+    b = f["prof"].get(str(t.hour), f["med"]) * (1 + week_at(f.get("week"), t))
+    k = max(0.0, (t - datetime.fromisoformat(f["at"])).total_seconds() / 3600)
+    return b * (1 + f["muc"] + (f["lech"] - f["muc"]) * f["phi"] ** k)
+
+
+def craft_analysis(materials, output_points, output_qty, craft_minutes, fee_rate, buy_from=8, buy_to=17, sell_until=24,
+                   prior=None):
     """Chế tạo ở Black Site: mua nguyên liệu giờ nào, bán thành phẩm giờ nào, lời bao nhiêu.
 
     materials: [{"name", "qty", "points": [(thời điểm, giá)] đã bỏ giá ảo, "manual_price": giá tự nhập hoặc None}]
@@ -729,7 +859,7 @@ def craft_analysis(materials, output_points, output_qty, craft_minutes, fee_rate
                        "cheapest_price": None if m["manual"] or not m["prof"] else round(min(m["prof"].values())),
                        "hourly": bool(m["prof"])} for m in mats],
         "output_hourly": bool(out["prof"]),
-        "forecast": price_forecast(output_points),  # dự đoán giá thành phẩm lúc chế xong
+        "forecast": price_forecast(output_points, prior=prior),  # dự đoán giá thành phẩm lúc chế xong
     }
 
 
