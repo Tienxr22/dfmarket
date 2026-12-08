@@ -2096,6 +2096,7 @@ $("#tab-dash").addEventListener("click", async (e) => {
 // --- Treo bán 24 giờ ---
 // ô gọn cho bảng: mức nên treo (giá + %), khả năng bán được, lời nếu bán được
 function list24Cell(l, base) {
+  l = slot24(l);
   if (!l) return `<span class="hint" style="margin:0">chưa đủ dữ liệu</span>`;
   if (!l.best || l.best.expected_pct <= 0)
     return `<span class="neg">Không nên</span><div class="hint" style="margin:0">giá ít khi lên đủ +${l.breakeven_markup_pct}% để hoà vốn</div>`;
@@ -2106,7 +2107,15 @@ function list24Cell(l, base) {
     · lời ${pct(b.profit_pct)}</div>`;
 }
 // đoạn giải thích đầy đủ cho trang Chi tiết và Lệnh của tôi
+// treo 24h: khả năng bán được tính riêng cho thứ + buổi lúc treo (máy chủ gửi by_slot) — lấy đúng lúc đang xem
+const WD_VI = ["thứ 2", "thứ 3", "thứ 4", "thứ 5", "thứ 6", "thứ 7", "chủ nhật"];
+function slot24(l, t = new Date()) {
+  if (!l || !l.by_slot) return l;
+  const k = `${(t.getDay() + 6) % 7}-${t.getHours() >= 1 && t.getHours() < 13 ? 0 : 1}`;
+  return { ...l, ...(l.by_slot[k] || {}), slotLabel: `${WD_VI[(t.getDay() + 6) % 7]} ${t.getHours() >= 1 && t.getHours() < 13 ? "sáng" : "chiều tối"}` };
+}
 function list24Text(l, base, baseLabel) {
+  l = slot24(l);
   if (!l) return "Treo 24 giờ: chưa đủ dữ liệu (cần ít nhất 5 lần trong lịch sử).";
   if (!l.best || l.best.expected_pct <= 0)
     return `Treo 24 giờ: <b class="neg">không nên</b> — trong lịch sử, giá chợ chỉ ${l.max_fill_profitable}% số lần lên đủ +${l.breakeven_markup_pct}% (mức hoà vốn sau phí + cọc) trong 24 giờ.`;
@@ -2116,7 +2125,7 @@ function list24Text(l, base, baseLabel) {
     lời ${pct(b.profit_pct)} nếu bán được; <b>rủi ro</b> ${b.risk_pct}% không bán được (mất cọc, vẫn giữ hàng).`
     + (s && s.markup_pct !== b.markup_pct ? ` Muốn chắc ăn: treo ~${P(s.markup_pct)} (+${s.markup_pct}%) → bán được ${s.fill_pct}%, lời ${pct(s.profit_pct)}.` : "")
     + (!s && b.fill_pct < 80 ? ` Không có mức treo nào bán được ≥80% số lần.` : "")
-    + ` <span class="hint">(${l.samples} lần thử trong lịch sử; hoà vốn cần +${l.breakeven_markup_pct}%)</span>`;
+    + ` <span class="hint">(${l.samples} lần thử trong lịch sử, tính cho lúc treo ${l.slotLabel || "bây giờ"}; hoà vốn cần +${l.breakeven_markup_pct}%)</span>`;
 }
 
 // --- Lệnh của tôi ---
@@ -2618,7 +2627,13 @@ function craftNowCalc(r, now) {
   if (wait && wait.value - value < 0.02 * Math.abs(value)) wait = null;
   const stale = a.materials.filter((m) => !m.manual && m.last_at && now - new Date(m.last_at) > 6 * 3600e3).map((m) => m.name);
   // chế xong treo bán luôn, để 24 giờ: giá treo cho lời kỳ vọng cao nhất (theo lịch sử) và mức "chắc bay" (≥ 80% bán được)
-  const l = r.list24, one = (b) => ({ ...b, profit: Math.round(r.output_qty * netPerUnit(b.price) - cost) });
+  // treo lúc bán (chế xong / lúc bạn dậy): khả năng bán được theo đúng thứ + buổi đó, giá treo = giá dự đoán lúc đó × mức
+  const slot = `${(sellAt.getDay() + 6) % 7}-${sellAt.getHours() >= 1 && sellAt.getHours() < 13 ? 0 : 1}`;
+  const l = r.list24 && r.list24.by_slot ? { ...r.list24, ...r.list24.by_slot[slot] } : r.list24;
+  const one = (b) => {
+    const p0 = b.m && a.forecast ? Math.round(forecastAt(a.forecast, sellAt) * b.m) : b.price;
+    return { ...b, price: p0, profit: Math.round(r.output_qty * netPerUnit(p0) - cost) };
+  };
   let list = null;
   if (l && l.best) {
     const best = one(l.best), bay = l.safe ? one(l.safe) : l.best.fill_pct >= 80 ? best : null;
@@ -2627,7 +2642,7 @@ function craftNowCalc(r, now) {
   return { r, cost, done, sellAt, price, value, profit, ret: cost ? (profit / cost) * 100 : null,
     perHour: profit / (r.craft_minutes / 60), wait, stale, fc: a.forecast, list };
 }
-function list24Cell(c) {
+function nowList24Cell(c) {
   const L = c.list, u = c.r.workshop === "ammo" ? "viên" : "cái";
   if (!L) return `<span class="hint" style="margin:0">chưa đủ lịch sử</span>`;
   const fillCls = (f) => (f >= 80 ? "pos" : f >= 50 ? "" : "neg");
@@ -2648,7 +2663,7 @@ const nowRow = (c) => `<tr>
   <td class="num ${c.profit > 0 ? "pos" : "neg"}"><b>${money(c.profit)}</b><div style="font-size:12px">${pct(c.ret)}</div>
     ${c.wait ? `<div class="hint" style="margin:2px 0 0">để tới ${atLabel(c.wait.at)} mới bán: ${money(c.wait.value - c.cost)}</div>` : ""}</td>
   <td class="num">${money(c.perHour)}<span class="hint">/giờ</span></td>
-  <td class="num" style="white-space:normal;min-width:170px">${list24Cell(c)}</td>
+  <td class="num" style="white-space:normal;min-width:170px">${nowList24Cell(c)}</td>
   <td><button class="btn ghost" type="button" data-craft-start="${c.r.id}" style="padding:4px 10px;white-space:nowrap">▶ Bắt đầu chế</button></td></tr>`;
 function renderNow() {
   const box = $("#craftNow");
@@ -2663,9 +2678,10 @@ function renderNow() {
       ? ` — thử lại trên lịch sử, đoán sai trung bình <b>±${avgOf("err").toFixed(1)}%</b> (nếu chỉ dùng giá thường gặp theo giờ: ±${avgOf("err_prof").toFixed(1)}%)` : ""}.
     Chế xong lúc bạn ngủ (ngoài ${hh(craftData.buy_from)}–${craftData.sell_until >= 24 ? "24:00" : hh(craftData.sell_until)}) thì tính bán lúc
     ${hh(craftData.buy_from)} hôm sau. Đã trừ phí + cọc.
-    <b>Chế xong treo 24h</b>: giá <b>cao nhất mà vẫn bay</b> — thử mọi lúc trong lịch sử, treo giá đó thì trong 24 giờ sau giá chợ có lúc
-    lên tới không; chọn giá cao nhất bán được ≥ 80% số lần. "Liều hơn" = giá cho lời kỳ vọng cao nhất nhưng hay không bán được
-    (không bán được thì mất cọc). Sắp xếp "Lời treo 24h" theo lời ở giá bay.`;
+    <b>Chế xong treo 24h</b>: giá <b>cao nhất mà vẫn bay</b> — thử mọi lúc trong lịch sử: treo cao hơn giá chợ lúc đó bao nhiêu % thì
+    trong 24 giờ sau giá rao thấp nhất có lúc <b>vượt hẳn</b> giá treo; chọn mức cao nhất bán được ≥ 80% số lần. Tính riêng theo
+    <b>thứ + buổi lúc treo</b> (giá đạn lên dần tới tối cuối tuần, xuống từ chiều thứ 2 tới sáng thứ 5) và ưu tiên các tuần gần đây.
+    "Liều hơn" = giá cho lời kỳ vọng cao nhất nhưng hay không bán được (không bán được thì mất cọc). Sắp xếp "Lời treo 24h" theo lời ở giá bay.`;
   const key = nowSort === "hour" ? (c) => c.perHour : nowSort === "list" ? (c) => (c.list ? (c.list.bay || c.list.best).profit : -1e12) : (c) => c.profit;
   const running = runLoad();
   box.innerHTML = Object.entries(craftData.workshops).map(([ws, name]) => {

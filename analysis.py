@@ -244,102 +244,140 @@ def cheapest_to_priciest(points, fee_rate):
     return out
 
 
-def list_24h(points, fee_rate, deposit_rate=0.03, buy_hours=None, horizon_hours=24, safe_fill=80, max_buy=None):
-    """Mua xong treo bán ngay ở giá L, để 24 giờ: nên treo bao nhiêu, khả năng bán được, rủi ro.
-
-    Bán được nếu trong horizon_hours sau lúc mua, giá rao thấp nhất trên chợ có lúc lên ≥ L (khi đó lệnh của bạn
-    rẻ nhất nên có người mua). Thử lại trên mọi lần có thể mua (giờ trong buy_hours) có đủ 24 giờ dữ liệu phía sau.
-    Không bán được: tính thận trọng là mất tiền cọc (deposit_rate x L) và vẫn giữ món đó.
-    fee_rate: tổng phần bị trừ khi bán được (phí + cọc). Mức treo tính theo % so với giá mua.
-    max_buy: chỉ tính những lần mua ở giá ≤ mức này (vd chỉ mua khi đang rẻ).
-    """
-    points = sorted(points)
-    end = points[-1][0] if points else None
-    horizon = horizon_hours * 3600
-    ratios = []  # giá cao nhất trong 24h sau / giá lúc mua
-    for i, (t, p) in enumerate(points):
-        if (buy_hours is not None and t.hour not in buy_hours) or (end - t).total_seconds() < horizon:
-            continue
-        if max_buy is not None and p > max_buy:
-            continue
-        peak = None
-        for ft, fp in points[i + 1:]:
-            if (ft - t).total_seconds() > horizon:
-                break
-            peak = fp if peak is None else max(peak, fp)
-        if peak is not None:
-            ratios.append(peak / p)
-    if len(ratios) < 5:
-        return None
-
-    def at(markup):  # markup: 1.10 = treo cao hơn giá mua 10%
-        fill = sum(r >= markup for r in ratios) / len(ratios)
-        win = markup * (1 - fee_rate) - 1          # lời / giá mua nếu bán được
-        expected = fill * win - (1 - fill) * deposit_rate * markup
-        return {"markup_pct": round((markup - 1) * 100, 1), "fill_pct": round(fill * 100),
-                "risk_pct": round((1 - fill) * 100), "profit_pct": round(win * 100, 1),
-                "expected_pct": round(expected * 100, 1)}
-
-    breakeven = 1 / (1 - fee_rate)
-    grid = sorted({round(1 + k / 100, 2) for k in range(0, 201)} | {round(r, 3) for r in ratios})
-    cands = [at(m) | {"_m": m} for m in grid if m > breakeven and m <= max(ratios)]
-    if not cands:
-        return {"samples": len(ratios), "breakeven_markup_pct": round((breakeven - 1) * 100, 1), "best": None, "safe": None,
-                "max_fill_profitable": 0}
-    best = max(cands, key=lambda c: c["expected_pct"])
-    # mức "chắc ăn" chỉ cần khi mức tốt nhất bán được dưới safe_fill%: treo cao nhất mà vẫn bán được ≥ safe_fill%
-    safe = None if best["fill_pct"] >= safe_fill else max(
-        (c for c in cands if c["fill_pct"] >= safe_fill), key=lambda c: c["_m"], default=None)
-    for c in (best, safe):
-        if c:
-            c.pop("_m", None)
-    return {"samples": len(ratios), "breakeven_markup_pct": round((breakeven - 1) * 100, 1),
-            "best": best, "safe": safe,
-            # khả năng bán được ngay ở mức vừa đủ hoà vốn: thấp nghĩa là món này khó lướt kiểu treo 24h
-            "max_fill_profitable": at(breakeven + 1e-9)["fill_pct"]}
+def _half(hour):
+    """Buổi trong ngày như biểu đồ của dfloadout: 0 = 01h–13h, 1 = 13h–01h."""
+    return 0 if 1 <= hour < 13 else 1
 
 
-def sell_24h(points, fee_rate, deposit_rate=0.03, horizon_hours=24, safe_fill=80):
-    """Hàng có sẵn (vd đạn vừa chế xong) treo bán ngay ở giá L, để 24 giờ: nên treo bao nhiêu (giá tuyệt đối).
-
-    Thử mọi lúc trong lịch sử có đủ 24 giờ phía sau: bán được nếu trong 24 giờ đó giá rao thấp nhất có lúc ≥ L.
-    Không bán được: mất cọc (deposit_rate x L), vẫn giữ hàng rồi bán ở giá thường (sau phí).
-    fee_rate: tổng phần bị trừ khi bán được (phí + cọc). Chỉ xét L ≥ giá thường (treo thấp hơn thì bán luôn cho nhanh).
-    """
+def _peaks_after(points, horizon_hours=24, keep=None):
+    """[(lúc t, giá lúc t, giá rao thấp nhất cao nhất trong horizon_hours sau t)] cho mỗi lúc có đủ dữ liệu phía sau.
+    keep(t, p): chỉ lấy những lúc thoả điều kiện (vd giờ mua được, giá đang rẻ)."""
     points = sorted(points)
     if not points:
-        return None
+        return []
     end, horizon = points[-1][0], horizon_hours * 3600
-    normal = median(p for _, p in points)
-    peaks = []  # giá cao nhất trong 24 giờ sau mỗi lúc treo
-    for i, (t, _) in enumerate(points):
+    out = []
+    for i, (t, p) in enumerate(points):
         if (end - t).total_seconds() < horizon:
             break
+        if keep is not None and not keep(t, p):
+            continue
         peak = None
         for ft, fp in points[i + 1:]:
             if (ft - t).total_seconds() > horizon:
                 break
             peak = fp if peak is None else max(peak, fp)
         if peak is not None:
-            peaks.append(peak)
-    if len(peaks) < 5:
+            out.append((t, p, peak))
+    return out
+
+
+# Treo 24h: lịch sử cùng thứ + cùng buổi tính đủ, các lúc khác chỉ 15%; tuần càng cũ càng nhẹ (nửa đời 7 ngày).
+# Thử lại trên 86 loại đạn, 30 ngày (11–12/2026): gộp mọi ngày đoán bán được 82% nhưng thực tế 69%;
+# xét thứ + buổi + tuần gần đây: đoán 82%, thực tế 87%.
+SAME_SLOT_W, OTHER_SLOT_W, HALF_LIFE_DAYS = 1.0, 0.15, 7
+
+
+def _slot_weights(samples, wd, half, end):
+    return [(SAME_SLOT_W if t.weekday() == wd and _half(t.hour) == half else OTHER_SLOT_W)
+            * 0.5 ** ((end - t).total_seconds() / 86400 / HALF_LIFE_DAYS) for t, *_ in samples]
+
+
+def _slots():
+    return [(wd, half) for wd in range(7) for half in (0, 1)]
+
+
+def list_24h(points, fee_rate, deposit_rate=0.03, buy_hours=None, horizon_hours=24, safe_fill=80, max_buy=None, when=None):
+    """Mua xong treo bán ngay, để 24 giờ: treo cao hơn giá mua bao nhiêu %, khả năng bán được, rủi ro.
+
+    Bán được nếu trong 24 giờ sau lúc mua, giá rao thấp nhất trên chợ có lúc VƯỢT giá treo (mọi lệnh rẻ hơn hoặc bằng
+    đã bị mua hết — chỉ chạm bằng thì chưa chắc tới lượt lệnh của bạn). Thử lại trên mọi lần có thể mua (giờ trong
+    buy_hours, giá ≤ max_buy) có đủ 24 giờ dữ liệu phía sau. Giá đạn có nhịp theo tuần (tối cuối tuần đắt, sáng thứ 3–5
+    rẻ) nên khả năng bán được tính riêng cho từng thứ + buổi lúc treo: by_slot["<thứ 0–6>-<buổi 0/1>"]; các trường
+    ở ngoài là cho lúc `when` (mặc định: bây giờ).
+    Không bán được: tính thận trọng là mất tiền cọc (deposit_rate x giá treo) và vẫn giữ món đó.
+    fee_rate: tổng phần bị trừ khi bán được (phí + cọc).
+    """
+    keep = lambda t, p: (buy_hours is None or t.hour in buy_hours) and (max_buy is None or p <= max_buy)
+    samples = [(t, pk / p) for t, p, pk in _peaks_after(points, horizon_hours, keep)]
+    if len(samples) < 5:
         return None
+    end = max(t for t, _ in points)
+    ratios = [r for _, r in samples]
+    breakeven = 1 / (1 - fee_rate)
+    grid = sorted({round(1 + k / 200, 3) for k in range(0, 401)} | {round(r, 3) for r in ratios})
+    grid = [m for m in grid if breakeven < m < max(ratios)]
 
-    def at(price):
-        fill = sum(pk >= price for pk in peaks) / len(peaks)
-        sold = price * (1 - fee_rate)  # nhận về mỗi cái nếu bán được
-        expected = fill * sold + (1 - fill) * (normal * (1 - fee_rate) - deposit_rate * price)
-        return {"price": round(price), "markup_pct": round((price / normal - 1) * 100, 1), "fill_pct": round(fill * 100),
-                "risk_pct": round((1 - fill) * 100), "net": round(sold, 1), "expected": round(expected, 1)}
+    def solve(wd, half):
+        w = _slot_weights(samples, wd, half, end)
+        tot = sum(w)
 
-    grid = sorted({p for p in peaks if p >= normal} | {round(normal * (1 + k / 100)) for k in range(0, 101)})
-    cands = [at(p) for p in grid if p <= max(peaks)] or [at(normal)]
-    best = max(cands, key=lambda c: (c["expected"], -c["price"]))
-    # mức "chắc ăn" chỉ cần khi mức tốt nhất bán được dưới safe_fill%
-    safe = None if best["fill_pct"] >= safe_fill else max(
-        (c for c in cands if c["fill_pct"] >= safe_fill), key=lambda c: c["price"], default=None)
-    return {"samples": len(peaks), "normal": round(normal), "normal_net": round(normal * (1 - fee_rate), 1),
-            "best": best, "safe": safe}
+        def at(markup):  # markup: 1.10 = treo cao hơn giá mua 10%
+            fill = sum(wi for wi, r in zip(w, ratios) if r > markup) / tot
+            win = markup * (1 - fee_rate) - 1          # lời / giá mua nếu bán được
+            expected = fill * win - (1 - fill) * deposit_rate * markup
+            return {"markup_pct": round((markup - 1) * 100, 1), "fill_pct": round(fill * 100),
+                    "risk_pct": round((1 - fill) * 100), "profit_pct": round(win * 100, 1),
+                    "expected_pct": round(expected * 100, 1), "_m": markup}
+
+        cands = [at(m) for m in grid]
+        best = max(cands, key=lambda c: c["expected_pct"]) if cands else None
+        # mức "chắc ăn" chỉ cần khi mức tốt nhất bán được dưới safe_fill%: treo cao nhất mà vẫn bán được ≥ safe_fill%
+        safe = None if not best or best["fill_pct"] >= safe_fill else max(
+            (c for c in cands if c["fill_pct"] >= safe_fill), key=lambda c: c["_m"], default=None)
+        for c in (best, safe):
+            if c:
+                c.pop("_m", None)
+        # khả năng bán được ngay ở mức vừa đủ hoà vốn: thấp nghĩa là lúc này khó lướt kiểu treo 24h
+        return {"best": best, "safe": safe, "max_fill_profitable": round(at(breakeven)["fill_pct"])}
+
+    when = when or datetime.now()
+    by_slot = {f"{wd}-{half}": solve(wd, half) for wd, half in _slots()}
+    return {"samples": len(samples), "breakeven_markup_pct": round((breakeven - 1) * 100, 1),
+            **by_slot[f"{when.weekday()}-{_half(when.hour)}"], "by_slot": by_slot}
+
+
+def sell_24h(points, fee_rate, deposit_rate=0.03, horizon_hours=24, safe_fill=80, when=None):
+    """Hàng có sẵn (vd đạn vừa chế xong) treo bán ngay, để 24 giờ: treo cao hơn giá chợ lúc treo bao nhiêu %.
+
+    Tính theo tỉ lệ so với giá lúc treo (không theo giá tuyệt đối của 90 ngày — giá đã xuống thì giá cũ cao không làm
+    ảo khả năng bán). Bán được nếu trong 24 giờ sau, giá rao thấp nhất có lúc VƯỢT giá treo. Khả năng bán được tính
+    riêng cho từng thứ + buổi lúc treo (by_slot), ưu tiên tuần gần đây. Không bán được: mất cọc, giữ hàng rồi bán ở
+    giá thường. markup "m": giá treo = giá chợ lúc treo × m; "price" = giá treo nếu treo theo giá chợ mới nhất.
+    """
+    samples = [(t, pk / p, p) for t, p, pk in _peaks_after(points, horizon_hours)]
+    if len(samples) < 5:
+        return None
+    pts = sorted(points)
+    end, ref = pts[-1][0], pts[-1][1]
+    normal = median(p for _, p in pts)
+    ratios = [r for _, r, _ in samples]
+    grid = sorted({round(0.85 + k / 200, 3) for k in range(0, 151)} | {round(r, 3) for r in ratios})
+    grid = [m for m in grid if m < max(ratios)] or [1.0]
+
+    def solve(wd, half):
+        w = _slot_weights(samples, wd, half, end)
+        tot = sum(w)
+
+        def at(m):
+            fill = sum(wi for wi, r in zip(w, ratios) if r > m) / tot
+            sold = m * (1 - fee_rate)  # nhận về / giá lúc treo, nếu bán được
+            expected = fill * sold + (1 - fill) * (normal / ref * (1 - fee_rate) - deposit_rate * m)
+            return {"m": round(m, 4), "price": round(ref * m), "markup_pct": round((m - 1) * 100, 1),
+                    "fill_pct": round(fill * 100), "risk_pct": round((1 - fill) * 100),
+                    "net": round(ref * sold, 1), "expected": round(ref * expected, 1)}
+
+        cands = [at(m) for m in grid]
+        best = max(cands, key=lambda c: (c["expected"], -c["m"]))
+        # mức "chắc bay": cao nhất mà vẫn bán được ≥ safe_fill% (chỉ cần khi mức tốt nhất bán được ít hơn)
+        safe = None if best["fill_pct"] >= safe_fill else max(
+            (c for c in cands if c["fill_pct"] >= safe_fill), key=lambda c: c["m"], default=None)
+        return {"best": best, "safe": safe}
+
+    when = when or datetime.now()
+    by_slot = {f"{wd}-{half}": solve(wd, half) for wd, half in _slots()}
+    return {"samples": len(samples), "normal": round(normal), "normal_net": round(normal * (1 - fee_rate), 1),
+            "ref": ref, **by_slot[f"{when.weekday()}-{_half(when.hour)}"], "by_slot": by_slot}
 
 
 def craft_plan(jobs, online_from=8, online_to=24, step=30, max_days=None):

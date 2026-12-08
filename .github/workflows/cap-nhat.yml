@@ -26,7 +26,10 @@ concurrency:
 env:
   TZ: Asia/Ho_Chi_Minh   # giá ghi theo giờ Việt Nam như trên máy nhà
   PYTHONUNBUFFERED: "1"  # nhật ký hiện ngay trong lúc chạy
-  DFMARKET_PASSWORD: ${{ secrets.DFMARKET_PASSWORD }}
+  # đổi mật khẩu mà không mất dữ liệu: thêm Secret DFMARKET_PASSWORD_MOI = mật khẩu mới. Từ lượt sau dữ liệu + trang
+  # khoá bằng mật khẩu mới; bản cũ vẫn mở được nhờ DFMARKET_PASSWORD (mật khẩu cũ, GitHub vẫn giữ).
+  DFMARKET_PASSWORD: ${{ secrets.DFMARKET_PASSWORD_MOI || secrets.DFMARKET_PASSWORD }}
+  DFMARKET_PASSWORD_CU: ${{ secrets.DFMARKET_PASSWORD }}
   GH_TOKEN: ${{ github.token }}
   TAG: du-lieu
 
@@ -64,7 +67,12 @@ jobs:
             echo "::error::Chưa có dữ liệu. Chạy deploy\\github-day-du-lieu.bat trên máy nhà trước."; exit 1
           fi
           echo "PC_SHA=${pc:-$ingested}" >> "$GITHUB_ENV"
-          node deploy/web-tinh.mjs giai market.db.enc market.db
+          if ! node deploy/web-tinh.mjs giai market.db.enc market.db; then
+            # dữ liệu còn khoá bằng mật khẩu cũ (vừa đổi mật khẩu): mở bằng mật khẩu cũ, lượt này khoá lại bằng mật khẩu mới
+            [ -n "$DFMARKET_PASSWORD_CU" ] && [ "$DFMARKET_PASSWORD_CU" != "$DFMARKET_PASSWORD" ] || exit 1
+            DFMARKET_PASSWORD="$DFMARKET_PASSWORD_CU" node deploy/web-tinh.mjs giai market.db.enc market.db
+            echo "::notice::Đã mở dữ liệu bằng mật khẩu cũ — từ giờ khoá bằng mật khẩu mới (DFMARKET_PASSWORD_MOI)."
+          fi
 
       - name: Nhap cong thuc web
         if: ${{ inputs.nhap_cong_thuc }}

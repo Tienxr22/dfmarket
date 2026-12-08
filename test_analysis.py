@@ -210,15 +210,17 @@ class BacktestTest(unittest.TestCase):
         self.assertEqual((r["ok"], r["missing"]), (False, ["C"]))
 
     def test_list_24h(self):
-        # mua lúc 9h giá 100; trong 24h sau, giá lên 130 lúc 21h -> treo ≤ +30% thì bán được
+        # mua lúc 9h giá 100; trong 24h sau, giá lên 130 lúc 21h -> treo dưới +30% thì bán được
+        # (chạm đúng 130 chưa chắc tới lượt lệnh của bạn: phải vượt hẳn mới tính là bán được)
         day = [110] * 24
         day[9], day[21] = 100, 130
         r = analysis.list_24h(self.hourly(day * 8), fee_rate=0.132, deposit_rate=0.03, buy_hours={9})
         self.assertEqual(r["breakeven_markup_pct"], 15.2)  # 1 / 0.868 - 1
-        self.assertEqual(r["best"]["markup_pct"], 30.0)   # treo đúng mức giá lên cao nhất
+        self.assertEqual(r["best"]["markup_pct"], 29.5)   # ngay dưới mức giá lên cao nhất
         self.assertEqual(r["best"]["fill_pct"], 100)
-        self.assertAlmostEqual(r["best"]["profit_pct"], (1.30 * 0.868 - 1) * 100, places=1)
+        self.assertAlmostEqual(r["best"]["profit_pct"], (1.295 * 0.868 - 1) * 100, places=1)
         self.assertIsNone(r["safe"])  # mức tốt nhất đã bán được 100%: không cần mức "chắc ăn" riêng
+        self.assertEqual(set(r["by_slot"]), {f"{d}-{h}" for d in range(7) for h in (0, 1)})
         # giá trong ngày chỉ nhích 5%: treo cao bao nhiêu cũng không bù được phí -> không có mức lời
         flat = [100] * 24
         flat[21] = 105
@@ -226,14 +228,30 @@ class BacktestTest(unittest.TestCase):
         self.assertIsNone(r2["best"])
         self.assertIsNone(analysis.list_24h(self.hourly(day * 1), fee_rate=0.132))  # chưa đủ dữ liệu
 
+    def test_list_24h_weekday(self):
+        # 5 tuần: chỉ tối thứ 7 giá vọt lên 130, ngày khác đi ngang 100 -> mua sáng thứ 7 treo +20% thì bay,
+        # mua sáng thứ 3 treo +20% thì gần như không bán được (gộp mọi ngày sẽ đoán sai cho thứ 3)
+        t0 = datetime(2026, 11, 2)  # thứ 2
+        pts = []
+        for d in range(35):
+            day = t0 + timedelta(days=d)
+            pts += [(day + timedelta(hours=h), 130 if day.weekday() == 5 and h == 21 else 100) for h in range(24)]
+        r = analysis.list_24h(pts, fee_rate=0.132, buy_hours={9}, when=datetime(2026, 12, 8, 9))  # thứ 3
+        sat, tue = r["by_slot"]["5-0"], r["by_slot"]["1-0"]
+        self.assertGreaterEqual(sat["max_fill_profitable"], 50)   # cùng thứ được tính nặng hơn hẳn
+        self.assertLessEqual(tue["max_fill_profitable"], 25)
+        self.assertGreater(sat["max_fill_profitable"], 2 * tue["max_fill_profitable"])
+        self.assertEqual(r["max_fill_profitable"], tue["max_fill_profitable"])  # trường ngoài = lúc `when`
+
     def test_sell_24h(self):
         # giá thường 100; ngày nào cũng có lúc lên 120 -> treo 120 vẫn bán được hết trong 24 giờ
         day = [100] * 24
         day[20] = 120
         r = analysis.sell_24h(self.hourly(day * 8), fee_rate=0.132, deposit_rate=0.03)
         self.assertEqual(r["normal"], 100)
-        self.assertEqual((r["best"]["price"], r["best"]["fill_pct"]), (120, 100))
-        self.assertAlmostEqual(r["best"]["net"], 120 * 0.868, places=1)
+        self.assertEqual(r["best"]["price"], 120)            # ngay dưới 120 (giá chợ lúc treo 100 x 1,195)
+        self.assertGreaterEqual(r["best"]["fill_pct"], 90)   # treo lúc giá đang 120 thì không vượt được nữa
+        self.assertAlmostEqual(r["best"]["net"], 100 * r["best"]["m"] * 0.868, places=1)
         self.assertIsNone(r["safe"])
         # chỉ 1/4 số ngày lên 140: treo 140 rủi ro cao, mức tốt nhất vẫn là 120
         days = []
