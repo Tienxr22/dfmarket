@@ -124,8 +124,11 @@ class Store:
             if col not in have:
                 self.conn.execute(f"ALTER TABLE recipe_materials ADD COLUMN {col} TEXT")
         # mã lệnh ổn định giữa các bản dữ liệu (máy nhà / GitHub): trang web sửa lệnh theo mã này, không theo số id
-        if "uid" not in {r[1] for r in self.conn.execute("PRAGMA table_info(trades)")}:
+        trade_cols = {r[1] for r in self.conn.execute("PRAGMA table_info(trades)")}
+        if "uid" not in trade_cols:
             self.conn.execute("ALTER TABLE trades ADD COLUMN uid TEXT")
+        if "failed_listings" not in trade_cols:  # giá mỗi lần treo không bán được (JSON), mỗi lần mất cọc
+            self.conn.execute("ALTER TABLE trades ADD COLUMN failed_listings TEXT")
         for r in self.conn.execute("SELECT id, item_id, buy_price, bought_at FROM trades WHERE uid IS NULL").fetchall():
             # lệnh cũ: mã tính từ nội dung, để hai bản dữ liệu tách từ cùng một bản cho cùng mã
             seed = f"{r['id']}|{r['item_id']}|{r['buy_price']}|{r['bought_at']}".encode()
@@ -243,7 +246,14 @@ class Store:
         )
         return cur.lastrowid
 
-    def sell_trade(self, trade_id, qty, price, sold_at=None, split_uid=None):
+    def set_failed_listings(self, trade_id, failed):
+        """Ghi giá các lần treo không bán được của một lệnh (mỗi lần mất tiền cọc theo giá treo)."""
+        prices = parse_price_list(failed)
+        cur = self.execute("UPDATE trades SET failed_listings = ? WHERE id = ?", (json.dumps(prices) if prices else None, trade_id))
+        if not cur.rowcount:
+            raise ValueError("Không tìm thấy lệnh")
+
+    def sell_trade(self, trade_id, qty, price, sold_at=None, split_uid=None, failed=None):
         """Ghi đã bán qty viên của một lô ở giá price mỗi viên. Bán một phần thì tách phần đã bán thành dòng riêng."""
         rows = self.query("SELECT * FROM trades WHERE id = ?", (trade_id,))
         if not rows:
@@ -255,17 +265,20 @@ class Store:
         if not 0 < qty <= t["qty"]:
             raise ValueError(f"Số lượng bán phải từ 1 đến {t['qty']}")
         price, when = analysis.parse_price(price), parse_time(sold_at)
+        fl = parse_price_list(failed)
+        fl = json.dumps(fl) if fl else None
         with self.lock, self.conn:
             if qty < t["qty"]:
                 self.conn.execute("UPDATE trades SET qty = qty - ? WHERE id = ?", (qty, trade_id))
                 self.conn.execute(
-                    """INSERT INTO trades(item_id, qty, buy_price, bought_at, sell_price, sold_at, note, uid)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                    """INSERT INTO trades(item_id, qty, buy_price, bought_at, sell_price, sold_at, note, uid, failed_listings)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (t["item_id"], qty, t["buy_price"], t["bought_at"], price, when, t["note"],
-                     split_uid or uuid.uuid4().hex[:16]),
+                     split_uid or uuid.uuid4().hex[:16], fl),
                 )
             else:
-                self.conn.execute("UPDATE trades SET sell_price = ?, sold_at = ? WHERE id = ?", (price, when, trade_id))
+                self.conn.execute("UPDATE trades SET sell_price = ?, sold_at = ?, failed_listings = ? WHERE id = ?",
+                                  (price, when, fl, trade_id))
 
     def apply_web_ops(self, ops):
         """Áp các thao tác lệnh ghi từ trang web (mua / đã bán / xoá, chỉ theo mã lệnh uid), theo thứ tự thời gian.
@@ -291,7 +304,11 @@ class Store:
                     if not found:
                         raise ValueError("không thấy lệnh để ghi đã bán")
                     self.sell_trade(found[0]["id"], op.get("qty"), op.get("price"), op.get("sold_at"),
-                                    split_uid=f"{uid}:{oid}"[:40])
+                                    split_uid=f"{uid}:{oid}"[:40], failed=op.get("failed"))
+                elif kind == "listings":
+                    if not found:
+                        raise ValueError("không thấy lệnh để ghi các lần treo")
+                    self.set_failed_listings(found[0]["id"], op.get("failed"))
                 elif kind == "delete":
                     if found:
                         self.execute("DELETE FROM trades WHERE uid = ?", (uid,))
@@ -618,6 +635,22 @@ def ammo_item_ids(store):
     ids = {r["item_id"] for r in store.query("SELECT item_id FROM ext_items WHERE category LIKE 'Đạn%'")}
     return ids or {r["item_id"] for r in store.query(
         "SELECT e.item_id FROM watchlist w JOIN ext_items e ON e.ext_id = w.ext_id")}
+
+
+def parse_price_list(value):
+    """Danh sách giá: list số / chuỗi "2.300 2.250" (cách nhau dấu cách, dấu chấm phẩy hoặc dấu phẩy + cách). Bỏ ô trống."""
+    if value in (None, ""):
+        return []
+    items = value if isinstance(value, (list, tuple)) else re.split(r"[;\s]+|,\s+", str(value).strip())
+    out = []
+    for x in items:
+        if str(x).strip() == "":
+            continue
+        p = analysis.parse_price(x) if not isinstance(x, (int, float)) else x
+        if not p or p <= 0:
+            raise ValueError(f"Giá treo không hợp lệ: {x}")
+        out.append(round(p))
+    return out
 
 
 def clean_points(points):
@@ -1322,7 +1355,11 @@ class Handler(BaseHTTPRequestHandler):
                                        data.get("bought_at"), data.get("note"))
             self.json({"id": tid})
         elif m := re.fullmatch(r"/api/trades/(\d+)/sell", path):
-            self.store.sell_trade(int(m.group(1)), data.get("qty"), data.get("price"), data.get("sold_at"))
+            self.store.sell_trade(int(m.group(1)), data.get("qty"), data.get("price"), data.get("sold_at"),
+                                  failed=data.get("failed"))
+            self.json({"ok": True})
+        elif m := re.fullmatch(r"/api/trades/(\d+)/listings", path):
+            self.store.set_failed_listings(int(m.group(1)), data.get("failed"))
             self.json({"ok": True})
         elif path == "/api/sync" and self.sync:
             self.sync.start(rewatch="ammo_craft" if data.get("mode") == "ammo_craft" else None)

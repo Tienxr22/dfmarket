@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import unittest
@@ -405,6 +406,20 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(c.execute("SELECT COUNT(*) FROM prices").fetchone()[0], 1)  # bản sao có dữ liệu
         c.close()
         shutil.rmtree(folder)
+
+    def test_failed_listings(self):
+        # bán sau 3 lần treo: 2 lần đầu (2.300, 2.250) không bán được -> mỗi lần mất cọc; ghi kèm lúc bán hoặc sửa sau
+        tid = self.store.add_trade("Đạn A", 100, price="1.800")
+        self.store.sell_trade(tid, 100, "2.200", failed="2.300 2.250")
+        t = self.store.trades()[0]
+        self.assertEqual(json.loads(t["failed_listings"]), [2300, 2250])
+        self.store.set_failed_listings(tid, "")  # sửa: thật ra bán ngay lần đầu
+        self.assertIsNone(self.store.trades()[0]["failed_listings"])
+        with self.assertRaises(ValueError):
+            self.store.set_failed_listings(tid, "2.300 abc")
+        # từ trang web
+        self.assertEqual(self.store.apply_web_ops([{"id": "x1", "ts": "1", "kind": "listings", "uid": t["uid"], "failed": [2400]}]), (1, 0))
+        self.assertEqual(json.loads(self.store.trades()[0]["failed_listings"]), [2400])
 
     def test_web_trade_ops(self):
         # lệnh ghi từ trang web: mua, bán một phần, bán hết phần còn lại, xoá — theo mã lệnh, áp lại không bị trùng

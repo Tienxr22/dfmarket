@@ -61,7 +61,7 @@ body.static .no-static, body.static #syncBar, body.static #cWebOpen, body.static
 body.static #craftFormPanel, body.static #webRecipePanel,
 body.static nav button[data-tab="entry"], body.static nav button[data-tab="data"],
 body.static [data-sell], body.static [data-craft-del], body.static [data-craft-edit], body.static [data-del-item],
-body.static [data-del-price], body.static [data-del-trade], body.static [data-fav-kind], body.static [data-fetch-hist],
+body.static [data-del-price], body.static [data-del-trade], body.static [data-listings], body.static [data-fav-kind], body.static [data-fetch-hist],
 body.static [data-office-trade], body.static [data-unfav-item], body.static [data-wr-import],
 body.static [data-watch-ammo-craft] { display: none !important; }
 body.static [data-fav-recipe] { pointer-events: none; opacity: .6; }
@@ -69,6 +69,7 @@ body.static [data-fav-recipe] { pointer-events: none; opacity: .6; }
 body.static.web-write #tradePanel { display: block !important; }
 body.static.web-write [data-sell] { display: inline-flex !important; }
 body.static.web-write [data-del-trade] { display: inline-block !important; }
+body.static.web-write [data-listings] { display: inline-flex !important; }
 .sync-bar[hidden], .sync-bar [hidden] { display: none !important; }
 #toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1000; max-width: calc(100% - 32px);
   display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 12px; background: var(--panel); color: var(--ink);
@@ -494,6 +495,7 @@ details.explain p { margin: 10px 0 0; }
     <div class="panel-head"><div><h3>Đã bán</h3><p class="hint">Lời/lỗ đã chốt, sau phí + cọc.</p></div></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Vật phẩm</th><th>SL</th><th>Giá mua/viên</th><th>Giá bán/viên</th><th>Vốn</th><th>Nhận về</th>
+        <th style="white-space:normal;min-width:120px">Số lần treo · cọc mất thêm</th>
         <th>Lời / lỗ</th><th>%</th><th>Mua lúc</th><th>Bán lúc</th><th></th></tr></thead>
       <tbody id="closedBody"></tbody>
     </table></div>
@@ -1064,7 +1066,15 @@ async function webWrite(key, opts) {
     const qty = parseInt(b.qty || t.qty, 10), price = parsePriceInput(b.price);
     if (!(qty > 0 && qty <= t.qty)) throw new Error(`Số lượng bán phải từ 1 đến ${t.qty}`);
     if (!(price > 0)) throw new Error("Giá bán không hợp lệ");
-    op = { ...base, kind: "sell", uid: t.uid, qty, price, sold_at: b.sold_at || localNow() };
+    const failed = String(b.failed || "").trim().split(/[;\s]+|,\s+/).filter(Boolean).map(parsePriceInput);
+    if (failed.some((x) => !(x > 0))) throw new Error("Giá các lần treo trước không hợp lệ");
+    op = { ...base, kind: "sell", uid: t.uid, qty, price, sold_at: b.sold_at || localNow(), failed };
+  } else if ((m = key.match(/^\/api\/trades\/(-?\d+)\/listings$/))) {
+    const t = currentTrade(m[1]);
+    if (!t || !t.uid) throw new Error("Không tìm thấy lệnh");
+    const failed = String(b.failed || "").trim().split(/[;\s]+|,\s+/).filter(Boolean).map(parsePriceInput);
+    if (failed.some((x) => !(x > 0))) throw new Error("Giá các lần treo không hợp lệ");
+    op = { ...base, kind: "listings", uid: t.uid, failed };
   } else if ((m = key.match(/^\/api\/trades\/(-?\d+)$/)) && opts.method === "DELETE") {
     const t = currentTrade(m[1]);
     if (!t || !t.uid) throw new Error("Không tìm thấy lệnh");
@@ -1094,8 +1104,11 @@ function mergeOps(page) {
       const t = trades[i];
       if (op.qty < t.qty) {
         t.qty -= op.qty; t.pending = true;
-        trades.unshift({ ...t, id: tmp--, uid: `${op.uid}:${op.id}`, qty: op.qty, sell_price: num(op.price), sold_at: op.sold_at });
-      } else Object.assign(t, { sell_price: num(op.price), sold_at: op.sold_at, pending: true });
+        trades.unshift({ ...t, id: tmp--, uid: `${op.uid}:${op.id}`, qty: op.qty, sell_price: num(op.price), sold_at: op.sold_at,
+          failed_listings: op.failed || [] });
+      } else Object.assign(t, { sell_price: num(op.price), sold_at: op.sold_at, failed_listings: op.failed || [], pending: true });
+    } else if (op.kind === "listings" && i >= 0) {
+      Object.assign(trades[i], { failed_listings: op.failed || [], pending: true });
     } else if (op.kind === "delete" && i >= 0) trades.splice(i, 1);
   }
   return page;
@@ -2366,6 +2379,13 @@ function tradeCalc(t, sellPrice) {
   const net = netPerUnit(sellPrice) * t.qty, cost = t.buy_price * t.qty;
   return { net, cost, profit: net - cost, ret: cost ? (net / cost - 1) * 100 : 0 };
 }
+// các lần treo trước khi bán được: mỗi lần không bán được vẫn mất cọc (Cọc % x giá treo x số lượng)
+const failedOf = (t) => { try { return Array.isArray(t.failed_listings) ? t.failed_listings : JSON.parse(t.failed_listings || "[]"); } catch { return []; } };
+const lostDeposit = (t) => failedOf(t).reduce((s, p) => s + p * (parseFloat(state.settings.deposit_pct) || 0) / 100 * t.qty, 0);
+function soldCalc(t) {  // lời/lỗ đã chốt, đã trừ cọc mất ở các lần treo không bán được
+  const c = tradeCalc(t, t.sell_price), lost = lostDeposit(t);
+  return { ...c, lost, net: c.net - lost, profit: c.profit - lost, ret: c.cost ? ((c.net - lost) / c.cost - 1) * 100 : 0 };
+}
 const money = (v, cls = true) => `<span class="${cls ? (v > 0 ? "pos" : v < 0 ? "neg" : "") : ""}">${v > 0 ? "+" : ""}${fmt(v)}</span>`;
 
 function renderTrades() {
@@ -2376,7 +2396,7 @@ function renderTrades() {
     const cur = market[t.item_id]?.last_price;
     return cur ? s + tradeCalc(t, cur).profit : s;
   }, 0);
-  const realized = closed.reduce((s, t) => s + tradeCalc(t, t.sell_price).profit, 0);
+  const realized = closed.reduce((s, t) => s + soldCalc(t).profit, 0);
   $("#tradeKpis").innerHTML = `
     ${card("Vốn đang giữ", short(capital), `${open.length} lô · ${fmt(open.reduce((s, t) => s + t.qty, 0))} viên`)}
     ${card("Nếu bán ngay giá chợ", money(unreal), "lời/lỗ tạm tính, sau phí + cọc", unreal >= 0 ? "buy" : "sell")}
@@ -2409,6 +2429,8 @@ function renderTrades() {
           <label class="field" style="width:110px"><span>SL đã bán</span><input id="sq-${t.id}" type="number" min="1" max="${t.qty}" value="${t.qty}"></label>
           <label class="field" style="width:150px"><span>Giá bán mỗi viên</span><input id="sp-${t.id}" placeholder="${cur != null ? fmt(cur) : ""}"></label>
           <label class="field" style="width:200px"><span>Lúc bán</span><input id="sw-${t.id}" type="datetime-local"></label>
+          <label class="field" style="width:230px" title="Mỗi lần treo không bán được vẫn mất cọc. Gõ giá mỗi viên của từng lần, cách nhau dấu cách."><span>Giá các lần treo trước (không bán được)</span>
+            <input id="sf-${t.id}" placeholder="vd: 2.300 2.250 — bỏ trống nếu bán ngay"></label>
           <button class="btn" data-confirm-sell="${t.id}">Lưu</button>
           <button class="btn ghost" data-cancel-sell="${t.id}">Huỷ</button>
         </div><div class="msg" id="smsg-${t.id}" style="text-align:right"></div></td></tr>`;
@@ -2416,14 +2438,17 @@ function renderTrades() {
   open.forEach((t) => updatePlan(t.id));
 
   $("#closedBody").innerHTML = closed.length ? closed.map((t) => {
-    const c = tradeCalc(t, t.sell_price);
+    const c = soldCalc(t), fl = failedOf(t);
     return `<tr><td class="name">${t.item_id ? itemLink(t.item_id, t.item) : esc(t.item)}${t.pending ? ` <span class="badge v-consider">⏳</span>` : ""}</td><td class="num">${fmt(t.qty)}</td>
       <td class="num">${fmt(t.buy_price)}</td><td class="num">${fmt(t.sell_price)}</td>
-      <td class="num">${fmt(c.cost)}</td><td class="num">${fmt(c.net)}</td>
+      <td class="num">${fmt(c.cost)}</td><td class="num">${fmt(c.net + c.lost)}</td>
+      <td class="num" style="white-space:normal"><b>${fl.length + 1}</b> lần${fl.length ? ` <div class="hint" style="margin:2px 0 0">treo trước: ${fl.map(fmt).join(", ")}</div>
+        <div class="neg" style="font-size:12px">cọc mất ${fmt(c.lost)}</div>` : ` <div class="hint" style="margin:2px 0 0">bán ngay lần đầu</div>`}
+        <button class="btn ghost" type="button" data-listings="${t.id}" style="padding:2px 8px;font-size:12px;margin-top:4px">✎ lần treo</button></td>
       <td class="num"><b>${money(c.profit)}</b></td><td class="num ${c.ret > 0 ? "pos" : "neg"}">${pct(c.ret)}</td>
       <td>${when(t.bought_at)}</td><td>${when(t.sold_at)}</td>
       <td><button class="x" title="Xoá" data-del-trade="${t.id}">✕</button></td></tr>`;
-  }).join("") : `<tr><td colspan="11" class="empty">Chưa bán lô nào.</td></tr>`;
+  }).join("") : `<tr><td colspan="12" class="empty">Chưa bán lô nào.</td></tr>`;
 }
 
 // tính lại "nhận về" và "lời/lỗ" khi gõ giá định bán (bỏ trống = giá chợ hiện tại)
@@ -2474,9 +2499,17 @@ $("#tab-trades").addEventListener("click", async (e) => {
     const id = ok.dataset.confirmSell, t = tradeData.trades.find((x) => x.id === +id);
     const price = $(`#sp-${id}`).value.trim() || String(tradeData.market[t.item_id]?.last_price || "");
     try {
-      await api(`/api/trades/${id}/sell`, { method: "POST", body: { qty: $(`#sq-${id}`).value, price, sold_at: $(`#sw-${id}`).value } });
+      await api(`/api/trades/${id}/sell`, { method: "POST", body: { qty: $(`#sq-${id}`).value, price, sold_at: $(`#sw-${id}`).value,
+        failed: $(`#sf-${id}`).value.trim() } });
       await loadTrades();
     } catch (err) { const m = $(`#smsg-${id}`); m.className = "msg err"; m.textContent = err.message; }
+  } else if (e.target.closest("[data-listings]")) {
+    const id = e.target.closest("[data-listings]").dataset.listings, t = tradeData.trades.find((x) => x.id === +id);
+    const v = prompt("Giá mỗi viên của các lần treo KHÔNG bán được trước lần bán này (cách nhau dấu cách; để trống = bán ngay lần đầu):",
+      failedOf(t).map(fmt).join(" "));
+    if (v === null) return;
+    try { await api(`/api/trades/${id}/listings`, { method: "POST", body: { failed: v.trim() } }); await loadTrades(); }
+    catch (err) { alert(err.message); }
   } else if (del && confirm("Xoá lệnh này?")) {
     await api(`/api/trades/${del.dataset.delTrade}`, { method: "DELETE" });
     await loadTrades();
