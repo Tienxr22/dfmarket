@@ -2116,7 +2116,10 @@ const AMMO_NOW = { buy: ["Mua ngay", "v-buy"], maybe: ["Mua được — hên xu
 let ammoRowsNow = [];
 function renderAmmoNow(rows) {
   ammoRowsNow = rows;
-  const now = new Date(), plans = rows.map((r) => ammoPlan(r, now)).filter(Boolean).sort((a, b) => b.score - a.score);
+  // xếp theo "Nên làm": Mua ngay → Mua được (hên xui) → Đợi rồi mua → Không nên; cùng nhóm thì lời % cao trước
+  const ORDER = { buy: 0, maybe: 1, wait: 2, no: 3 };
+  const now = new Date(), plans = rows.map((r) => ammoPlan(r, now)).filter(Boolean)
+    .sort((a, b) => ORDER[a.verdict] - ORDER[b.verdict] || b.ret - a.ret);
   const fcs = plans.map((x) => x.f).filter((f) => f.tests);
   const avgOf = (k) => fcs.reduce((s, f) => s + f[k] * f.tests, 0) / fcs.reduce((s, f) => s + f.tests, 0);
   $("#ammoNowHint").innerHTML = `Bây giờ ${atLabel(now)}. Mua theo giá rao thấp nhất lần cập nhật gần nhất, bán vào giờ mô hình đoán giá cao nhất trong
