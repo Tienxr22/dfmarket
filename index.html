@@ -2318,7 +2318,10 @@ function slot24(l, t = new Date()) {
 }
 function list24Text(l, base, baseLabel) {
   l = slot24(l);
-  if (!l) return "Treo 24 giờ: chưa đủ dữ liệu (cần ít nhất 5 lần trong lịch sử).";
+  if (!l) return Number.isFinite(base)
+    ? `Treo 24 giờ: chưa tính được — app chỉ học từ những lần trong lịch sử giá thấp bằng giá mua (≤ ${fmt(base)}) rồi xem 24 giờ sau
+       giá lên được bao nhiêu, mà mới có dưới 5 lần như vậy (giá này hiếm khi xuống thấp vậy — mua được giá tốt). Có thêm dữ liệu sẽ tự tính.`
+    : "Treo 24 giờ: chưa đủ dữ liệu (cần ít nhất 5 lần trong lịch sử có đủ 24 giờ sau đó).";
   if (!l.best || l.best.expected_pct <= 0)
     return `Treo 24 giờ: <b class="neg">không nên</b> — trong lịch sử, giá chợ chỉ ${l.max_fill_profitable}% số lần lên đủ +${l.breakeven_markup_pct}% (mức hoà vốn sau phí + cọc) trong 24 giờ.`;
   const P = (m) => (Number.isFinite(base) ? fmt(Math.round(base * (1 + m / 100))) : `+${m}%`);
@@ -2390,7 +2393,8 @@ function renderTrades() {
         ${t.pending ? `<span class="badge v-consider" title="Đã gửi lên GitHub, lượt cập nhật tới sẽ gộp vào dữ liệu">⏳ chờ cập nhật</span>` : ""}
         <div style="font-weight:400;font-size:12px;margin-top:2px">${hint}</div>
         <div class="hint" style="margin:0;font-weight:400">Treo ~<b>${fmt(sug)}</b>${m.priciest_hour != null ? ` · thường đắt nhất ${hourLabel(m.priciest_hour)}` : ""}</div>
-        <div class="hint" style="margin:2px 0 0;font-weight:400;white-space:normal">📌 ${list24Text(t.list24, t.buy_price, "từ giá bạn đã mua")}</div>
+        <div class="hint" style="margin:2px 0 0;font-weight:400;white-space:normal">📌 ${t.pending && !t.list24
+          ? "Treo 24 giờ: sẽ tính sau lượt cập nhật tới (lệnh vừa ghi trên web)." : list24Text(t.list24, t.buy_price, "từ giá bạn đã mua")}</div>
         <div style="margin-top:6px;font-weight:400"><button class="btn ghost" style="padding:3px 10px;font-size:12.5px" data-sell="${t.id}">Đã bán…</button>
           <button class="x" title="Xoá lệnh" data-del-trade="${t.id}">✕ xoá</button></div></td>
       <td class="num">${fmt(t.qty)}<div class="hint" style="margin:0">vốn ${fmt(t.buy_price * t.qty)}</div></td>

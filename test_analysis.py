@@ -227,6 +227,8 @@ class BacktestTest(unittest.TestCase):
         r2 = analysis.list_24h(self.hourly(flat * 8), fee_rate=0.132, buy_hours={9})
         self.assertIsNone(r2["best"])
         self.assertIsNone(analysis.list_24h(self.hourly(day * 1), fee_rate=0.132))  # chưa đủ dữ liệu
+        # mua rẻ hơn mọi lần trong lịch sử: không học được từ lần nào giá thấp như vậy -> chưa tính (không đoán bừa)
+        self.assertIsNone(analysis.list_24h(self.hourly(day * 8), fee_rate=0.132, buy_hours={9}, max_buy=50))
 
     def test_weekly_flip(self):
         # 4 tuần: sáng thứ 4 rẻ (80, rẻ nhất lúc 6h = 70), tối thứ 7 đắt (130, đắt nhất lúc 21h = 140), còn lại 100
