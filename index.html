@@ -501,7 +501,8 @@ details.explain p { margin: 10px 0 0; }
   </div>
 
   <div class="panel">
-    <div class="panel-head"><div><h3>Đã bán</h3><p class="hint">Lời/lỗ đã chốt, sau phí + cọc.</p></div></div>
+    <div class="panel-head"><div><h3>Đã bán</h3><p class="hint">Lời/lỗ đã chốt, sau phí + cọc. Mỗi loại một dòng, cộng dồn các lần bán
+      (giá mua / bán là trung bình theo số lượng); bấm dòng có ▸ để xem từng lần bán, sửa lần treo hoặc xoá.</p></div></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Vật phẩm</th><th>SL</th><th>Giá mua/viên</th><th>Giá bán/viên</th><th>Vốn</th><th>Nhận về</th>
         <th style="white-space:normal;min-width:120px">Số lần treo · cọc mất thêm</th>
@@ -2458,6 +2459,7 @@ function parsePriceInput(text) {
 const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 
 let tradeData = { trades: [], market: {} };
+const soldOpen = new Set();  // loại đạn đang mở xem từng lần bán (bảng Đã bán)
 async function loadTrades() {
   tradeData = await api(`/api/trades?${paramQuery()}`);
   if (!$("#tWhen").value) $("#tWhen").value = localNow();
@@ -2526,9 +2528,10 @@ function renderTrades() {
   }).join("") : `<tr><td colspan="8" class="empty">Chưa có lô nào đang giữ. Ghi lệnh mua ở trên.</td></tr>`;
   open.forEach((t) => updatePlan(t.id));
 
-  $("#closedBody").innerHTML = closed.length ? closed.map((t) => {
+  // mỗi loại một dòng (cộng dồn các lần bán), bấm để xem từng lần
+  const soldRow = (t) => {
     const c = soldCalc(t), fl = failedOf(t);
-    return `<tr><td class="name">${t.item_id ? itemLink(t.item_id, t.item) : esc(t.item)}${t.pending ? ` <span class="badge v-consider">⏳</span>` : ""}</td><td class="num">${fmt(t.qty)}</td>
+    return `<tr class="sold-detail" style="background:var(--panel-2)"><td class="name" style="padding-left:28px;font-weight:400">↳ ${when(t.sold_at)}${t.pending ? ` <span class="badge v-consider">⏳</span>` : ""}</td><td class="num">${fmt(t.qty)}</td>
       <td class="num">${fmt(t.buy_price)}</td><td class="num">${fmt(t.sell_price)}</td>
       <td class="num">${fmt(c.cost)}</td><td class="num">${fmt(c.net + c.lost)}</td>
       <td class="num" style="white-space:normal"><b>${fl.length + 1}</b> lần${fl.length ? ` <div class="hint" style="margin:2px 0 0">treo trước: ${fl.map(fmt).join(", ")}</div>
@@ -2537,6 +2540,37 @@ function renderTrades() {
       <td class="num"><b>${money(c.profit)}</b></td><td class="num ${c.ret > 0 ? "pos" : "neg"}">${pct(c.ret)}</td>
       <td>${when(t.bought_at)}</td><td>${when(t.sold_at)}</td>
       <td><button class="x" title="Xoá" data-del-trade="${t.id}">✕</button></td></tr>`;
+  };
+  const groups = new Map();
+  for (const t of closed) {
+    const k = t.item_id ? `i${t.item_id}` : `n${t.item}`;
+    if (!groups.has(k)) groups.set(k, { key: k, item_id: t.item_id, item: t.item, list: [] });
+    groups.get(k).list.push(t);
+  }
+  const gl = [...groups.values()].map((g) => {
+    const cs = g.list.map(soldCalc), qty = g.list.reduce((a, t) => a + t.qty, 0);
+    const cost = cs.reduce((a, c) => a + c.cost, 0), net = cs.reduce((a, c) => a + c.net, 0), lost = cs.reduce((a, c) => a + c.lost, 0);
+    const listings = g.list.reduce((a, t) => a + failedOf(t).length + 1, 0);
+    return { ...g, qty, cost, net, lost, listings, profit: net - cost, ret: cost ? (net / cost - 1) * 100 : 0,
+      buy: cost / qty, sell: g.list.reduce((a, t) => a + t.sell_price * t.qty, 0) / qty,
+      last: g.list.map((t) => t.sold_at).sort().pop(), first: g.list.map((t) => t.bought_at).sort()[0],
+      pending: g.list.some((t) => t.pending) };
+  }).sort((a, b) => (b.last || "").localeCompare(a.last || ""));
+  $("#closedBody").innerHTML = gl.length ? gl.map((g) => {
+    const open = soldOpen.has(g.key), many = g.list.length > 1;
+    return `<tr class="${many ? "click" : ""}" data-sold-group="${esc(g.key)}">
+      <td class="name">${many ? (open ? "▾ " : "▸ ") : ""}${g.item_id ? itemLink(g.item_id, g.item) : esc(g.item)}${g.pending ? ` <span class="badge v-consider">⏳</span>` : ""}
+        ${many ? `<div class="hint" style="margin:2px 0 0;font-weight:400">${g.list.length} lần bán</div>` : ""}</td>
+      <td class="num">${fmt(g.qty)}</td>
+      <td class="num">${fmt(g.buy)}${many ? `<div class="hint" style="margin:0">trung bình</div>` : ""}</td>
+      <td class="num">${fmt(g.sell)}${many ? `<div class="hint" style="margin:0">trung bình</div>` : ""}</td>
+      <td class="num">${fmt(g.cost)}</td><td class="num">${fmt(g.net + g.lost)}</td>
+      <td class="num" style="white-space:normal"><b>${g.listings}</b> lần treo${g.lost ? `<div class="neg" style="font-size:12px">cọc mất ${fmt(g.lost)}</div>` : ""}
+        ${many ? "" : `<button class="btn ghost" type="button" data-listings="${g.list[0].id}" style="padding:2px 8px;font-size:12px;margin-top:4px">✎ lần treo</button>`}</td>
+      <td class="num"><b>${money(g.profit)}</b></td><td class="num ${g.ret > 0 ? "pos" : "neg"}">${pct(g.ret)}</td>
+      <td>${when(g.first)}</td><td>${when(g.last)}</td>
+      <td>${many ? "" : `<button class="x" title="Xoá" data-del-trade="${g.list[0].id}">✕</button>`}</td></tr>`
+      + (many && open ? g.list.slice().sort((a, b) => (b.sold_at || "").localeCompare(a.sold_at || "")).map(soldRow).join("") : "");
   }).join("") : `<tr><td colspan="12" class="empty">Chưa bán lô nào.</td></tr>`;
 }
 
@@ -2592,6 +2626,10 @@ $("#tab-trades").addEventListener("click", async (e) => {
         failed: $(`#sf-${id}`).value.trim() } });
       await loadTrades();
     } catch (err) { const m = $(`#smsg-${id}`); m.className = "msg err"; m.textContent = err.message; }
+  } else if (e.target.closest("[data-sold-group]") && !e.target.closest("a, button")) {
+    const k = e.target.closest("[data-sold-group]").dataset.soldGroup;
+    soldOpen.has(k) ? soldOpen.delete(k) : soldOpen.add(k);
+    renderTrades();
   } else if (e.target.closest("[data-listings]")) {
     const id = e.target.closest("[data-listings]").dataset.listings, t = tradeData.trades.find((x) => x.id === +id);
     const v = prompt("Giá mỗi viên của các lần treo KHÔNG bán được trước lần bán này (cách nhau dấu cách; để trống = bán ngay lần đầu):",
