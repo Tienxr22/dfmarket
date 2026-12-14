@@ -692,7 +692,9 @@ def build_dashboard(store, days, fee_rate, min_samples):
                     # mô hình dự đoán giá 24 giờ tới (chỉ đạn: mua về bán lại được)
                     "forecast": analysis.price_forecast(clean, prior=prior) if clean and is_ammo(m.get("category")) else None,
                     # mua tích trữ theo tuần: mua buổi nào, bán buổi nào lời nhất (chỉ đạn)
-                    "weekly": analysis.weekly_flip(clean, fee_rate) if clean and is_ammo(m.get("category")) else None})
+                    "weekly": analysis.weekly_flip(clean, fee_rate) if clean and is_ammo(m.get("category")) else None,
+                    # giá từng giờ 60 ngày (gọn): trang tự tính "mua giờ rẻ nhất → bán giờ đắt nhất" theo khoảng giờ bạn chọn
+                    "grid": analysis.hour_grid(clean) if clean and is_ammo(m.get("category")) else None})
     return out
 
 

@@ -193,6 +193,22 @@ def best_hours(points, fee_rate, min_days=4, days=None):
             "buy_price": round(at(b)), "sell_price": round(at(s))}
 
 
+def hour_grid(points, max_days=60):
+    """Bảng giá từng giờ gọn cho trang tự tính: {"d0": ngày đầu, "n": số ngày, "p": "giá,giá,,giá..."} — 24 ô mỗi ngày
+    (giá ghi đầu tiên trong giờ đó, ô trống = không có giá), chỉ max_days ngày gần nhất."""
+    first = hourly_prices(points)
+    if not first:
+        return None
+    last = max(d for d, _ in first)
+    d0 = max(min(d for d, _ in first), last - timedelta(days=max_days - 1))
+    n = (last - d0).days + 1
+    cells = []
+    for i in range(n):
+        d = d0 + timedelta(days=i)
+        cells += [str(round(first[(d, h)])) if (d, h) in first else "" for h in range(24)]
+    return {"d0": d0.isoformat(), "n": n, "p": ",".join(cells)}
+
+
 def cheapest_to_priciest(points, fee_rate):
     """Trả lời: "mua vào giờ rẻ nhất rồi bán vào giờ đắt nhất thì có lãi không?"
 

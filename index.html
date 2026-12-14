@@ -344,14 +344,23 @@ details.explain p { margin: 10px 0 0; }
     <div class="panel-head">
       <div>
         <h3>Mua vào giờ rẻ nhất → bán vào giờ đắt nhất: có lãi không?</h3>
-        <p class="hint">Với mỗi loại đạn: giờ rẻ nhất / đắt nhất trong ngày (theo giá trung vị nhiều ngày). App thử lại <b>từng ngày</b>:
-          mua ở giá thật lúc giờ rẻ nhất, bán ở giá thật lúc giờ đắt nhất kế tiếp, <b>trừ phí sàn</b>.
+        <p class="hint">Chọn <b>khoảng giờ bạn mua được</b> và <b>khoảng giờ bán được</b> (vd đi làm: mua 08:00–17:00, bán 18:00–23:00).
+          Với mỗi loại đạn: giờ rẻ nhất trong khoảng mua / đắt nhất trong khoảng bán (theo giá trung vị 60 ngày). App thử lại <b>từng ngày</b>:
+          mua ở giá thật lúc giờ rẻ nhất, bán ở giá thật lúc giờ đắt nhất kế tiếp (sớm hơn giờ mua thì hôm sau), <b>trừ phí sàn</b>.
           <b>Có lãi</b> = lãi trung vị ≥2% và ≥60% số ngày có lời; <b>Lỗ</b> = trung vị âm hoặc đa số ngày lỗ; còn lại là <b>Hên xui</b>.</p>
       </div>
       <div class="filters">
         <button class="chip pchip active" data-p="profit">Có lãi</button>
         <button class="chip pchip" data-p="all">Tất cả</button>
       </div>
+    </div>
+    <div class="panel-body" id="peakRange" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding-bottom:10px">
+      <label class="field"><span>Giờ mua được</span>
+        <span style="display:flex;gap:6px;align-items:center"><select id="pbFrom"></select> – <select id="pbTo"></select></span></label>
+      <label class="field"><span>Giờ bán được</span>
+        <span style="display:flex;gap:6px;align-items:center"><select id="psFrom"></select> – <select id="psTo"></select></span></label>
+      <button class="btn ghost" type="button" id="peakAll">Mọi giờ</button>
+      <span class="hint" id="peakRangeNote" style="margin:0 0 6px"></span>
     </div>
     <div id="peakSummary" class="note" style="border-top:0;border-bottom:1px solid var(--line)"></div>
     <div class="table-wrap"><table>
@@ -2200,38 +2209,110 @@ const PEAK = { profit: ["Có lãi", "v-buy"], thin: ["Hên xui", "v-wait"], loss
 const peakBadge = (v) => `<span class="badge ${PEAK[v][1]}">${PEAK[v][0]}</span>`;
 let peakFilter = "profit", peakRows = [];
 // cặp giờ tốt nhất khi thử mọi cặp "mua lúc X → bán lúc Y" (trước đây là bảng "Giờ mua — giờ bán" riêng)
-function pairHint(h, p) {
-  if (!h || (h.buy_hour === p.buy_hour && h.sell_hour === p.sell_hour)) return "";
-  return `<div class="hint" style="margin:3px 0 0;white-space:normal;min-width:150px">thử mọi cặp giờ: mua ${hh(h.buy_hour)} → bán
-    ${hh(h.sell_hour)}${h.next_day ? " hôm sau" : ""}: ${pct(h.ret)}, lời ${h.win_rate}% số ngày (${CONF[h.confidence][0].toLowerCase()})</div>`;
+// --- Mua vào giờ rẻ nhất → bán vào giờ đắt nhất, trong khoảng giờ bạn mua / bán được (trang tự tính từ bảng giá từng giờ) ---
+let peakRange = (() => { try { return JSON.parse(localStorage.getItem("dfm-peak-range")) || null; } catch { return null; } })()
+  || { bf: 0, bt: 23, sf: 0, st: 23 };
+const hoursIn = (a, b) => { const out = []; for (let h = a; ; h = (h + 1) % 24) { out.push(h); if (h === b) break; } return out; };
+const medianOf = (xs) => { const v = [...xs].sort((a, b) => a - b), n = v.length; return n ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+const verdictOf = (rets) => {  // cùng ngưỡng với máy chủ (analysis._peak_verdict)
+  if (rets.length < 3) return "unknown";
+  const m = medianOf(rets), w = rets.filter((x) => x > 0).length / rets.length * 100;
+  return m >= 2 && w >= 60 ? "profit" : m < 0 || w < 40 ? "loss" : "thin";
+};
+const gridCache = new WeakMap();
+function gridDays(g) {
+  if (!gridCache.has(g)) {
+    const v = g.p.split(",").map((x) => (x === "" ? null : +x)), days = [];
+    for (let i = 0; i < g.n; i++) days.push(v.slice(i * 24, i * 24 + 24));
+    gridCache.set(g, days);
+  }
+  return gridCache.get(g);
 }
+function peakFor(r, rg, fee) {
+  if (!r.grid) return null;
+  const D = gridDays(r.grid), prof = {};
+  for (let h = 0; h < 24; h++) { const v = D.map((d) => d[h]).filter((x) => x != null); if (v.length >= 2) prof[h] = medianOf(v); }
+  const bh = hoursIn(rg.bf, rg.bt).filter((h) => h in prof), sh = hoursIn(rg.sf, rg.st).filter((h) => h in prof);
+  if (!bh.length || !sh.length) return null;
+  const run = (b, s) => {  // mua lúc b, bán lúc s kế tiếp (cùng ngày nếu s sau b, không thì hôm sau), giá thật từng ngày
+    const out = [], next = s <= b;
+    for (let i = 0; i < D.length; i++) {
+      const p = D[i][b], q = (next ? D[i + 1] : D[i])?.[s];
+      if (p != null && q != null) out.push({ i, buy: p, sell: q, ret: (q * (1 - fee) / p - 1) * 100, profit: q * (1 - fee) - p });
+    }
+    return out;
+  };
+  const b = bh.reduce((x, h) => (prof[h] < prof[x] ? h : x), bh[0]);   // giờ rẻ nhất trong khoảng mua
+  const sc = sh.filter((h) => h !== b);
+  if (!sc.length) return null;
+  const s = sc.reduce((x, h) => (prof[h] > prof[x] ? h : x), sc[0]);    // giờ đắt nhất trong khoảng bán
+  const t = run(b, s), rets = t.map((x) => x.ret);
+  let best = null;  // để so: cặp giờ lời nhất khi thử mọi cặp trong khoảng
+  for (const x of bh) for (const y of sh) {
+    if (x === y) continue;
+    const rr = run(x, y).map((z) => z.ret);
+    if (rr.length < 3) continue;
+    const c = [medianOf(rr), rr.filter((v) => v > 0).length / rr.length, x, y];
+    if (!best || c[0] > best[0] || (c[0] === best[0] && c[1] > best[1])) best = c;
+  }
+  return { buy_hour: b, sell_hour: s, next_day: s <= b, days: t.length, typical_buy: prof[b], typical_sell: prof[s],
+    typical_profit: prof[s] * (1 - fee) - prof[b], median_ret: rets.length ? medianOf(rets) : null,
+    win_rate: rets.length ? Math.round(rets.filter((v) => v > 0).length / rets.length * 100) : null,
+    worst_ret: rets.length ? Math.min(...rets) : null, verdict: verdictOf(rets),
+    pair: best && (best[2] !== b || best[3] !== s)
+      ? { buy_hour: best[2], sell_hour: best[3], next_day: best[3] <= best[2], ret: best[0], win_rate: Math.round(best[1] * 100) } : null };
+}
+function pairHint(p) {
+  const h = p.pair;
+  if (!h) return "";
+  return `<div class="hint" style="margin:3px 0 0;white-space:normal;min-width:150px">thử mọi cặp giờ trong khoảng: mua ${hh(h.buy_hour)} → bán
+    ${hh(h.sell_hour)}${h.next_day ? " hôm sau" : ""}: ${pct(h.ret)}, lời ${h.win_rate}% số ngày</div>`;
+}
+function peakRangeUI() {
+  const sel = (id, v) => { const el = $(id); if (!el.options.length) el.innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${hourLabel(h)}</option>`).join(""); el.value = String(v); };
+  sel("#pbFrom", peakRange.bf); sel("#pbTo", peakRange.bt); sel("#psFrom", peakRange.sf); sel("#psTo", peakRange.st);
+  const all = peakRange.bf === 0 && peakRange.bt === 23 && peakRange.sf === 0 && peakRange.st === 23;
+  $("#peakRangeNote").innerHTML = all ? "Đang xét mọi giờ." : `Mua ${hh(peakRange.bf)}–${hh(peakRange.bt)}, bán ${hh(peakRange.sf)}–${hh(peakRange.st)}
+    (giờ bán sớm hơn giờ mua thì tính bán hôm sau).`;
+}
+document.addEventListener("change", (e) => {
+  if (!e.target.closest("#peakRange")) return;
+  peakRange = { bf: +$("#pbFrom").value, bt: +$("#pbTo").value, sf: +$("#psFrom").value, st: +$("#psTo").value };
+  try { localStorage.setItem("dfm-peak-range", JSON.stringify(peakRange)); } catch { /* không lưu được */ }
+  renderPeak(peakRows);
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#peakAll")) return;
+  peakRange = { bf: 0, bt: 23, sf: 0, st: 23 };
+  try { localStorage.removeItem("dfm-peak-range"); } catch { /* không xoá được */ }
+  renderPeak(peakRows);
+});
 function renderPeak(rows) {
   peakRows = rows;
-  const all = rows.filter((r) => r.peak);
-  const n = (v) => all.filter((r) => r.peak.verdict === v).length;
-  const wins = all.filter((r) => r.peak.verdict === "profit");
-  const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+  peakRangeUI();
+  const fee = feeTotal() / 100;
+  const all = rows.map((r) => ({ r, p: peakFor(r, peakRange, fee) || (r.grid ? null : r.peak) })).filter((x) => x.p);
+  const n = (v) => all.filter((x) => x.p.verdict === v).length;
+  const wins = all.filter((x) => x.p.verdict === "profit");
   $("#peakSummary").innerHTML = all.length
     ? `Trên <b>${all.length}</b> loại đạn: <b class="pos">${n("profit")} loại có lãi</b>, ${n("thin")} hên xui,
        <b class="neg">${n("loss")} loại lỗ</b>${n("unknown") ? `, ${n("unknown")} chưa đủ dữ liệu` : ""}.
-       ${wins.length ? `Nhóm có lãi: lãi trung vị <b class="pos">${pct(med(wins.map((r) => r.peak.median_ret)))}</b> mỗi lượt.` : ""}
+       ${wins.length ? `Nhóm có lãi: lãi trung vị <b class="pos">${pct(medianOf(wins.map((x) => x.p.median_ret)))}</b> mỗi lượt.` : ""}
        Mua đại trà mọi loại theo giờ thì gần như hoà vốn — chọn đúng loại mới có lãi.`
-    : "Chưa đủ dữ liệu theo giờ (cần dữ liệu ở ít nhất 3 khung giờ, vài ngày).";
+    : "Chưa đủ dữ liệu theo giờ trong khoảng giờ này (cần giá ở các giờ đó, vài ngày).";
   const order = { profit: 0, thin: 1, unknown: 2, loss: 3 };
-  const list = all.filter((r) => peakFilter === "all" || r.peak.verdict === "profit")
-    .sort((a, b) => order[a.peak.verdict] - order[b.peak.verdict] || (b.peak.median_ret ?? -99) - (a.peak.median_ret ?? -99));
-  $("#dashPeak").innerHTML = list.length ? list.map((r) => {
-    const p = r.peak;
-    return `<tr class="click" data-open="${r.id}">
+  const list = all.filter((x) => peakFilter === "all" || x.p.verdict === "profit")
+    .sort((a, b) => order[a.p.verdict] - order[b.p.verdict] || (b.p.median_ret ?? -99) - (a.p.median_ret ?? -99));
+  $("#dashPeak").innerHTML = list.length ? list.map(({ r, p }) => `<tr class="click" data-open="${r.id}">
       <td class="name">${icn(r.name)}${esc(r.name)}</td><td>${peakBadge(p.verdict)}</td>
       <td class="num">${timePill(p.buy_hour, "buy")}</td>
-      <td class="num">${timePill(p.sell_hour, "sell", p.next_day)}${pairHint(r.hours, p)}</td>
+      <td class="num">${timePill(p.sell_hour, "sell", p.next_day)}${p.pair !== undefined ? pairHint(p) : ""}</td>
       <td class="num">${fmt(p.typical_buy)} → ${fmt(p.typical_sell)}</td>
       <td class="num ${p.typical_profit > 0 ? "pos" : "neg"}"><b>${fmt(p.typical_profit)}</b></td>
       <td class="num ${p.median_ret > 0 ? "pos" : "neg"}">${pct(p.median_ret)}</td>
       <td class="num">${p.win_rate != null ? `${p.win_rate}% <span style="color:var(--muted)">(${p.days} ngày)</span>` : "—"}</td>
-      <td class="num ${p.worst_ret < 0 ? "neg" : ""}">${pct(p.worst_ret)}</td></tr>`;
-  }).join("") : `<tr><td colspan="9" class="empty">Chưa có loại đạn nào có lãi theo cách này${peakFilter === "profit" ? " — bấm Tất cả để xem hết" : ""}.</td></tr>`;
+      <td class="num ${p.worst_ret < 0 ? "neg" : ""}">${pct(p.worst_ret)}</td></tr>`).join("")
+    : `<tr><td colspan="9" class="empty">Chưa có loại đạn nào có lãi trong khoảng giờ này${peakFilter === "profit" ? " — bấm Tất cả để xem hết, hoặc nới khoảng giờ" : ""}.</td></tr>`;
 }
 $$(".pchip").forEach((c) => c.addEventListener("click", () => {
   $$(".pchip").forEach((x) => x.classList.remove("active"));
