@@ -504,9 +504,14 @@ details.explain p { margin: 10px 0 0; }
 
 <section class="tab" id="tab-office">
   <div class="page-head">
-    <h2>Mua trong giờ hành chính, bán trước 12 giờ đêm — có lãi không?</h2>
-    <p class="hint">Dành cho lúc bạn đi làm: không mua được lúc rạng sáng. App chỉ xét giờ mua trong khung bên dưới và giờ bán
-      trong cùng ngày, trước giờ hạn chót. Mọi con số đã trừ phí + cọc (ô Phí % và Cọc % ở góc trên).</p>
+    <h2 id="officeTitle">Mua trong giờ hành chính, bán trước 12 giờ đêm — có lãi không?</h2>
+    <p class="hint">Dành cho lúc bạn đi làm: không mua được lúc rạng sáng. Hai kiểu: <b>mua trong giờ làm → bán trước giờ ngủ</b>
+      cùng ngày, hoặc <b>mua buổi tối sau giờ làm (tới giờ ngủ) → bán sáng hôm sau</b> (trước trưa). Mọi con số đã trừ phí + cọc
+      (ô Phí % và Cọc % ở góc trên).</p>
+    <div class="filters" style="margin-top:8px">
+      <button class="chip omode active" type="button" data-m="day">Mua trong giờ làm → bán trước giờ ngủ</button>
+      <button class="chip omode" type="button" data-m="night">Mua buổi tối → bán sáng hôm sau</button>
+    </div>
   </div>
 
   <div class="panel">
@@ -2520,7 +2525,8 @@ $("#tab-trades").addEventListener("click", async (e) => {
 });
 
 // --- Mua giờ hành chính ---
-let officeData = null, officeFilter = "profit";
+let officeData = null, officeFilter = "profit", officeMode = "day";
+const OW = (r) => (officeMode === "night" ? r.overnight : r.window);  // kết quả theo kiểu đang chọn
 const officeOpen = new Set();
 function fillHourSelects() {
   if ($("#oFrom").options.length) return;
@@ -2549,23 +2555,31 @@ $("#officeForm").addEventListener("change", async () => {
 });
 
 function renderOffice() {
-  const d = officeData, last = d.sell_until - 1;
-  $("#officeRange").innerHTML = `Mua trong ${timePill(d.buy_from, "buy")} – ${timePill(d.buy_to, "buy")},
+  const d = officeData, last = d.sell_until - 1, night = officeMode === "night";
+  const eveFrom = d.buy_to + 1, eveTo = Math.min(23, last), mornTo = Math.min(d.buy_to, 11);
+  $("#officeTitle").textContent = night ? "Mua buổi tối sau giờ làm, bán sáng hôm sau — có lãi không?"
+    : "Mua trong giờ hành chính, bán trước 12 giờ đêm — có lãi không?";
+  $("#officeRange").innerHTML = night
+    ? `Mua tối ${timePill(eveFrom, "buy")} – ${timePill(eveTo, "buy")}, bán sáng hôm sau ${timePill(d.buy_from, "sell")} – ${timePill(mornTo, "sell")}
+       · phí + cọc ${feeTotal()}%. <span class="hint" style="margin:0">Giá đạn thường đắt buổi tối, rẻ buổi sáng — kiểu này thường lỗ.</span>`
+    : `Mua trong ${timePill(d.buy_from, "buy")} – ${timePill(d.buy_to, "buy")},
     bán muộn nhất ${timePill(last, "sell")} cùng ngày · phí + cọc ${feeTotal()}%.`;
-  const rows = d.items.filter((r) => r.window);
-  const n = (v) => rows.filter((r) => r.window.verdict === v).length;
-  const wins = rows.filter((r) => r.window.verdict === "profit");
+  const rows = d.items.filter((r) => OW(r));
+  const n = (v) => rows.filter((r) => OW(r).verdict === v).length;
+  const wins = rows.filter((r) => OW(r).verdict === "profit");
   const mid = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
   const mode = (key) => {
     const c = {};
-    wins.forEach((r) => (c[r.window[key]] = (c[r.window[key]] || 0) + 1));
+    wins.forEach((r) => (c[OW(r)[key]] = (c[OW(r)[key]] || 0) + 1));
     const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
     return top ? { h: +top[0], n: top[1] } : null;
   };
   const mb = mode("buy_hour"), ms = mode("sell_hour");
   $("#officeKpis").innerHTML = `
     ${card("Có lãi trong khung giờ của bạn", `${n("profit")}<span style="font-size:14px;color:var(--muted)"> / ${rows.length}</span>`, "loại đạn", "buy")}
-    ${card("Lãi trung vị nhóm có lãi", wins.length ? `<span class="pos">${pct(mid(wins.map((r) => r.window.median_ret)))}</span>` : "—", "mỗi lượt, sau phí + cọc")}
+    ${card("Lãi trung vị nhóm có lãi", wins.length ? `<span class="pos">${pct(mid(wins.map((r) => OW(r).median_ret)))}</span>`
+      : rows.length ? `<span class="neg">${pct(mid(rows.map((r) => OW(r).median_ret)))}</span>` : "—",
+      wins.length ? "mỗi lượt, sau phí + cọc" : "không loại nào có lãi — đây là lãi trung vị mọi loại")}
     ${card("Giờ mua hay gặp nhất", mb ? hourLabel(mb.h) : "—", mb ? `${mb.n} loại có lãi mua giờ này` : "")}
     ${card("Giờ bán hay gặp nhất", ms ? hourLabel(ms.h) : "—", ms ? `${ms.n} loại có lãi bán giờ này` : "", "sell")}
     ${card("Lỗ / hên xui", `${n("loss")} / ${n("thin")}`, "loại không nên lướt theo khung này")}`;
@@ -2573,11 +2587,15 @@ function renderOffice() {
   // nhịp chung: % so với bình thường -> đưa về dạng giá tương đối (bình thường = 1) để dùng lại hourChart
   const profile = {};
   for (const [h, v] of Object.entries(d.market_profile)) profile[h] = 1 + v / 100;
-  const inBuy = (h) => h >= d.buy_from && h <= d.buy_to, inSell = (h) => h > d.buy_from && h <= last;
+  const inBuy = night ? (h) => h >= eveFrom && h <= eveTo : (h) => h >= d.buy_from && h <= d.buy_to;
+  const inSell = night ? (h) => h >= d.buy_from && h <= mornTo : (h) => h > d.buy_from && h <= last;
   $("#officeChart").innerHTML = Object.keys(profile).length >= 3 ? hourChart(profile, 1, {
     id: "office",
-    shade: [{ from: d.buy_from, to: d.buy_to, color: "var(--c-buy)", label: "Giờ bạn mua được" },
-      ...(d.buy_to + 1 <= last ? [{ from: d.buy_to + 1, to: last, color: "var(--c-sell)", label: "Giờ bán" }] : [])],
+    shade: night
+      ? [{ from: eveFrom, to: eveTo, color: "var(--c-buy)", label: "Giờ mua (tối)" },
+         { from: d.buy_from, to: mornTo, color: "var(--c-sell)", label: "Giờ bán (sáng hôm sau)" }]
+      : [{ from: d.buy_from, to: d.buy_to, color: "var(--c-buy)", label: "Giờ bạn mua được" },
+         ...(d.buy_to + 1 <= last ? [{ from: d.buy_to + 1, to: last, color: "var(--c-sell)", label: "Giờ bán" }] : [])],
     tip: (h, v, vs) => ({ title: `${hourLabel(h)} · nhịp chung các loại đạn`, value: pct(vs) + " so với bình thường",
       rows: [{ label: "Khung giờ của bạn", value: inBuy(h) ? "mua được" : inSell(h) ? "bán được" : "ngoài khung" },
         { label: vs < 0 ? "Giờ rẻ" : vs > 0 ? "Giờ đắt" : "Bình thường", value: vs < 0 ? "hợp để mua" : vs > 0 ? "hợp để bán" : "" }] }),
@@ -2586,10 +2604,10 @@ function renderOffice() {
 
   const q = $("#officeSearch").value.trim().toLowerCase();
   const order = { profit: 0, thin: 1, unknown: 2, loss: 3 };
-  const list = rows.filter((r) => (officeFilter === "all" || r.window.verdict === "profit") && (!q || r.name.toLowerCase().includes(q)))
-    .sort((a, b) => order[a.window.verdict] - order[b.window.verdict] || b.window.median_ret - a.window.median_ret);
+  const list = rows.filter((r) => (officeFilter === "all" || OW(r).verdict === "profit") && (!q || r.name.toLowerCase().includes(q)))
+    .sort((a, b) => order[OW(a).verdict] - order[OW(b).verdict] || OW(b).median_ret - OW(a).median_ret);
   $("#officeBody").innerHTML = list.length ? list.map((r) => {
-    const w = r.window, open = officeOpen.has(r.id);
+    const w = OW(r), open = officeOpen.has(r.id);
     const lateCell = w.late_hour === w.sell_hour ? `<span class="hint" style="margin:0">= giờ bán tốt nhất</span>`
       : `${timePill(w.late_hour, "sell")}<div style="margin-top:2px"><span class="${w.late_ret > 0 ? "pos" : "neg"}">${pct(w.late_ret)}</span>
          <span class="hint" style="margin:0">· ${w.late_win_rate}% ngày lời</span></div>`;
@@ -2599,7 +2617,7 @@ function renderOffice() {
       <td class="num"><b>${money(t.profit)}</b></td><td class="num ${t.ret > 0 ? "pos" : "neg"}">${pct(t.ret)}</td></tr>`).join("");
     return `<tr class="click" data-office="${r.id}">
         <td class="name">${open ? "▾" : "▸"} ${icn(r.name)}${esc(r.name)}</td><td>${peakBadge(w.verdict)}</td>
-        <td class="num">${timePill(w.buy_hour, "buy")} → ${timePill(w.sell_hour, "sell")}
+        <td class="num">${timePill(w.buy_hour, "buy")} → ${timePill(w.sell_hour, "sell", w.next_day)}
           <div class="hint" style="margin:2px 0 0">${fmt(w.typical_buy)} → ${fmt(w.typical_sell)}</div></td>
         <td class="num"><b>${money(w.median_profit)}</b></td>
         <td class="num ${w.median_ret > 0 ? "pos" : "neg"}">${pct(w.median_ret)}</td>
@@ -2607,19 +2625,25 @@ function renderOffice() {
         <td class="num">${lateCell}</td></tr>
       ${open ? `<tr><td colspan="7" style="background:var(--panel-2);padding:12px 16px;white-space:normal">
         <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
-          <div>Mua lúc ${timePill(w.buy_hour, "buy")} → bán lúc ${timePill(w.sell_hour, "sell")}, kết quả từng ngày (mỗi viên, sau phí + cọc).
+          <div>Mua lúc ${timePill(w.buy_hour, "buy")} → bán lúc ${timePill(w.sell_hour, "sell", w.next_day)}, kết quả từng ngày (mỗi viên, sau phí + cọc).
             Ngày tệ nhất <b class="${w.worst_ret < 0 ? "neg" : "pos"}">${pct(w.worst_ret)}</b>, tốt nhất <b class="pos">${pct(w.best_ret)}</b>.</div>
           <div><button class="btn ghost" data-office-detail="${r.id}">Xem biểu đồ</button>
             ${favBtn("item", r.id)}
             <button class="btn" data-office-trade="${r.id}">+ Ghi lệnh mua</button></div>
         </div>
         <div class="table-wrap" style="border:1px solid var(--line);border-radius:10px"><table>
-          <thead><tr><th>Ngày</th><th>Giá mua lúc ${hh(w.buy_hour)}</th><th>Giá bán lúc ${hh(w.sell_hour)}</th><th>Lời/lỗ mỗi viên</th><th>%</th></tr></thead>
+          <thead><tr><th>Ngày mua</th><th>Giá mua lúc ${hh(w.buy_hour)}</th><th>Giá bán lúc ${hh(w.sell_hour)}${w.next_day ? " hôm sau" : ""}</th><th>Lời/lỗ mỗi viên</th><th>%</th></tr></thead>
           <tbody>${days}</tbody></table></div></td></tr>` : ""}`;
   }).join("") : `<tr><td colspan="7" class="empty">${officeFilter === "profit"
-    ? "Không có loại đạn nào có lãi trong khung giờ này — thử nới khung giờ, hoặc bấm Tất cả để xem hết." : "Chưa đủ dữ liệu."}</td></tr>`;
+    ? (night ? "Không có loại đạn nào mua tối → bán sáng mà có lãi: giá đạn thường đắt buổi tối, rẻ buổi sáng. Bấm Tất cả để xem từng loại."
+      : "Không có loại đạn nào có lãi trong khung giờ này — thử nới khung giờ, hoặc bấm Tất cả để xem hết.") : "Chưa đủ dữ liệu."}</td></tr>`;
 }
 $("#officeSearch").addEventListener("input", () => officeData && renderOffice());
+$$(".omode").forEach((c) => c.addEventListener("click", () => {
+  $$(".omode").forEach((x) => x.classList.toggle("active", x === c));
+  officeMode = c.dataset.m; officeOpen.clear();
+  if (officeData) renderOffice();
+}));
 $$(".ofchip").forEach((c) => c.addEventListener("click", () => {
   $$(".ofchip").forEach((x) => x.classList.remove("active"));
   c.classList.add("active"); officeFilter = c.dataset.v; renderOffice();

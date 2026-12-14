@@ -175,6 +175,15 @@ class BacktestTest(unittest.TestCase):
         self.assertEqual(r["late_hour"], 23)
         self.assertAlmostEqual(r["late_ret"], (110 * 0.868 / 90 - 1) * 100, places=1)
         self.assertIsNone(analysis.best_in_window(self.hourly(day), fee_rate=0.132))  # 1 ngày: chưa đủ
+        # mua tối (18–23h) → bán sáng hôm sau (8–11h): tối 22h rẻ (80), sáng 10h đắt (120) -> lời; ngày thường thì lỗ
+        night = [100] * 24
+        night[22], night[10] = 80, 120
+        o = analysis.best_overnight(self.hourly(night * 6), fee_rate=0.132, buy_from=18, buy_to=23, sell_from=8, sell_to=11)
+        self.assertEqual((o["buy_hour"], o["sell_hour"], o["next_day"]), (22, 10, True))
+        self.assertEqual(o["days"], 5)  # ngày cuối không có sáng hôm sau
+        self.assertAlmostEqual(o["median_ret"], (120 * 0.868 / 80 - 1) * 100, places=1)
+        o2 = analysis.best_overnight(self.hourly(day * 6), fee_rate=0.132)  # tối đắt hơn sáng: lỗ
+        self.assertEqual(o2["verdict"], "loss")
 
     def test_craft_analysis(self):
         # nguyên liệu A rẻ lúc 6h (8 thay vì 10), trong giờ hành chính rẻ nhất lúc 9h (9);

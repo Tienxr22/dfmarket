@@ -715,7 +715,10 @@ def build_window(store, days, fee_rate, buy_from, buy_to, sell_until):
         for h, v in analysis.hour_profile(clean).items():
             by_hour.setdefault(h, []).append(v / med - 1)
         items.append({"id": item_id, "name": g["name"], "last_price": clean[-1][1],
-                      "window": analysis.best_in_window(clean, fee_rate, buy_from, buy_to, sell_until)})
+                      "window": analysis.best_in_window(clean, fee_rate, buy_from, buy_to, sell_until),
+                      # mua buổi tối sau giờ làm (tới giờ ngủ), bán sáng hôm sau (trước trưa)
+                      "overnight": analysis.best_overnight(clean, fee_rate, buy_to + 1, min(23, sell_until - 1),
+                                                           buy_from, min(buy_to, 11))})
     profile = {str(h): round(analysis.median(v) * 100, 2) for h, v in sorted(by_hour.items()) if len(v) >= 3}
     return {"items": items, "market_profile": profile}
 

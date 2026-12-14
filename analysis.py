@@ -544,18 +544,16 @@ def _peak_verdict(rets):
     return "thin"
 
 
-def best_in_window(points, fee_rate, buy_from=8, buy_to=17, sell_until=24, min_days=3):
-    """Người đi làm: chỉ mua được trong giờ [buy_from, buy_to] (tính cả hai đầu), phải bán trước giờ sell_until
-    cùng ngày (24 = trước nửa đêm, tức bán muộn nhất lúc 23:xx). Thử mọi cặp giờ trong khung đó trên từng ngày,
-    chọn cặp lãi trung vị cao nhất (hoà thì lấy cặp nhiều ngày lời hơn).
-
-    Trả thêm "late": nếu mua đúng giờ mua tốt nhất nhưng chỉ kịp bán ở giờ muộn nhất (sell_until - 1).
-    """
+def _best_pair(points, fee_rate, buy_hours, sell_hours, min_days=3, late_hour=None, same_day=False):
+    """Thử mọi cặp (giờ mua trong buy_hours, giờ bán trong sell_hours) trên từng ngày; bán cùng ngày nếu giờ bán sau giờ mua,
+    không thì hôm sau. Chọn cặp lãi trung vị cao nhất (hoà thì lấy cặp nhiều ngày lời hơn). late_hour: giờ bán muộn nhất
+    được (để báo nếu chỉ kịp bán lúc đó)."""
     first = hourly_prices(points)
-    last_sell = min(23, sell_until - 1)
     best = None
-    for b in range(max(0, buy_from), min(23, buy_to) + 1):
-        for s in range(b + 1, last_sell + 1):
+    for b in buy_hours:
+        for s in sell_hours:
+            if s == b or (same_day and s < b):
+                continue
             r = hour_pair_trades(first, fee_rate, b, s)
             if len(r) < min_days:
                 continue
@@ -565,31 +563,54 @@ def best_in_window(points, fee_rate, buy_from=8, buy_to=17, sell_until=24, min_d
     if not best:
         return None
     _, _, b, s = best
+    next_day = s <= b
 
     def at(hour):
         return median([p for (_, h), p in first.items() if h == hour])
 
     trades = []
     for (d, h), p in sorted(first.items()):
-        sp = first.get((d, s)) if h == b else None
+        if h != b:
+            continue
+        sp = first.get((d + timedelta(days=1) if next_day else d, s))
         if sp is not None:
             net = sp * (1 - fee_rate)
             trades.append({"date": d.isoformat(), "buy": p, "sell": sp, "profit": round(net - p),
                            "ret": round((net / p - 1) * 100, 1)})
     rets = [t["ret"] for t in trades]
     typical_buy, typical_sell = at(b), at(s)
-    late = [x * 100 for x in hour_pair_trades(first, fee_rate, b, last_sell)] if last_sell != s else rets
+    late_hour = s if late_hour is None else late_hour
+    late = [x * 100 for x in hour_pair_trades(first, fee_rate, b, late_hour)] if late_hour != s else rets
     return {
-        "buy_hour": b, "sell_hour": s, "days": len(trades), "trades": trades,
+        "buy_hour": b, "sell_hour": s, "next_day": next_day, "days": len(trades), "trades": trades,
         "typical_buy": round(typical_buy), "typical_sell": round(typical_sell),
         "typical_profit": round(typical_sell * (1 - fee_rate) - typical_buy),
         "median_profit": round(median(t["profit"] for t in trades)),  # lời/viên trung vị từng ngày (cùng chiều với median_ret)
         "median_ret": round(median(rets), 1), "win_rate": round(sum(r > 0 for r in rets) / len(rets) * 100),
         "worst_ret": min(rets), "best_ret": max(rets), "verdict": _peak_verdict(rets),
-        "late_hour": last_sell,
+        "late_hour": late_hour,
         "late_ret": round(median(late), 1) if late else None,
         "late_win_rate": round(sum(r > 0 for r in late) / len(late) * 100) if late else None,
     }
+
+
+def best_in_window(points, fee_rate, buy_from=8, buy_to=17, sell_until=24, min_days=3):
+    """Người đi làm: chỉ mua được trong giờ [buy_from, buy_to] (tính cả hai đầu), phải bán trước giờ sell_until
+    cùng ngày (24 = trước nửa đêm, tức bán muộn nhất lúc 23:xx). Trả thêm "late": nếu mua đúng giờ mua tốt nhất
+    nhưng chỉ kịp bán ở giờ muộn nhất (sell_until - 1)."""
+    last_sell = min(23, sell_until - 1)
+    return _best_pair(points, fee_rate, range(max(0, buy_from), min(23, buy_to) + 1), range(max(0, buy_from), last_sell + 1),
+                      min_days, late_hour=last_sell, same_day=True)
+
+
+def best_overnight(points, fee_rate, buy_from=18, buy_to=23, sell_from=8, sell_to=11, min_days=3):
+    """Mua buổi tối sau giờ làm (giờ buy_from..buy_to, vd 18h–23h, tới nửa đêm), giữ qua đêm, bán sáng hôm sau
+    (giờ sell_from..sell_to, vd 8h–11h). Giá đạn thường rẻ nhất lúc rạng sáng và lên dần tới tối, nên kiểu này hợp
+    với món buổi tối rẻ hơn buổi sáng. "late": nếu chỉ kịp bán lúc sell_to (muộn nhất buổi sáng)."""
+    if buy_from > buy_to or sell_from > sell_to:
+        return None
+    return _best_pair(points, fee_rate, range(buy_from, buy_to + 1), range(sell_from, sell_to + 1), min_days,
+                      late_hour=sell_to)
 
 
 def craft_verdict(p, output_hourly=True):
