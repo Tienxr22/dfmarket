@@ -1197,6 +1197,8 @@ class Handler(BaseHTTPRequestHandler):
             self.json({"settings": st.settings(), "items": st.items(), "recent": st.recent(40),
                        "demo": DEMO_MODE, "sync": self.sync.status() if self.sync else None, "icons": icon_map(st),
                        "quality": quality_map(st), "names_en": names_en(st),
+                       # giá dfloadout gần nhất (trang cảnh báo khi đã cũ, vd dfloadout ngừng cập nhật)
+                       "prices_at": st.query("SELECT MAX(observed_at) AS t FROM prices WHERE source = 'dfloadout'")[0]["t"],
                        "storage": {**(backup_info(DB_PATH) if DB_PATH else {}),
                                    **st.query("""SELECT COUNT(*) AS prices, MIN(observed_at) AS first FROM prices""")[0]}})
         elif u.path == "/api/analysis":

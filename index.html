@@ -232,6 +232,11 @@ tbody tr:hover td { background: var(--panel-2); }
 .chip:hover { color: var(--ink); border-color: var(--line-strong); }
 .chip.active { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
 .demo-banner { background: var(--cool-bg); color: var(--cool); padding: 8px 24px; font-size: 13px; }
+/* giá đã cũ (nguồn ngừng cập nhật): dải cảnh báo màu hổ phách dưới thanh trên cùng */
+.stale-banner { background: color-mix(in srgb, #f0a020 18%, var(--panel)); color: var(--ink); border-bottom: 1px solid #f0a020;
+  padding: 10px 24px; font-size: 13.5px; line-height: 1.5; }
+.stale-banner[hidden] { display: none; }
+@media (max-width: 640px) { .stale-banner { padding: 10px 16px; } }
 .x { background: none; border: 0; color: var(--faint); cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 6px; }
 .x:hover { color: var(--hot); background: var(--hot-bg); }
 .explain { font-size: 13px; color: var(--muted); }
@@ -283,6 +288,7 @@ details.explain p { margin: 10px 0 0; }
   </form>
 </div>
 <div id="demoBanner" class="demo-banner" hidden>Đang xem DỮ LIỆU MẪU (giá giả lập). Chạy <b>py app.py</b> không kèm --demo để dùng dữ liệu thật của bạn.</div>
+<div class="stale-banner" id="staleBanner" role="status" hidden></div>
 <header class="topbar">
   <div class="brand">
     <span class="logo">DF</span>
@@ -1248,8 +1254,23 @@ function paramQuery() {
   return `days=${s.days}&fee=${feeTotal()}&min=${s.min_samples}`;
 }
 
+// cảnh báo khi giá gần nhất đã cũ quá 6 giờ: thường do dfloadout.gg ngừng cập nhật (vd từ 12/12/2026), hoặc máy chưa lấy giá
+function checkStale() {
+  const t = (state && state.prices_at) || (STATIC && staticMain && staticMain.prices_at), box = $("#staleBanner");
+  if (!t || !box) return;
+  const h = (Date.now() - new Date(t)) / 3600e3;
+  box.hidden = h < 6;
+  if (box.hidden) return;
+  const ago = h >= 48 ? `${Math.floor(h / 24)} ngày` : `${Math.round(h)} giờ`;
+  box.innerHTML = `⚠ <b>Giá đã cũ: lần có giá mới gần nhất là ${when(t)} (${ago} trước).</b> ${STATIC
+    ? "Nguồn giá dfloadout.gg đang ngừng cập nhật chợ đấu giá — mọi bảng, gợi ý và dự đoán trên trang đang tính theo giá cũ, cẩn thận khi mua bán theo đó. Trang vẫn tự kiểm tra mỗi giờ và có giá mới ngay khi dfloadout chạy lại."
+    : "Nguồn dfloadout.gg chưa có giá mới (hoặc máy chưa lấy giá — bấm Cập nhật ngay). Mọi bảng, gợi ý và dự đoán đang tính theo giá cũ, cẩn thận khi mua bán theo đó."}`;
+}
+setInterval(() => { if (typeof state !== "undefined" && state) checkStale(); }, 10 * 60 * 1000);
+
 async function loadState() {
   state = await api("/api/state");
+  checkStale();
   ICONS = state.icons || {};
   QUALITY = state.quality || {};
   $("#demoBanner").hidden = !state.demo;
